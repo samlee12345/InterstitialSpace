@@ -9,6 +9,9 @@ import 'leaflet/dist/leaflet.css';
 import './styles/tokens.css';
 import './styles/app.css';
 import './styles/theme-editorial.css';
+import './styles/theme-exa.css';
+import './styles/theme-capacity.css';
+import './styles/theme-figma.css';
 import App from './App.jsx';
 import { DemoProvider } from './state/DemoContext.jsx';
 

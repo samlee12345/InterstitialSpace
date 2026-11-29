@@ -1,0 +1,123 @@
+/*
+  theme-exa.css — optional "Exa" theme (round 36).
+  Source: "DESIGN - Exa theme.md" in the Design Project folder (from
+  github.com/scroobius-pip/fudge-design-md, design-md/exa.ai.md).
+
+  Warm off-white page, near-black ink, light serif display headings over a
+  plain sans body, mono for small labels, one electric blue for attention,
+  hairline inset borders and a dark footer (the "mixed light and dark" surface).
+  ABC Diatype, ABC Arizona Flare and Geist Mono are licensed, so system
+  stand-ins are used.
+
+  Scoped to html[data-theme="exa"], set from Demo controls › Theme. To drop
+  it, delete this file, its imports in main.jsx and sandbox.jsx, and its
+  entry in THEMES (src/design/choices.js).
+*/
+[data-theme="exa"] {
+  --color-bg: #faf9f7;
+  --color-surface: #ffffff;
+  --color-sunken: #f5f5f5;
+  --color-border: #e5e7eb;
+  --color-border-strong: #111827;
+  --color-text: #111827;
+  --color-text-muted: #4b5563;
+  --color-text-inverse: #ffffff;
+  --color-action: #000000;
+  --color-action-hover: #333333;
+  --color-accent: #1f40ed;
+  --color-accent-strong: #1a33c4;
+  --color-accent-soft: #eef8ff;
+  --color-placeholder: #f5f5f5;
+  --color-placeholder-line: #e7ecf0;
+  --exa-dark: #181815;
+
+  --font-body: "Inter", "Helvetica Neue", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --exa-font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --exa-font-mono: ui-monospace, "Geist Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --text-2xl: 2.25rem;
+  --text-3xl: 3.2rem;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --exa-radius-card: 8px;
+  --shadow-1: inset 0 0 0 1px rgb(0 0 0 / 0.04), 0 1px 2px rgb(0 0 0 / 0.08), 0 4px 12px rgb(0 0 0 / 0.06);
+  --shadow-2: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+/* Display headings: light serif, tight tracking (Arizona Flare stand-in) */
+[data-theme="exa"] h1,
+[data-theme="exa"] h2 { font-family: var(--exa-font-display); font-weight: var(--weight-regular); letter-spacing: -0.03em; line-height: 1.1; }
+[data-theme="exa"] h3 { font-weight: var(--weight-medium); letter-spacing: -0.01em; }
+[data-theme="exa"] p { letter-spacing: -0.01em; }
+
+/* Buttons: black primary, white secondary with a hairline and a small lift */
+[data-theme="exa"] .btn { border-color: var(--color-border); box-shadow: 0 1px 2px rgb(0 0 0 / 0.05); transition: background-color 0.15s ease, border-color 0.15s ease; }
+[data-theme="exa"] .btn:hover { border-color: var(--color-border-strong); }
+[data-theme="exa"] .btn-primary { border-color: var(--color-action); }
+[data-theme="exa"] .btn-quiet { box-shadow: none; }
+
+/* Cards: 8px corners, hairline border, the layered soft shadow */
+[data-theme="exa"] .card,
+[data-theme="exa"] .contest-card,
+[data-theme="exa"] .teaser-cta > div,
+[data-theme="exa"] .map-search,
+[data-theme="exa"] .table-wrap { border-radius: var(--exa-radius-card); border-color: var(--color-border); box-shadow: var(--shadow-1); }
+[data-theme="exa"] .alert,
+[data-theme="exa"] .modal,
+[data-theme="exa"] .menu { border-radius: var(--exa-radius-card); border: var(--border-thin) solid var(--color-border); }
+[data-theme="exa"] .summary-box,
+[data-theme="exa"] .note,
+[data-theme="exa"] .drop,
+[data-theme="exa"] .space-hero { border-radius: var(--exa-radius-card); }
+[data-theme="exa"] .choice { border-radius: var(--exa-radius-card); }
+
+/* Inputs: hairline that darkens on focus */
+[data-theme="exa"] .input { border-color: var(--color-border); }
+[data-theme="exa"] .input:focus { border-color: var(--color-border-strong); }
+[data-theme="exa"] :focus-visible { outline: var(--border-thick) solid var(--color-accent); outline-offset: var(--border-thick); }
+
+/* Small labels in mono */
+[data-theme="exa"] .badge { font-family: var(--exa-font-mono); font-weight: var(--weight-regular); font-size: 0.6875rem; border-color: var(--color-border); border-radius: var(--radius-sm); }
+[data-theme="exa"] .badge-solid { border-color: var(--color-action); }
+[data-theme="exa"] .badge-accent { border-color: var(--color-accent); }
+[data-theme="exa"] .chip span { border-color: var(--color-border); }
+[data-theme="exa"] .chip input:checked + span { border-color: var(--color-action); }
+
+/* Tabs: underline, no folder tabs */
+[data-theme="exa"] .tabs { border-bottom: var(--border-thin) solid var(--color-border); gap: var(--space-4); }
+[data-theme="exa"] .tab { background: transparent; border: 0; border-bottom: var(--border-thick) solid transparent; border-radius: 0; padding-inline: 0; color: var(--color-text-muted); }
+[data-theme="exa"] .tab:hover { color: var(--color-text); }
+[data-theme="exa"] .tab[aria-selected="true"] { background: transparent; color: var(--color-text); border-bottom-color: var(--color-text); font-weight: var(--weight-medium); margin-bottom: calc(var(--border-thin) * -1); }
+
+/* Header: same warm page colour; blue for the current nav link */
+[data-theme="exa"] .header { background: rgb(250 249 247 / 0.92); backdrop-filter: blur(8px); border-bottom-color: var(--color-border); }
+[data-theme="exa"] .brand { border: 0; padding-inline: 0; font-family: var(--exa-font-display); font-size: var(--text-lg); font-weight: var(--weight-regular); letter-spacing: -0.02em; }
+[data-theme="exa"] .nav { column-gap: var(--space-2); }
+[data-theme="exa"] .header-link { font-size: 0.875rem; }
+[data-theme="exa"] .header .btn { padding-inline: var(--space-3); }
+[data-theme="exa"] .nav a { font-size: 0.875rem; white-space: nowrap; }
+[data-theme="exa"] .nav a.active, [data-theme="exa"] .nav a[aria-current="page"] { color: var(--color-accent); border-bottom-color: var(--color-accent); font-weight: var(--weight-regular); }
+
+/* Image placeholders: pale, faint pale-blue wash */
+[data-theme="exa"] .imgbox { border-color: var(--color-placeholder-line); border-radius: var(--exa-radius-card); background-image: linear-gradient(rgb(168 211 240 / 0.18), rgb(168 211 240 / 0.18)); }
+[data-theme="exa"] .imgbox.imgbox-real { background-image: none; }
+[data-theme="exa"] .imgbox span { font-family: var(--exa-font-mono); border-radius: var(--radius-sm); }
+
+/* Footer: the dark band */
+[data-theme="exa"] .footer {
+  --color-surface: var(--exa-dark);
+  --color-text: #fafafa;
+  --color-text-muted: #b9b6ae;
+  --color-border: #33322d;
+  --color-border-strong: #fafafa;
+  background: var(--exa-dark);
+  color: var(--color-text);
+  border-top: 0;
+}
+[data-theme="exa"] .footer a { color: var(--color-text); }
+
+[data-theme="exa"] .map-real .leaflet-tile-pane { filter: grayscale(1) contrast(0.9) brightness(1.06); }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="exa"] .btn { transition: none; }
+}

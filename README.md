@@ -200,6 +200,17 @@ been added. Use it to click through long forms quickly in the demo.
   timeline), on the contest page and on the space page.
 - **Map pins** are plain: solid for approved spaces, dashed and hollow for
   pending ones. Space cards show votes, redesigns and photos.
+- **Round 36.** Three more themes in Demo controls › Theme, each from a
+  design file in fudge-design-md and kept in that browser only.
+  Exa (styles/theme-exa.css): warm off-white, light serif headings, mono
+  labels, blue accent, underlined tabs, dark footer. Capacity
+  (styles/theme-capacity.css): flipped to a light page with dark text, as
+  asked; serif headings, pill buttons, orange primary buttons with dark text,
+  inverted selected chips, warm gradient placeholders. Figma
+  (styles/theme-figma.css): black on white, no bold, uppercase mono tabs and
+  badges, 1px black outlined buttons, pink only for "needs attention". The
+  licensed fonts use system stand-ins. Sources are the "DESIGN - … theme.md"
+  files in the Design Project folder.
 - **Round 35.** Every contest is open to any architect on reSpace
   (licensed, licence pending or student). The Demo controls eligibility
   versions (licensed only, students only) and the "signed-in architect is"

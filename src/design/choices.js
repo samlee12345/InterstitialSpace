@@ -9,7 +9,7 @@ export const DEFAULTS = {
   createFlow: 'popover', // Create new space: 'inline' (A), 'overlay' (B: photos first in an overlay), 'confirm' (C: nearby-space confirmation overlay after the area)
   landingLayout: 'map', // the map is the landing page (round 10: map first only)
   spaceHeader: 'portrait', // space page header: 'portrait' (photo right of the title), 'strip' (photo strip under it), 'compact' (thumbnail in the title row)
-  theme: 'grayscale', // 'grayscale' (default) or 'editorial' (styles/theme-editorial.css), switched in Demo controls › Theme
+  theme: 'grayscale', // 'grayscale' (default), 'editorial', 'exa', 'capacity' or 'figma' (styles/theme-*.css), switched in Demo controls › Theme
   contestEligibility: 'both', // who can enter contests: 'both', 'licensed' (licensed architects only), 'students' (students, paired with a licensed architect)
 };
 
@@ -30,6 +30,9 @@ let current = read();
 export const THEMES = [
   { id: 'grayscale', label: 'Grayscale (default)' },
   { id: 'editorial', label: 'Editorial: serif, pill buttons, soft cards' },
+  { id: 'exa', label: 'Exa: warm white, serif headings, blue accent' },
+  { id: 'capacity', label: 'Capacity (light): serif, orange buttons' },
+  { id: 'figma', label: 'Figma: black on white, mono labels' },
 ];
 function applyTheme() {
   if (typeof document === 'undefined') return;

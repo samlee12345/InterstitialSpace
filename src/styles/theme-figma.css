@@ -1,0 +1,108 @@
+/*
+  theme-figma.css — optional "Figma" theme (round 36).
+  Source: "DESIGN - Figma theme.md" in the Design Project folder (from
+  github.com/scroobius-pip/fudge-design-md, design-md/figma.com.md).
+
+  Pure black on pure white. Hierarchy comes from size, not weight or colour:
+  headings are regular weight with tight tracking, nothing is bold. Small
+  labels (badges, tabs, tags) are uppercase mono with open tracking. Buttons
+  have a 1px black outline and 8px corners; separators are 8% black
+  hairlines; surfaces are flat. Colour comes from images only, plus one pink
+  for things that need attention now (from the source's illustration accents).
+  Figma Sans and Figma Mono are licensed, so system stand-ins are used.
+
+  Scoped to html[data-theme="figma"], set from Demo controls › Theme. To drop
+  it, delete this file, its imports in main.jsx and sandbox.jsx, and its
+  entry in THEMES (src/design/choices.js).
+*/
+[data-theme="figma"] {
+  --color-bg: #ffffff;
+  --color-surface: #ffffff;
+  --color-sunken: #f5f5f5;
+  --color-border: rgb(0 0 0 / 0.08);
+  --color-border-strong: #000000;
+  --color-text: #000000;
+  --color-text-muted: #595959;
+  --color-text-inverse: #ffffff;
+  --color-action: #000000;
+  --color-action-hover: #333333;
+  --color-accent: #ff69b4;
+  --color-accent-strong: #a3135f;
+  --color-accent-soft: #ffeef7;
+  --color-placeholder: #f5f5f5;
+  --color-placeholder-line: rgb(0 0 0 / 0.08);
+
+  --font-body: "Inter", "Helvetica Neue", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --fig-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --weight-bold: 500;     /* no bold in the source; keep a hint of emphasis */
+  --leading-body: 1.45;
+  --text-xl: 1.5rem;
+  --text-2xl: 2.5rem;
+  --text-3xl: 3.5rem;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --shadow-1: none;
+  --shadow-2: 0 8px 24px rgb(0 0 0 / 0.08);
+}
+
+/* Headings: regular weight, tight tracking */
+[data-theme="figma"] h1,
+[data-theme="figma"] h2,
+[data-theme="figma"] h3 { font-weight: var(--weight-regular); }
+[data-theme="figma"] h1 { letter-spacing: -0.03em; line-height: 1.1; }
+[data-theme="figma"] h2 { letter-spacing: -0.02em; line-height: 1.15; }
+[data-theme="figma"] h3 { letter-spacing: -0.01em; }
+
+/* Buttons: 1px black outline, 8px corners, regular weight */
+[data-theme="figma"] .btn { font-weight: var(--weight-regular); border-color: var(--color-border-strong); }
+[data-theme="figma"] .btn:hover { background: var(--color-sunken); }
+[data-theme="figma"] .btn-primary:hover { background: var(--color-action-hover); }
+[data-theme="figma"] .btn-quiet:hover { background: transparent; text-decoration: underline; }
+[data-theme="figma"] :focus-visible { outline: var(--border-thin) solid var(--color-border-strong); outline-offset: var(--border-thick); }
+
+/* Flat surfaces with hairlines */
+[data-theme="figma"] .card,
+[data-theme="figma"] .contest-card,
+[data-theme="figma"] .teaser-cta > div,
+[data-theme="figma"] .map-search,
+[data-theme="figma"] .table-wrap { border-radius: var(--radius-md); border-color: var(--color-border); box-shadow: none; }
+[data-theme="figma"] .alert,
+[data-theme="figma"] .modal,
+[data-theme="figma"] .menu { border: var(--border-thin) solid var(--color-border-strong); border-radius: var(--radius-md); }
+[data-theme="figma"] .summary-box,
+[data-theme="figma"] .note,
+[data-theme="figma"] .drop,
+[data-theme="figma"] .space-hero,
+[data-theme="figma"] .choice { border-radius: var(--radius-md); }
+[data-theme="figma"] .input { border-radius: var(--radius-md); }
+
+/* Labels: uppercase mono, open tracking, no fill */
+[data-theme="figma"] .badge { font-family: var(--fig-font-mono); font-size: 0.6875rem; font-weight: var(--weight-regular); text-transform: uppercase; letter-spacing: 0.05em; border-radius: var(--radius-sm); }
+[data-theme="figma"] .badge-accent { color: var(--color-text); }
+[data-theme="figma"] .chip span { font-weight: var(--weight-regular); }
+[data-theme="figma"] .banner { border: var(--border-thin) solid var(--color-border-strong); border-left: 4px solid var(--color-accent); }
+[data-theme="figma"] .banner h2, [data-theme="figma"] .banner a, [data-theme="figma"] .banner .btn-quiet { color: var(--color-text); }
+
+/* Tabs: mono labels with a 1px underline */
+[data-theme="figma"] .tabs { border-bottom: var(--border-thin) solid var(--color-border); gap: var(--space-5); }
+[data-theme="figma"] .tab { font-family: var(--fig-font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; background: transparent; border: 0; border-bottom: var(--border-thin) solid transparent; border-radius: 0; padding-inline: 0; color: var(--color-text-muted); }
+[data-theme="figma"] .tab:hover { color: var(--color-text); }
+[data-theme="figma"] .tab[aria-selected="true"] { background: transparent; color: var(--color-text); border-bottom-color: var(--color-text); font-weight: var(--weight-regular); margin-bottom: calc(var(--border-thin) * -1); }
+
+/* Navigation: white bar with a hairline */
+[data-theme="figma"] .header { background: var(--color-bg); border-bottom-color: var(--color-border); }
+[data-theme="figma"] .brand { border: 0; padding-inline: 0; font-weight: var(--weight-medium); letter-spacing: -0.02em; }
+[data-theme="figma"] .header-in { column-gap: var(--space-3); }
+[data-theme="figma"] .nav { column-gap: var(--space-2); }
+[data-theme="figma"] .header-link { font-size: 0.875rem; }
+[data-theme="figma"] .header .btn { padding-inline: var(--space-3); }
+[data-theme="figma"] .nav a { font-size: 0.875rem; white-space: nowrap; }
+[data-theme="figma"] .nav a.active, [data-theme="figma"] .nav a[aria-current="page"] { font-weight: var(--weight-regular); border-bottom-width: var(--border-thin); }
+[data-theme="figma"] .footer { border-top-color: var(--color-border); }
+
+/* Image placeholders: flat grey, rounded */
+[data-theme="figma"] .imgbox { border-color: transparent; border-radius: var(--radius-md); }
+[data-theme="figma"] .imgbox span { font-family: var(--fig-font-mono); text-transform: uppercase; letter-spacing: 0.05em; border-color: transparent; border-radius: var(--radius-sm); }
+
+[data-theme="figma"] .map-real .leaflet-tile-pane { filter: grayscale(1) contrast(0.95) brightness(1.08); }

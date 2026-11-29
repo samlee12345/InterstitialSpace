@@ -1858,6 +1858,41 @@ def run():
         expect(pg).to_have_url(re.compile("#/architects"))
         step("contest page: Submit an entry for everyone; non-architects verify first")
 
+        # round 36: Exa, Capacity (flipped to light) and Figma themes
+        pg.goto(BASE + "/space/s2")
+        pg.locator(".demo-pill").click()
+        opts = pg.locator("#demo-theme option").evaluate_all("os => os.map(o => o.value)")
+        assert opts == ["grayscale", "editorial", "exa", "capacity", "figma"], opts
+        bgs = {}
+        for t in ["exa", "capacity", "figma"]:
+            pg.locator("#demo-theme").select_option(t)
+            assert pg.evaluate("document.documentElement.dataset.theme") == t
+            bgs[t] = pg.evaluate("getComputedStyle(document.documentElement).backgroundColor")
+            hdr = pg.locator(".header").bounding_box()
+            assert hdr["height"] < 80, (t, hdr)  # nav stays on one line
+            # every theme keeps dark text on a light page
+            ink = pg.evaluate("getComputedStyle(document.documentElement).color")
+            assert ink in ("rgb(17, 24, 39)", "rgb(9, 9, 11)", "rgb(0, 0, 0)"), (t, ink)
+        assert len(set(bgs.values())) == 3, bgs
+        assert bgs["capacity"] == "rgb(250, 250, 250)", bgs  # light, not the source's near-black
+        pg.locator("#demo-theme").select_option("capacity")
+        pg.wait_for_timeout(400)  # let the button colour transition finish
+        btn = pg.locator("main .btn-primary").first
+        assert btn.evaluate("e => getComputedStyle(e).backgroundColor") == "rgb(246, 137, 74)"
+        assert btn.evaluate("e => getComputedStyle(e).color") == "rgb(9, 9, 11)"  # dark text on orange
+        assert "serif" in pg.locator("h1").first.evaluate("e => getComputedStyle(e).fontFamily")
+        pg.locator("#demo-theme").select_option("figma")
+        assert pg.locator(".tabs .tab").first.evaluate("e => getComputedStyle(e).textTransform") == "uppercase"
+        assert pg.locator("h1").first.evaluate("e => getComputedStyle(e).fontWeight") == "400"
+        pg.locator("#demo-theme").select_option("exa")
+        pg.reload()
+        assert pg.evaluate("document.documentElement.dataset.theme") == "exa"  # kept in this browser
+        assert pg.locator(".footer").evaluate("e => getComputedStyle(e).backgroundColor") == "rgb(24, 24, 21)"
+        pg.locator("#demo-theme").select_option("grayscale")
+        assert pg.evaluate("document.documentElement.dataset.theme") is None
+        pg.locator(".demo-drawer").get_by_role("button", name="Close", exact=True).click()
+        step("Exa, Capacity (light) and Figma themes switch on from Demo controls and revert")
+
         # every route loads for every role without errors
         routes = ["/", "/browse", "/space/s1", "/space/s1?tab=library", "/space/s1?tab=diagram", "/space/new", "/item/r1", "/item/m1", "/checkout?item=r4&rights=licence",
                   "/purchase/p-seed1", "/purchases", "/portfolio", "/architect/u-a2", "/ranking", "/contests", "/contest/c1", "/contest/c2", "/contest/request",
