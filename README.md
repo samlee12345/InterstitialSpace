@@ -200,6 +200,15 @@ been added. Use it to click through long forms quickly in the demo.
   timeline), on the contest page and on the space page.
 - **Map pins** are plain: solid for approved spaces, dashed and hollow for
   pending ones. Space cards show votes, redesigns and photos.
+- **Round 41.** The name is reSPACE everywhere (header, footer, page titles,
+  sandbox). More room between nav links (1.5rem) and between tabs (2rem in
+  the underline themes); the header narrows the gaps by its own width (a
+  container query), so the nav stays on one line beside the docked Demo
+  controls and at 960px. In the walkthrough, once the moderator approves
+  the amphitheatre, ten demo residents (Community member 4 to 13) rate it,
+  so it has 10+ responses and shows its overall consensus; the unbacked
+  extra votes drop from 24 to 16 so the totals stay the same. The winner
+  banner still appears only once a winner is announced.
 - **Round 40.** Layout from Sam's annotated Monograph mockups, for every
   theme (themes only change the look). Landing: the selected space shows as a
   card on the map beside its pin (photo, votes, designer, status, View record);

@@ -85,7 +85,22 @@ export const JKK_COMMUNITY = [
   { userId: 'u-c3', onSite: true, text: 'At midday it is empty and the stone is too hot to sit on. It needs shade if it is going to be used outside events.', answers: { use: 'Just passed through', feel: ['Exposed'], senses: ['Too hot'], access: 'Easy', fix: 'Shade', need: 8, why: ['Unused'] } },
   { userId: 'u-a2', onSite: true, text: 'During Lokrang the steps fill completely. With that many people the 8 m walls trap the heat and sound; most of the year it sits empty.', answers: { use: 'Became a gathering spot', feel: ['Busy'], senses: ['Noisy', 'Too hot'], access: 'Some difficulty', fix: 'Shade', need: 6, why: ['Underutilized'] } },
 ];
-export const JKK_EXTRA_VOTES = 24; // other members' votes, so the space ranks high
+export const JKK_EXTRA_VOTES = 16; // other members' votes, so the space ranks high (round 41: 24 less the residents' 8)
+
+// Round 41: once the amphitheatre is approved in the walkthrough, ten residents rate it,
+// so the space has 10+ responses and shows its overall consensus. Short, no photos.
+export const JKK_RESIDENTS = [
+  { need: 8, onSite: true, why: ['Unused'], use: 'Just passed through', text: 'Empty at noon every day I walk past. Shade would change that.' },
+  { need: 7, onSite: true, why: ['Underutilized'], use: 'People stop a while', text: 'Good for sitting in the evening, but there is nowhere to sit in the shade.' },
+  { need: 9, onSite: true, why: ['Unsafe'], use: 'Just passed through', text: 'The steps have no handrail. My mother cannot get down to the bottom.' },
+  { need: 6, onSite: false, why: ['Underutilized'], use: 'Became a gathering spot', text: 'We come for Lokrang. Outside the festival it is hardly used.' },
+  { need: 4, onSite: true, use: 'Became a gathering spot', text: 'It works well as it is for performances. Please do not change the steps.' },
+  { need: 8, onSite: true, why: ['Unused', 'Underutilized'], use: 'Just passed through', text: 'Too hot to use from March to June. A light canopy would help.' },
+  { need: 7, onSite: true, why: ['Underutilized'], use: 'People stop a while', text: 'Students sketch here in the morning. Water and shade would make it a whole-day place.' },
+  { need: 5, onSite: false, use: 'People stop a while', text: 'Beautiful space. Maybe just better lighting for evening events.' },
+  { need: 9, onSite: true, why: ['Unsafe'], use: 'Just passed through', text: 'After dark the lower steps are hard to see. Someone slipped last winter.' },
+  { need: 6, onSite: true, why: ['Underutilized'], use: 'Became a gathering spot', text: 'Families sit on the top steps on Sundays. The bottom is always empty.' },
+];
 
 // The contest the local authority hosts.
 export const JKK_CONTEST = {

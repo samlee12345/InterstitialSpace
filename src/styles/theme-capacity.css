@@ -94,7 +94,7 @@
 [data-theme="capacity"] .chip input:checked + span { border-color: var(--color-action); color: var(--color-text-inverse); }
 
 /* Tabs: a row of filter chips */
-[data-theme="capacity"] .tabs { border-bottom: 0; gap: var(--space-2); }
+[data-theme="capacity"] .tabs { border-bottom: 0; gap: var(--space-3); }
 [data-theme="capacity"] .tab { border: var(--border-thin) solid var(--color-border); border-radius: var(--radius-pill); background: transparent; color: var(--color-text-muted); }
 [data-theme="capacity"] .tab:hover { color: var(--color-text); border-color: var(--color-border-strong); }
 [data-theme="capacity"] .tab[aria-selected="true"] { background: var(--color-action); color: var(--color-text-inverse); border-color: var(--color-action); font-weight: var(--weight-medium); margin-bottom: 0; }
@@ -102,7 +102,7 @@
 /* Navigation */
 [data-theme="capacity"] .header { background: rgb(250 250 250 / 0.9); backdrop-filter: blur(8px); border-bottom-color: var(--color-border); }
 [data-theme="capacity"] .brand { border: 0; padding-inline: 0; font-family: var(--cap-font-display); font-size: var(--text-lg); font-weight: var(--weight-regular); letter-spacing: -0.03em; }
-[data-theme="capacity"] .nav { gap: 0; }
+[data-theme="capacity"] .nav { gap: calc(var(--nav-gap) / 3); }
 [data-theme="capacity"] .nav a { border-bottom: 0; border-radius: var(--radius-pill); padding: var(--space-1) var(--space-2); font-size: 0.875rem; white-space: nowrap; color: var(--color-text-muted); }
 [data-theme="capacity"] .nav a:hover { color: var(--color-text); background: var(--color-sunken); }
 [data-theme="capacity"] .nav a.active, [data-theme="capacity"] .nav a[aria-current="page"] { color: var(--color-text-inverse); background: var(--color-action); font-weight: var(--weight-medium); }
@@ -128,3 +128,6 @@
 @media (prefers-reduced-motion: reduce) {
   [data-theme="capacity"] .btn { transition: none; }
 }
+
+/* Round 41: tighter pills on narrow windows so the nav stays on one line */
+@container site-header (max-width: 64rem) { [data-theme="capacity"] .nav a { padding-inline: var(--space-1); } }

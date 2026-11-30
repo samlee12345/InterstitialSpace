@@ -107,7 +107,7 @@
 [data-theme="monograph"] .chip input:checked + span { border-color: var(--color-action); color: var(--color-text-inverse); }
 
 /* Tabs: mono, uppercase, a black rule under the open one */
-[data-theme="monograph"] .tabs { border-bottom: var(--border-thin) solid var(--color-border); gap: var(--space-5); }
+[data-theme="monograph"] .tabs { border-bottom: var(--border-thin) solid var(--color-border); gap: var(--tab-gap); }
 [data-theme="monograph"] .tab { font-family: var(--mono-font-code); font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; background: transparent; border: 0; border-bottom: var(--border-thick) solid transparent; padding-inline: 0; color: var(--color-text-muted); }
 [data-theme="monograph"] .tab:hover { color: var(--color-text); }
 [data-theme="monograph"] .tab[aria-selected="true"] { background: transparent; color: var(--color-text); border-bottom-color: var(--color-text); margin-bottom: calc(var(--border-thin) * -1); }
@@ -132,7 +132,7 @@
 /* Header: paper white, hairline */
 [data-theme="monograph"] .header { background: var(--color-bg); border-bottom-color: var(--color-border); }
 [data-theme="monograph"] .brand { font-weight: 600; letter-spacing: -0.02em; border-width: var(--border-thin); }
-[data-theme="monograph"] .nav { column-gap: var(--space-2); }
+[data-theme="monograph"] .nav { column-gap: var(--nav-gap); }
 [data-theme="monograph"] .nav a { font-size: 0.875rem; white-space: nowrap; }
 [data-theme="monograph"] .nav a.active, [data-theme="monograph"] .nav a[aria-current="page"] { font-weight: 500; }
 [data-theme="monograph"] .header-link { font-size: 0.875rem; }

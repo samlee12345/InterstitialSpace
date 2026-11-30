@@ -43,7 +43,13 @@ h3 { font-size: var(--text-lg); line-height: var(--leading-tight); font-weight: 
 .header { position: sticky; top: 0; z-index: var(--z-header); background: var(--color-surface); border-bottom: var(--border-thin) solid var(--color-border); }
 .header-in { max-width: var(--width-page); margin: 0 auto; padding: var(--space-2) var(--space-4); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
 .brand { font-weight: var(--weight-bold); text-decoration: none; border: var(--border-thick) solid var(--color-border-strong); padding: var(--space-1) var(--space-2); }
-.nav { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); flex: 1 1 auto; }
+:root { --nav-gap: var(--space-5); --tab-gap: var(--space-6); }   /* round 41: more room between nav links and between tabs */
+@media (max-width: 72rem) { :root { --tab-gap: var(--space-4); } }
+/* The nav tightens by the header's own width, so it also fits beside the docked Demo controls. */
+.header { container: site-header / inline-size; }
+@container site-header (max-width: 72rem) { .nav { --nav-gap: var(--space-3); } }
+@container site-header (max-width: 64rem) { .nav { --nav-gap: var(--space-1); } .header-in { column-gap: var(--space-3); } .header-link { font-size: var(--text-sm); } .nav a { white-space: nowrap; } }
+.nav { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--nav-gap); flex: 1 1 auto; }
 .nav a { text-decoration: none; padding: var(--space-2) 0; font-size: var(--text-sm); border-bottom: var(--border-thick) solid transparent; }
 .nav a.active { border-bottom-color: var(--color-border-strong); font-weight: var(--weight-bold); }
 .subnav { border-top: var(--border-thin) solid var(--color-border); background: var(--color-sunken); }
@@ -107,7 +113,7 @@ textarea.input { min-height: calc(var(--height-control) * 2.5); resize: vertical
 .error { font-size: var(--text-sm); font-weight: var(--weight-bold); }
 
 /* Tabs, steps */
-.tabs { display: flex; flex-wrap: wrap; gap: var(--space-1); border-bottom: var(--border-thin) solid var(--color-border-strong); }
+.tabs { display: flex; flex-wrap: wrap; gap: var(--space-2); border-bottom: var(--border-thin) solid var(--color-border-strong); }
 .tab { font: inherit; font-size: var(--text-sm); min-height: var(--height-control); padding: var(--space-2) var(--space-4); background: var(--color-sunken); border: var(--border-thin) solid var(--color-border); border-bottom: 0; border-radius: var(--radius-md) var(--radius-md) 0 0; cursor: pointer; color: var(--color-text); }
 .tab[aria-selected="true"] { background: var(--color-surface); border-color: var(--color-border-strong); font-weight: var(--weight-bold); margin-bottom: calc(var(--border-thin) * -1); }
 .steps { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); font-size: var(--text-sm); counter-reset: step; }

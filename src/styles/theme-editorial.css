@@ -107,14 +107,14 @@
 [data-theme="editorial"] .chip input:checked + span { border-color: var(--color-action); }
 
 /* Tabs: a row of pills instead of folder tabs */
-[data-theme="editorial"] .tabs { border-bottom: 0; gap: var(--space-2); }
+[data-theme="editorial"] .tabs { border-bottom: 0; gap: var(--space-3); }
 [data-theme="editorial"] .tab { border: var(--border-thin) solid var(--ed-input-border); border-radius: var(--radius-pill); background: transparent; }
 [data-theme="editorial"] .tab:hover { background: var(--color-sunken); }
 [data-theme="editorial"] .tab[aria-selected="true"] { background: var(--color-action); color: var(--color-text-inverse); border-color: var(--color-action); font-weight: var(--weight-regular); margin-bottom: 0; }
 
 /* Navigation: pill hover */
 [data-theme="editorial"] .header { background: var(--color-bg); }
-[data-theme="editorial"] .nav { gap: 0; }
+[data-theme="editorial"] .nav { gap: calc(var(--nav-gap) / 3); }
 [data-theme="editorial"] .nav a { border-radius: var(--radius-pill); padding: var(--space-1) var(--space-2); border-bottom: 0; white-space: nowrap; font-size: 0.875rem; }
 [data-theme="editorial"] .header .btn { padding-inline: var(--space-3); }
 [data-theme="editorial"] .header-link { border-bottom: 0; border-radius: var(--radius-pill); padding-inline: var(--space-2); font-size: 0.875rem; }
@@ -144,3 +144,6 @@
 
 /* Map tiles: a little warmth instead of pure grey */
 [data-theme="editorial"] .map-real .leaflet-tile-pane { filter: grayscale(0.85) sepia(0.08) contrast(0.92) brightness(1.05); }
+
+/* Round 41: tighter pills on narrow windows so the nav stays on one line */
+@container site-header (max-width: 64rem) { [data-theme="editorial"] .nav a { padding-inline: var(--space-1); } [data-theme="editorial"] .header-in { column-gap: var(--space-2); } [data-theme="editorial"] .header-in > .row { gap: var(--space-1); } [data-theme="editorial"] .header-link, [data-theme="editorial"] .nav a { font-size: 0.8125rem; } }

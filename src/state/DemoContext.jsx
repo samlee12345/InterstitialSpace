@@ -2,7 +2,7 @@ import { createContext, useContext, useMemo, useReducer } from 'react';
 import { useLocation } from 'react-router-dom';
 import seed from '../data/seed.json';
 import { POINTS, interactPoints, uploadPoints, fmtPoints } from '../lib/points.js';
-import { JKK_COMMUNITY, JKK_CONTEST, JKK_DIAGRAM, JKK_ENTRIES, JKK_EXPERIENCE_PHOTOS, JKK_EXTRA_VOTES, JKK_FIELDS, JKK_NAME, JKK_PHOTO, JKK_POINT, JKK_SHAPE, isJkk } from '../demo/jkk.js';
+import { JKK_COMMUNITY, JKK_CONTEST, JKK_DIAGRAM, JKK_ENTRIES, JKK_EXPERIENCE_PHOTOS, JKK_EXTRA_VOTES, JKK_FIELDS, JKK_NAME, JKK_PHOTO, JKK_POINT, JKK_RESIDENTS, JKK_SHAPE, isJkk } from '../demo/jkk.js';
 
 const plusDays = (d) => new Date(Date.now() + d * 86400000).toISOString().slice(0, 10);
 const money = (v) => `$${Number(v).toLocaleString('en-US')}`;
@@ -62,6 +62,28 @@ const notifyCollaborators = (s, list, fromId, what, link) => {
   const from = s.users.find((u) => u.id === fromId)?.name;
   return (list || []).filter((c) => c.id).reduce((n, c) => notify(n, c.id, 'points', `${from} added you as a collaborator on ${what}.`, link), s);
 };
+
+// Round 41: after the walkthrough's amphitheatre is approved, ten residents rate it, so it
+// reaches the 10 responses the overall consensus needs. Adds the demo users once.
+function jkkResidents(s, spaceId) {
+  const sp = s.spaces.find((x) => x.id === spaceId);
+  if (!sp || !s.jkkWalkthrough || !isJkk(sp)) return s;
+  const ids = JKK_RESIDENTS.map((_, i) => `u-r${i + 1}`);
+  if (s.comments.some((c) => c.spaceId === spaceId && ids.includes(c.userId) && !c.archived)) return s;
+  const users = [...s.users, ...ids.filter((id) => !s.users.some((u) => u.id === id)).map((id, i) => ({ id, name: `Community member ${4 + Number(id.slice(3)) - 1}`, role: 'community', points: 0.25, lifetime: 0.25 }))];
+  const comments = JKK_RESIDENTS.map((r, i) => ({
+    id: `cm-${s.seq + i}`, spaceId, userId: ids[i], text: r.text, onSite: r.onSite, photoIds: [], date: today(),
+    answers: { use: r.use, need: r.need, ...(r.why ? { why: r.why } : {}) },
+  }));
+  const yes = JKK_RESIDENTS.filter((r) => r.need >= 6).length;
+  return {
+    ...s,
+    seq: s.seq + comments.length,
+    users,
+    comments: [...s.comments, ...comments],
+    spaces: mapById(s.spaces, spaceId, (x) => ({ ...x, votes: x.votes + yes })),
+  };
+}
 
 function reducer(s, a) {
   switch (a.type) {
@@ -123,6 +145,7 @@ function reducer(s, a) {
           moderation: rows.map((m) => (m.spaceId === sp.id ? { ...m, yes: Math.max(m.yes || 0, 3) } : m)),
           spaces: mapById(n.spaces, sp.id, (x) => ({ ...x, status: 'approved', qualifiedAwarded: true })),
         };
+        n = jkkResidents(n, sp.id);
       }
       n = reducer(n, { type: 'DEMO_COMMUNITY', spaceId: sp.id });
       return toast({ ...n, toasts: s.toasts }, 'Fast forward: approved, experiences and votes in, and the Base Library is built');
@@ -514,6 +537,7 @@ function reducer(s, a) {
         n = notify(n, sp.uploadedBy, 'points', `“${sp.name}” qualified. +${fmtPoints(pts)} points.`, `/space/${a.spaceId}`);
       }
       if (!a.yes) n = notify(n, sp.uploadedBy, 'points', `A reviewer voted that “${sp.name}” does not qualify: ${a.reason} You can appeal or resubmit.`, `/space/${a.spaceId}`);
+      if (status === 'approved' && sp.status !== 'approved') n = jkkResidents(n, a.spaceId);
       return n;
     }
     // Notes reviewers leave for each other on a pending space.

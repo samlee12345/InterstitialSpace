@@ -846,7 +846,7 @@ def run():
         # round 35: every contest is open to any architect, licensed or student
         role("Architect")
         pg.goto(BASE + "/contest/c3")
-        expect(pg.locator("aside")).to_contain_text("Any architect on reSpace")
+        expect(pg.locator("aside")).to_contain_text("Any architect on reSPACE")
         expect(pg.get_by_role("link", name="Submit an entry")).to_be_visible()
         expect(pg.locator(".demo-drawer .demo-view", has_text="Students only")).to_have_count(0)
         pg.goto(BASE + "/contest/c3/enter")
@@ -1498,8 +1498,8 @@ def run():
         expect(pg.get_by_text("Map placeholder")).to_have_count(0)
         boxes = [b for b in (pg.locator(".map-hero .pin").nth(i).bounding_box() for i in range(pg.locator(".map-hero .pin").count())) if b]
         assert len(boxes) >= 8 and len({(round(b["x"]), round(b["y"])) for b in boxes}) == len(boxes), boxes
-        expect(pg.locator(".header .brand")).to_have_text("reSpace")
-        assert "reSpace" in pg.title()
+        expect(pg.locator(".header .brand")).to_have_text("reSPACE")
+        assert "reSPACE" in pg.title()
         for loc in [pg.locator(".header .approvals-chip"), pg.locator(".header .menu-wrap > button").first, pg.locator(".header .menu-wrap > button").last]:
             cls = loc.get_attribute("class")
             assert "header-link" in cls and "btn" not in cls.split(), cls
@@ -2058,6 +2058,32 @@ def run():
         pg.locator(".sb-theme select").select_option("grayscale")
         pg.goto(BASE + "/")
         step("round 40: map card, numbered steps, record cards, type chips, header order, synthesis, observations, material log, sandbox catalogue")
+
+        # round 41: reSPACE name, more room in the nav and tabs, consensus once the walkthrough space is approved
+        expect(pg.locator(".header .brand")).to_have_text("reSPACE")
+        pg.set_viewport_size({"width": 1280, "height": 900})
+        pg.goto(BASE + "/space/s2")
+        links = pg.locator(".nav a")
+        a0, a1 = links.nth(0).bounding_box(), links.nth(1).bounding_box()
+        assert a1["x"] - (a0["x"] + a0["width"]) >= 20, (a0, a1)          # nav links 1.5rem apart
+        t0, t1 = pg.locator(".tabs .tab").nth(0).bounding_box(), pg.locator(".tabs .tab").nth(1).bounding_box()
+        assert t1["x"] - (t0["x"] + t0["width"]) >= 8, (t0, t1)
+        assert pg.locator(".header").bounding_box()["height"] < 80
+        pg.set_viewport_size({"width": 960, "height": 800})
+        pg.goto(BASE + "/")
+        open_wt()
+        wt = pg.locator(".demo-drawer")
+        wt.get_by_role("button", name=re.compile("^(Start the walkthrough|Start again)$")).first.click()
+        wt.locator(".wt-step").nth(2).locator(".wt-jump").click()        # just after the moderator approves
+        wt.get_by_role("tab", name="Pages").click()
+        wt.get_by_role("button", name="Close", exact=True).click()
+        pg.get_by_label("Search for a space").fill("Amphitheatre, Jawahar")
+        pg.locator(".map-search .result-btn").first.click()
+        pg.locator(".map-card").click()
+        expect(pg.locator(".consensus-meter")).to_contain_text(re.compile(r"\d+% of 1\d people say it needs an upgrade"))
+        expect(pg.locator(".winner-banner")).to_have_count(0)   # no winner yet, no banner
+        pg.set_viewport_size({"width": 1280, "height": 900})
+        step("reSPACE; nav and tab spacing; 10+ residents rate the walkthrough space on approval, so consensus shows")
 
         # every route loads for every role without errors
         routes = ["/", "/browse", "/space/s1", "/space/s1?tab=library", "/space/s1?tab=diagram", "/space/new", "/item/r1", "/item/m1", "/checkout?item=r4&rights=licence",

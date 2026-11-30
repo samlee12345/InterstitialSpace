@@ -85,7 +85,7 @@
 [data-theme="figma"] .banner h2, [data-theme="figma"] .banner a, [data-theme="figma"] .banner .btn-quiet { color: var(--color-text); }
 
 /* Tabs: mono labels with a 1px underline */
-[data-theme="figma"] .tabs { border-bottom: var(--border-thin) solid var(--color-border); gap: var(--space-5); }
+[data-theme="figma"] .tabs { border-bottom: var(--border-thin) solid var(--color-border); gap: var(--tab-gap); }
 [data-theme="figma"] .tab { font-family: var(--fig-font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; background: transparent; border: 0; border-bottom: var(--border-thin) solid transparent; border-radius: 0; padding-inline: 0; color: var(--color-text-muted); }
 [data-theme="figma"] .tab:hover { color: var(--color-text); }
 [data-theme="figma"] .tab[aria-selected="true"] { background: transparent; color: var(--color-text); border-bottom-color: var(--color-text); font-weight: var(--weight-regular); margin-bottom: calc(var(--border-thin) * -1); }
@@ -94,7 +94,7 @@
 [data-theme="figma"] .header { background: var(--color-bg); border-bottom-color: var(--color-border); }
 [data-theme="figma"] .brand { border: 0; padding-inline: 0; font-weight: var(--weight-medium); letter-spacing: -0.02em; }
 [data-theme="figma"] .header-in { column-gap: var(--space-3); }
-[data-theme="figma"] .nav { column-gap: var(--space-2); }
+[data-theme="figma"] .nav { column-gap: var(--nav-gap); }
 [data-theme="figma"] .header-link { font-size: 0.875rem; }
 [data-theme="figma"] .header .btn { padding-inline: var(--space-3); }
 [data-theme="figma"] .nav a { font-size: 0.875rem; white-space: nowrap; }

@@ -244,7 +244,7 @@ function Sandbox() {
     <>
       <header className="header">
         <div className="header-in">
-          <a className="brand" href={appUrl('/')}>reSpace</a>
+          <a className="brand" href={appUrl('/')}>reSPACE</a>
           <span className="small muted grow">Component sandbox</span>
           <label className="row small sb-theme">Theme
             <select className="input" value={choices.theme} onChange={(e) => setChoice('theme', e.target.value)}>
