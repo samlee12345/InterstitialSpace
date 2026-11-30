@@ -200,6 +200,12 @@ been added. Use it to click through long forms quickly in the demo.
   timeline), on the contest page and on the space page.
 - **Map pins** are plain: solid for approved spaces, dashed and hollow for
   pending ones. Space cards show votes, redesigns and photos.
+- **Round 43.** The sandbox's All components catalogue opens with a Type
+  system: the typefaces in use (with what each is used for), the size scale
+  from the --text tokens, and 18 text styles (display, headings, figures,
+  body, small, kicker, button, badge, tab, field, wordmark) with font, size,
+  weight, line height, tracking and case. Values are measured from the live
+  page, so they follow the theme picker.
 - **Round 42.** Sam's answers to the Nov 30 decision conflicts. Only
   moderator-level architects (50+ lifetime points) approve new spaces:
   Architect A (38) sees "Moderator 38/50" in the header and a progress

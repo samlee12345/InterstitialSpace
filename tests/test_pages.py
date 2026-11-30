@@ -2162,6 +2162,23 @@ def run():
         expect(hist).to_contain_text("+2")                                       # extra points, always full
         step("round 42: moderator level, one redesign per version, permission types, money-only paid tier, diagram points")
 
+        # round 43: type system in the sandbox, measured live per theme
+        pg.goto(BASE.replace("#", "") + "sandbox.html")
+        ts = pg.locator(".sb-item", has=pg.locator("h3", has_text="Type system"))
+        expect(ts.locator(".type-table tbody tr")).to_have_count(18)
+        expect(ts.locator(".type-scale li")).to_have_count(7)
+        expect(ts.locator("tr[data-style='body'] td").nth(2)).to_contain_text("16px")     # body measured outside the table's small text
+        expect(ts.locator("tr[data-style='h1'] td").nth(2)).to_contain_text("32px")
+        expect(ts.locator(".type-family")).to_have_count(1)                                 # grayscale: one system font
+        pg.locator(".sb-theme select").select_option("monograph")
+        expect(ts.locator(".type-family")).to_have_count(3)
+        expect(ts.locator(".type-family", has_text="JetBrains Mono")).to_contain_text("Tab")
+        expect(ts.locator("tr[data-style='h1'] td").nth(1)).to_have_text("Space Grotesk")
+        expect(ts.locator("tr[data-style='badge'] td").nth(5)).to_contain_text("uppercase")
+        pg.locator(".sb-theme select").select_option("grayscale")
+        pg.goto(BASE + "/")
+        step("round 43: type system in the sandbox: typefaces, size scale, 18 text styles, values follow the theme")
+
         # every route loads for every role without errors
         routes = ["/", "/browse", "/space/s1", "/space/s1?tab=library", "/space/s1?tab=diagram", "/space/new", "/item/r1", "/item/m1", "/checkout?item=r4&rights=licence",
                   "/purchase/p-seed1", "/purchases", "/portfolio", "/architect/u-a2", "/ranking", "/contests", "/contest/c1", "/contest/c2", "/contest/request",

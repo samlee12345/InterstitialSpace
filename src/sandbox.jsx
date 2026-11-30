@@ -24,6 +24,7 @@ import { Consensus, ContestBox, ContestCard, MaterialLog, Observation, Synthesis
 import { LANDING_VARIANTS } from './pages/Public.jsx';
 import { Badge, Banner, Button, Choice, Empty, FileDrop, Icon, ImageBox, Input, Select, StatusBadges, Steps, TabPanel, Tabs, Tally } from './components/ui.jsx';
 import { NotesBridge, WinnerBanner } from './components/Shell.jsx';
+import { TypeSystem } from './components/TypeSystem.jsx';
 import { DEFAULTS, THEMES, resetChoices, setChoice, useChoices } from './design/choices.js';
 
 const appUrl = (hash = '') => `${import.meta.env.BASE_URL}${import.meta.env.PROD ? `#${hash}` : hash.slice(1)}`;
@@ -130,14 +131,8 @@ function SandboxCatalogue() {
         <p className="prose small">The real components from the prototype, with real demo data, in the theme picked at the top. Round 40 pieces from the Monograph mockups are marked New.</p>
       </div>
 
-      <Item name="Type" note="Headings, body, small and muted text.">
-        <div className="stack-sm">
-          <h1>Amphitheatre, Jawahar Kala Kendra</h1>
-          <h2>What people say it’s like</h2>
-          <h3>Field observations</h3>
-          <p>Body text: calm and open between events; full and loud at festivals.</p>
-          <p className="small muted">Small muted text for metadata and hints.</p>
-        </div>
+      <Item name="Type system (New)" note="The typefaces, the size scale and every text style the prototype uses, measured from the live page in the theme picked at the top.">
+        <TypeSystem />
       </Item>
       <Item name="Buttons" note="Primary (one per screen), default, quiet, disabled, with an icon, link styled as a button.">
         <div className="row">
