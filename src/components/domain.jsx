@@ -5,9 +5,11 @@ import { useDemo } from '../state/DemoContext.jsx';
 import { gatheringOf } from '../lib/gathering.js';
 import { Badge, Button, FormActions, Icon, ImageBox, Mine, Modal, Opt, PointsBadge, StatusBadges } from './ui.jsx';
 import { useChoices } from '../design/choices.js';
+import { JKK_WIKI, isJkk } from '../demo/jkk.js';
 
 // Space card layouts to compare in the sandbox. The chosen one is in design/choices.js.
 export const SPACE_CARD_VARIANTS = {
+  record: { name: 'Record card', note: 'From the Monograph mockup (round 40): photo with the vote count on it, type and city, name, a short description, then counts and View record.' },
   label: { name: 'Type on the photo', note: 'Type sits on the photo as a label, so the text below is just the name and two counts. Scans fast in a grid.' },
   footer: { name: 'Counts in a footer', note: 'Type is a plain line under the name; votes and photos get their own footer with larger numbers. Best when counts matter most.' },
   votes: { name: 'Votes lead', note: 'Vote count sits beside the name as the card’s anchor, like a ranked list. Makes it obvious which spaces people care about.' },
@@ -41,6 +43,16 @@ function Stat({ icon, n, label }) {
 // headingLevel keeps the page outline correct (h2 under an h1, h3 under an h2).
 // The first real photo of a space, if any (round 22).
 export const coverPhoto = (space) => space?.photos?.find((p) => p.src) || null;
+
+// Round 40: a short description for cards and the map card. A real place with a
+// Wikipedia article uses its lead (credited); everything else uses how people say it feels.
+export function spaceDescription(space) {
+  if (isJkk(space)) return { text: JKK_WIKI.text, source: JKK_WIKI };
+  return { text: space?.questionnaire?.feelings || '', source: null };
+}
+
+// Who to credit for the cover photo ("Provided by").
+export const photoCredit = (space) => coverPhoto(space)?.credit || space?.uploadedBy || null;
 
 export function GatheringBadge({ space }) {
   const { state } = useDemo();
@@ -103,6 +115,26 @@ export function SpaceCard({ space, faded, active, onHover, headingLevel = 3, var
           <div className="row small stats">{votes}{redesigns}{photos}</div>
         </div>
       </div>
+    );
+  } else if (v === 'record') {
+    const desc = spaceDescription(space);
+    body = (
+      <>
+        <div className="record-img">
+          <ImageBox label="Photo" src={coverPhoto(space)?.src} alt={coverPhoto(space)?.alt} />
+          <span className="record-votes">{space.votes} {space.votes === 1 ? 'vote' : 'votes'} for an upgrade</span>
+        </div>
+        <div className="record-body">
+          {hasBadges && <div className="row">{badges}</div>}
+          <span className="record-kicker">{typeLabel(space.type)} // {space.city || 'Jaipur'}</span>
+          <H className="card-title">{space.name}</H>
+          {desc.text && <p className="small record-desc">{desc.text}{desc.source && <span className="muted"> From Wikipedia.</span>}</p>}
+          <div className="record-foot">
+            <span className="row small stats">{redesigns}{photos}</span>
+            <span className="record-link">View record <span aria-hidden="true">→</span></span>
+          </div>
+        </div>
+      </>
     );
   } else {
     body = (

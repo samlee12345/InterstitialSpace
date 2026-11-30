@@ -200,6 +200,27 @@ been added. Use it to click through long forms quickly in the demo.
   timeline), on the contest page and on the space page.
 - **Map pins** are plain: solid for approved spaces, dashed and hollow for
   pending ones. Space cards show votes, redesigns and photos.
+- **Round 40.** Layout from Sam's annotated Monograph mockups, for every
+  theme (themes only change the look). Landing: the selected space shows as a
+  card on the map beside its pin (photo, votes, designer, status, View record);
+  the search panel keeps search, Use my location and connected spaces;
+  How a space gets better is four numbered cards; Recently documented shows
+  three record cards. Record card (photo with votes, type // city, name,
+  description, counts, View record) is the default space card; the
+  amphitheatre's description is two lead sentences from Wikipedia, credited,
+  and other spaces use how it feels. Browse: type filter chips with counts,
+  and Most recent sort. Space page: the actions sit right under the location;
+  then the contest box (while a contest runs), votes, and an overall
+  consensus meter once 10+ people have rated it; the photo card says who
+  provided it; tabs are numbered; the Contests tab only appears while a
+  contest runs (competition card), otherwise Options offers Request to host
+  a contest. Experiences: six synthesis cards (Redesign need highlighted),
+  then field observations with avatar, the comment, a redesign need rating
+  and photos, other answers folded under All answers. Base Library: material
+  log. A dark winner banner runs across every page once a winner is
+  announced, with View redesign; dismissible. Monograph photos are back in
+  colour. The component sandbox has a theme picker and an All components
+  catalogue.
 - **Round 39.** Monograph theme (styles/theme-monograph.css), from Sam's
   Google Stitch design system "Architectural Monograph" ("DESIGN - Monograph
   theme.md" in the Design Project folder). Paper white, carbon ink, zinc

@@ -187,10 +187,11 @@ def run():
         open_space("Haveli courtyard, Chandpole lane")
         tab("Contests (1)")
         expect(pg.get_by_role("heading", name="A shared courtyard for Chandpole lane")).to_be_visible()
-        expect(pg.get_by_text("$2,500")).to_be_visible()
+        expect(pg.locator(".competition-card").get_by_text("$2,500")).to_be_visible()   # round 40: competition card
+        expect(pg.locator(".space-head .contest-box")).to_contain_text("A shared courtyard for Chandpole lane")
         expect(pg.get_by_text("Redesigns submitted to this contest")).to_have_count(0)
         expect(pg.get_by_role("link", name="Contest details")).to_have_count(0)
-        pg.locator(".contest-card").click(position={"x": 30, "y": 20})
+        pg.locator(".competition-card h2 a").click()
         expect(pg.locator("aside .display")).to_have_text("$2,500")
         pg.screenshot(path="/home/claude/shot_contest.png")
         pg.go_back()
@@ -426,8 +427,10 @@ def run():
         expect(pg.locator(".vote-line")).to_contain_text("5 votes for an upgrade")            # 8/10 counts as a vote
         exp = pg.locator("li.experience", has_text="I pass here daily.")
         expect(exp.locator(".exp-answers div", has_text="Needs fixing most")).to_contain_text("Shade")
-        expect(exp.locator(".exp-answers div", has_text="Comments")).to_contain_text("I pass here daily.")
-        expect(pg.locator("li", has_text="I pass here daily.").locator(".badge", has_text="Redesign need 8/10: unsafe, underutilized")).to_be_visible()
+        expect(exp.locator(".obs-text")).to_contain_text("I pass here daily.")   # round 40: the comment leads
+        need = pg.locator("li", has_text="I pass here daily.").locator(".need-rating")   # round 40: rating replaces the badge
+        expect(need).to_contain_text("Redesign need 8/10")
+        expect(need).to_contain_text("unsafe, underutilized")
         # one experience per person: the button now updates it
         pg.get_by_role("button", name="Update your experience").click()
         dlg = pg.get_by_role("dialog", name="Update your experience")
@@ -676,7 +679,7 @@ def run():
         pg.goto(BASE.replace("#", "") + "sandbox.html")
         pg.get_by_role("button", name="Back to defaults").click()
         pg.goto(BASE + "/browse")
-        expect(pg.locator("a.card-label").first).to_be_visible()
+        expect(pg.locator("a.card-record").first).to_be_visible()   # round 40: record card is the default
         step("sandbox preview applies in the app, reset restores default")
 
         # space page details from Sam's notes
@@ -725,16 +728,17 @@ def run():
         pg.screenshot(path="/home/claude/r4_maplanding.png")
         # pins: click shows the card in the search panel, with its connected spaces
         pg.get_by_role("button", name=re.compile("^Gateway threshold, Jaipur Darwaza \\(east side\\), approved")).click()
-        expect(pg.locator(".map-search a.card", has_text="Gateway threshold, Jaipur Darwaza (east side)")).to_be_visible()
+        expect(pg.locator(".map-card", has_text="Gateway threshold, Jaipur Darwaza (east side)")).to_be_visible()   # round 40: card on the map
         expect(pg.get_by_label("Search for a space")).to_be_visible()              # search stays in the panel
         expect(pg.get_by_role("heading", name=re.compile(r"Connected spaces \([1-9]\)"))).to_be_visible()
         expect(pg.locator(".map-search .result-btn", has_text="Bench ledge inside the Jaipur Darwaza arch")).to_contain_text("Inside this space")
         expect(pg).to_have_url(BASE + "/")                                   # did not navigate
         pg.screenshot(path="/home/claude/r11_pin.png")
         pg.locator(".map-search .result-btn", has_text="Bench ledge").click()
-        expect(pg.locator(".map-search a.card", has_text="Bench ledge")).to_be_visible()
+        expect(pg.locator(".map-card", has_text="Bench ledge")).to_be_visible()
         expect(pg.locator(".map-search .result-btn", has_text="Gateway threshold")).to_contain_text("Contains this space")
-        pg.locator(".map-search a.card").click()
+        expect(pg.locator(".map-card")).to_contain_text("View record")
+        pg.locator(".map-card").click()
         expect(pg.locator(".space-head h1")).to_have_text("Bench ledge inside the Jaipur Darwaza arch")
         pg.go_back()
         # locate: new place (default demo setting)
@@ -748,7 +752,7 @@ def run():
         pg.locator(".demo-control label", has_text="An existing space").click()
         panel(False)
         pg.get_by_role("button", name="Use my location").click()
-        expect(pg.locator(".map-search a.card", has_text="Stepwell terrace, Nahargarh foothill")).to_be_visible()
+        expect(pg.locator(".map-card", has_text="Stepwell terrace, Nahargarh foothill")).to_be_visible()
         expect(pg.get_by_text("You’re here")).to_be_visible()
         pg.get_by_role("button", name="Show all of Jaipur").click()
         pg.get_by_label("Search for a space").fill("stepwell")
@@ -904,10 +908,14 @@ def run():
         expect(pg.get_by_role("heading", name="What happens next")).to_be_visible()
         expect(pg.locator(".plans li")).to_have_count(4)
         pg.screenshot(path="/home/claude/r7_contest_closed.png", full_page=True)
+        # round 40: no contest running on s4, so no Contests tab; Options offers to host one
         pg.goto(BASE + "/space/s4?tab=contests")
-        expect(pg.locator(".contest-closed")).to_contain_text("Winner: Benches in the arch")
-        expect(pg.locator(".contest-closed")).to_contain_text("Construction of the benches")
-        step("contests grouped; closed shows winner and plans on contest and space page")
+        expect(pg.get_by_role("tab", name=re.compile("^Contests"))).to_have_count(0)
+        expect(pg.get_by_role("tab", name=re.compile("^Experiences"))).to_have_attribute("aria-selected", "true")
+        pg.locator(".space-head").get_by_role("button", name="Options").click()
+        pg.get_by_role("link", name="Request to host a contest").click()
+        expect(pg).to_have_url(re.compile(r"#/contest/request\?space=s4$"))
+        step("contests grouped; closed shows winner and plans on the contest page; space without a running contest offers to host one")
 
         # demo bar: space variations
         panel(True)
@@ -959,11 +967,11 @@ def run():
         pg.locator(".nt-popover textarea").fill("Is the hero too tall?")
         pg.keyboard.press("Control+Enter")
         pg.keyboard.press("d")
-        pg.locator(".summary-box h3").click()
+        pg.locator(".synthesis h3").click()
         pg.locator(".nt-popover textarea").fill("Rename this section?")
         pg.keyboard.press("Control+Enter")
         pg.keyboard.press("n")
-        pg.locator(".summary-box h3").click()
+        pg.locator(".synthesis h3").click()
         pg.locator(".nt-popover textarea").fill("Note on s2")
         pg.keyboard.press("Control+Enter")
         expect(pg.locator(".nt-group.nt-kind-discussion .nt-count")).to_have_text("0/2")
@@ -1069,8 +1077,9 @@ def run():
         expect(pg.get_by_label("Country")).to_be_visible()
         pg.get_by_label("Country").select_option("India")
         pg.get_by_label("City").select_option("Jaipur")
-        expect(pg.get_by_label("Type").locator("option").first).to_have_text("All types in Jaipur")
-        expect(pg.get_by_label("Type").locator("option")).to_have_count(6)        # only types found in Jaipur
+        chips = pg.locator(".type-chips label.chip")                          # round 40: type chips with counts
+        expect(chips.first).to_have_text(re.compile(r"^All \(\d+\)$"))
+        expect(chips).to_have_count(6)        # only types found in Jaipur
         step("visitor intro overlay once, About us, browse location filter with matching types")
 
         # round 10: architect approvals chip, profile links, report an update, create-space points and Other type
@@ -1227,8 +1236,9 @@ def run():
         role("Architect")
         pg.goto(BASE + "/space/s1")
         acts = pg.locator(".space-head-actions")
-        boxes = [acts.locator(sel).bounding_box() for sel in (".vote-line", ".btn-primary", "button:has-text('Options')")]
+        boxes = [acts.locator(sel).bounding_box() for sel in (".btn-primary", "button:has-text('Options')")]
         assert max(b["y"] for b in boxes) - min(b["y"] for b in boxes) < 12, boxes   # one line
+        assert pg.locator(".space-head .vote-line").bounding_box()["y"] > boxes[0]["y"], "votes sit below the actions (round 40)"
         pg.get_by_role("button", name="Options").click()
         pg.get_by_role("button", name="Designate designer").click()
         dd = pg.get_by_role("dialog", name="Designate designer")
@@ -1424,7 +1434,7 @@ def run():
         # round 19: pass-through-or-gather question, inline Optional markers, architect Contributions tab
         role("Community member")
         pg.goto(BASE + "/space/s3")
-        expect(pg.locator(".summary-grid dt", has_text="Pass through or gather")).to_be_visible()
+        expect(pg.locator(".synth-sub", has_text="Pass through or gather")).to_be_visible()
         expect(pg.locator(".space-header .badge, header .badge", has_text="Gathering spot").first).to_be_visible()
         pg.get_by_role("button", name=re.compile("(Add|Update) your experience")).first.click()
         dlg = pg.get_by_role("dialog")
@@ -1442,7 +1452,7 @@ def run():
         dlg.get_by_role("group", name=re.compile("^What needs fixing most")).locator("label.chip", has_text="Seating").click()
         dlg.get_by_role("button", name="Continue").click()
         dlg.get_by_role("button", name=re.compile("(Post|Update) experience")).click()
-        expect(pg.locator(".exp-answers dt", has_text="Pass through or gather").first).to_be_visible()
+        expect(pg.locator(".exp-answers dt", has_text="Pass through or gather").first).to_be_attached()   # folded under All answers
         expect(pg.get_by_text("(optional)")).to_have_count(0)
         pg.goto(BASE + "/browse")
         before = pg.locator("main .card-title").count()
@@ -1748,7 +1758,11 @@ def run():
         expect(pg).to_have_url(re.compile(r"#/space/"))
         assert pg.evaluate("window.__confetti || 0") == c0 + 1   # round 38: confetti for the build
         expect(pg.locator(".space-head .badge", has_text="Redesigned")).to_be_visible()
-        expect(pg.get_by_text(re.compile("built from “Jaali canopy"))).to_be_visible()
+        expect(pg.locator(".space-head").get_by_text(re.compile("built from “Jaali canopy"))).to_be_visible()
+        # round 40: the site-wide winner banner now says it was rebuilt, and links to the redesign
+        wb = pg.locator(".winner-banner")
+        expect(wb).to_contain_text("has been rebuilt from “Jaali canopy")
+        expect(wb.get_by_role("link", name="View redesign")).to_have_attribute("href", re.compile(r"#/contest/"))
         expect(pg.locator(".vote-line")).to_contain_text("0")
         shot("08_redesigned")
 
@@ -1962,7 +1976,7 @@ def run():
         tab = pg.locator(".tabs .tab").first
         assert "JetBrains Mono" in tab.evaluate("e => getComputedStyle(e).fontFamily")
         assert tab.evaluate("e => getComputedStyle(e).textTransform") == "uppercase"
-        assert "grayscale" in pg.locator(".imgbox img").first.evaluate("e => getComputedStyle(e).filter")
+        assert "grayscale" not in pg.locator(".imgbox img").first.evaluate("e => getComputedStyle(e).filter")   # round 40: photos in colour
         assert pg.locator(".header").bounding_box()["height"] < 80
         pg.goto(BASE + "/moderation")
         tally = pg.locator(".tally").first.bounding_box(); card = pg.locator(".tally").first.locator("xpath=..").bounding_box()
@@ -1973,7 +1987,77 @@ def run():
         panel(True)
         pg.locator("#demo-theme").select_option("grayscale")
         panel(False)
-        step("Monograph theme: Space Grotesk, Hanken Grotesk, JetBrains Mono, 0px corners, greyscale photos, round pins")
+        step("Monograph theme: Space Grotesk, Hanken Grotesk, JetBrains Mono, 0px corners, photos in colour, round pins")
+
+        # round 40: layout from the annotated Monograph mockups (every theme)
+        role("Architect")
+        pg.goto(BASE + "/")
+        # landing: map card beside the pin, How a space gets better, record cards, no sort control
+        pg.get_by_label("Search for a space").fill("Haveli courtyard")
+        pg.locator(".map-search .result-btn").first.click()
+        card = pg.locator(".map-card")
+        expect(card).to_contain_text("Haveli courtyard, Chandpole lane")
+        expect(card).to_contain_text("Status: Contest open")
+        expect(card).to_contain_text("View record")
+        expect(pg.locator(".map-search a.card")).to_have_count(0)            # the card moved onto the map
+        expect(pg.locator(".steps-row .step-num")).to_have_text(["01", "02", "03", "04"])
+        expect(pg.locator(".steps-row li .card")).to_have_count(0)           # no inner card
+        recent = pg.locator("section[aria-labelledby='recent-heading'] a.card-record")
+        expect(recent).to_have_count(3)
+        expect(recent.first.locator(".record-votes")).to_contain_text("for an upgrade")
+        expect(recent.first.locator(".record-link")).to_contain_text("View record")
+        expect(pg.locator("main").get_by_label("Sort by")).to_have_count(0)
+        # browse: type chips filter, sort by most recent
+        pg.goto(BASE + "/browse")
+        pg.locator(".type-chips label.chip", has_text="Stepwell").click()
+        cards = pg.locator("main a.card-record")
+        expect(cards.first).to_contain_text("Stepwell")
+        assert all("stepwell" in t.lower() for t in cards.locator(".record-kicker").all_inner_texts())
+        pg.get_by_label("Sort by").select_option("recent")
+        pg.locator(".type-chips label.chip").first.click()
+        # space page: actions under the location, photo credit, numbered tabs, contest box, consensus rule
+        pg.goto(BASE + "/space/s2")
+        loc = pg.locator(".space-head-text p.muted").first.bounding_box()
+        acts = pg.locator(".space-head-actions").bounding_box()
+        votes = pg.locator(".space-head .vote-line").bounding_box()
+        assert loc["y"] < acts["y"] < votes["y"], (loc, acts, votes)
+        expect(pg.locator(".photo-credit")).to_contain_text("Provided by:")
+        expect(pg.locator(".tabs .tab").first.locator(".tab-num")).to_have_text("01 / ")
+        expect(pg.locator(".space-head .contest-box")).to_contain_text("View brief")
+        expect(pg.locator(".consensus-meter")).to_have_count(0)               # under 10 responses
+        # experiences: synthesis cards with Redesign need, observations with a rating, answers folded
+        expect(pg.locator(".synth-card dt")).to_have_count(6)
+        expect(pg.locator(".synth-key dt")).to_contain_text("Redesign need")
+        ob = pg.locator("li.observation").first
+        expect(ob.locator(".avatar")).to_be_visible()
+        expect(ob.locator(".obs-text")).to_be_visible()
+        expect(ob.locator(".obs-answers")).not_to_have_attribute("open", "")
+        ob.locator(".obs-answers summary").click()
+        expect(ob.locator(".obs-answers")).to_have_attribute("open", "")
+        # Base Library: material log
+        pg.get_by_role("tab", name=re.compile("^Base Library")).click()
+        expect(pg.locator(".material-log dt", has_text="Materials")).to_be_visible()
+        # the amphitheatre's description comes from Wikipedia, credited
+        pg.goto(BASE + "/browse")
+        pg.get_by_label("Search").fill("Amphitheatre")
+        amph = pg.locator("main a.card-record", has_text="Amphitheatre, Jawahar Kala Kendra")
+        if amph.count():
+            expect(amph.first.locator(".record-desc")).to_contain_text("From Wikipedia")
+        # winner banner can be dismissed
+        if pg.locator(".winner-banner").count():
+            pg.locator(".winner-banner").get_by_role("button", name="Dismiss").click()
+            expect(pg.locator(".winner-banner")).to_have_count(0)
+        # sandbox: every component, with a theme picker
+        pg.goto(BASE.replace("#", "") + "sandbox.html")
+        expect(pg.get_by_role("heading", name="All components")).to_be_visible()
+        for name in ["Buttons", "Badges", "Map card (New)", "Record card (New default space card)", "Contest box (New)", "Votes and overall consensus (New)", "Synthesis cards (New)", "Field observation (New)", "Competition card (New)", "Material log (New)", "Winner banner (New)"]:
+            expect(pg.locator(".sb-item h3", has_text=name).first).to_be_visible()
+        expect(pg.locator(".sb-item .consensus-meter")).to_have_count(1)    # the sample
+        pg.locator(".sb-theme select").select_option("monograph")
+        assert pg.evaluate("document.documentElement.dataset.theme") == "monograph"
+        pg.locator(".sb-theme select").select_option("grayscale")
+        pg.goto(BASE + "/")
+        step("round 40: map card, numbered steps, record cards, type chips, header order, synthesis, observations, material log, sandbox catalogue")
 
         # every route loads for every role without errors
         routes = ["/", "/browse", "/space/s1", "/space/s1?tab=library", "/space/s1?tab=diagram", "/space/new", "/item/r1", "/item/m1", "/checkout?item=r4&rights=licence",

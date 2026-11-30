@@ -28,6 +28,7 @@ const fresh = (role = 'architect') => ({
   signupDismissed: false,
   failNextPayment: false,
   winCelebrations: [], // round 38: winners who still get confetti on their home page
+  winnerBannerHidden: null, // round 40: contest id whose winner banner was dismissed
   layout: 'tabs', // space page sections are tabs (decided in round 10)
   introSeen: false, // visitors see "What is an interstitial space?" once per visit
   architectKind: 'licensed', // demo control: the signed-in architect is 'licensed' or a 'student'
@@ -366,10 +367,12 @@ function reducer(s, a) {
       return toast({
         ...s,
         winCelebrations: wins,
+        winnerBannerHidden: null,
         contests: mapById(s.contests, a.contestId, (x) => ({
           ...x,
           status: 'closed',
           winner: a.entryId,
+          announcedAt: Date.now(),   // round 40: drives the site-wide winner banner
           plans: [
             { when: new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric' }), text: 'Winner announced; the co-host bought the design.', done: true },
             { when: 'Next', text: 'The co-host shares its plans for building the design.', done: false },
@@ -377,6 +380,8 @@ function reducer(s, a) {
         })),
       }, 'Winner picked — prize released from escrow');
     }
+    case 'HIDE_WINNER_BANNER':
+      return { ...s, winnerBannerHidden: a.contestId };
     case 'WIN_SEEN': {
       const mine = (s.winCelebrations || []).filter((w) => w.userId === a.userId);
       if (!mine.length) return s;

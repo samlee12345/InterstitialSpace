@@ -8,6 +8,15 @@ export const JKK_NAME = 'Amphitheatre, Jawahar Kala Kendra';
 export const isJkk = (space) => !!space && (!!space.jkk || /^(Amphitheatre|Kund)\b.*Jawahar Kala Kendra/i.test(space.name || ''));
 
 // Where the photo was taken: the centre of the kund (OpenStreetMap outline, way 1146531080).
+// Round 40: the description on cards and the map card. Two lead sentences from the
+// English Wikipedia article (CC BY-SA 4.0), shown with a "From Wikipedia" link. The
+// amphitheatre has no article of its own, so this describes the arts centre it sits in.
+export const JKK_WIKI = {
+  text: 'The Jawahar Kala Kendra (JKK) is a multi-arts center located in the city of Jaipur, India. It adapts and applies concepts from ancient architectural principles called the Vastu Vidya.',
+  title: 'Jawahar Kala Kendra',
+  url: 'https://en.wikipedia.org/wiki/Jawahar_Kala_Kendra',
+};
+
 export const JKK_POINT = { lat: 26.87632, lng: 75.80914, label: 'at Jawahar Kala Kendra, JLN Marg' };
 // About 31 m square: a third of the ~94 m main square of Correa's nine-square plan.
 export const JKK_SHAPE = { mode: 'rect', pts: [{ x: -15.5, y: 15.5 }, { x: 15.5, y: 15.5 }, { x: 15.5, y: -15.5 }, { x: -15.5, y: -15.5 }], r: 17 };

@@ -18,11 +18,13 @@ import './styles/theme-figma.css';
 import './styles/theme-monograph.css';
 import './styles/sandbox.css';
 import { DemoProvider, useDemo } from './state/DemoContext.jsx';
-import { SpaceCard, SPACE_CARD_VARIANTS } from './components/domain.jsx';
+import { SpaceCard, SPACE_CARD_VARIANTS, RedesignCard } from './components/domain.jsx';
+import { HowItWorks, MapCard } from './pages/Public.jsx';
+import { Consensus, ContestBox, ContestCard, MaterialLog, Observation, Synthesis } from './pages/Space.jsx';
 import { LANDING_VARIANTS } from './pages/Public.jsx';
-import { Badge, Button } from './components/ui.jsx';
-import { NotesBridge } from './components/Shell.jsx';
-import { DEFAULTS, resetChoices, setChoice, useChoices } from './design/choices.js';
+import { Badge, Banner, Button, Choice, Empty, FileDrop, Icon, ImageBox, Input, Select, StatusBadges, Steps, TabPanel, Tabs, Tally } from './components/ui.jsx';
+import { NotesBridge, WinnerBanner } from './components/Shell.jsx';
+import { DEFAULTS, THEMES, resetChoices, setChoice, useChoices } from './design/choices.js';
 
 const appUrl = (hash = '') => `${import.meta.env.BASE_URL}${import.meta.env.PROD ? `#${hash}` : hash.slice(1)}`;
 
@@ -94,6 +96,147 @@ function SandboxLanding() {
   );
 }
 
+
+// Round 40: every component, in whichever theme is picked at the top, so each one can be checked.
+function Item({ name, note, children }) {
+  return (
+    <article className="sb-item" data-screen-label={`Component: ${name}`}>
+      <div className="stack-xs">
+        <h3>{name}</h3>
+        {note && <p className="small muted prose">{note}</p>}
+      </div>
+      <Frame>{children}</Frame>
+    </article>
+  );
+}
+
+function SandboxCatalogue() {
+  const { state, get } = useDemo();
+  const [tab, setTab] = React.useState('experience');
+  const [chip, setChip] = React.useState('all');
+  const [seg, setSeg] = React.useState('all');
+  const [files, setFiles] = React.useState(['sketch-plan.pdf']);
+  const jkk = get.space('s16');
+  const s2 = get.space('s2');
+  const live = state.contests.find((c) => c.status === 'live') || state.contests[0];
+  const closed = state.contests.find((c) => c.status === 'closed' && c.winner);
+  const posts = state.comments.filter((c) => c.spaceId === 's16' && !c.archived);
+  const redesign = state.redesigns.find((r) => r.published);
+  const tabs = ['Experiences (4)', 'Base Library (1)', 'Redesigns (0)', 'Connected spaces (0)', 'Contests (1)'].map((label, i) => ({ id: ['experience', 'library', 'redesigns', 'related', 'contests'][i], label: <><span className="tab-num" aria-hidden="true">{String(i + 1).padStart(2, '0')} / </span>{label}</> }));
+  return (
+    <section className="stack-lg" data-screen-label="All components">
+      <div className="stack-sm">
+        <h2>All components</h2>
+        <p className="prose small">The real components from the prototype, with real demo data, in the theme picked at the top. Round 40 pieces from the Monograph mockups are marked New.</p>
+      </div>
+
+      <Item name="Type" note="Headings, body, small and muted text.">
+        <div className="stack-sm">
+          <h1>Amphitheatre, Jawahar Kala Kendra</h1>
+          <h2>What people say it’s like</h2>
+          <h3>Field observations</h3>
+          <p>Body text: calm and open between events; full and loud at festivals.</p>
+          <p className="small muted">Small muted text for metadata and hints.</p>
+        </div>
+      </Item>
+      <Item name="Buttons" note="Primary (one per screen), default, quiet, disabled, with an icon, link styled as a button.">
+        <div className="row">
+          <Button variant="primary">Add your experience</Button>
+          <Button>Upload redesign</Button>
+          <Button variant="quiet">Dismiss</Button>
+          <Button disabled>Upload redesign</Button>
+          <Button><Icon name="locate" />Use my location</Button>
+          <Button to="/contest/c1">View brief <span aria-hidden="true">→</span></Button>
+        </div>
+      </Item>
+      <Item name="Badges" note="Default, solid, accent (needs attention now), dashed (pending), status badges.">
+        <div className="row"><Badge>Courtyard</Badge><Badge kind="solid">Contest open</Badge><Badge kind="accent">Ready to judge</Badge><Badge kind="dashed">Pending</Badge><StatusBadges space={{ ...s2, status: 'pending' }} /><Badge>Verified</Badge></div>
+      </Item>
+      <Item name="Filter chips (New on Browse)" note="Types with counts on Browse spaces; selected inverts.">
+        <fieldset className="chips-field"><legend>Type</legend>
+          <div className="chips">{['all', 'courtyard', 'stepwell', 'gate'].map((t) => <label key={t} className="chip"><input type="radio" name="sb-chip" checked={chip === t} onChange={() => setChip(t)} /><span>{t === 'all' ? 'All (17)' : `${t[0].toUpperCase()}${t.slice(1)} (3)`}</span></label>)}</div>
+        </fieldset>
+      </Item>
+      <Item name="Segmented control" note="Status filter on Browse spaces.">
+        <fieldset className="segmented"><legend>Status</legend>
+          <div className="segmented-track">{['all', 'approved', 'pending'].map((v) => <label key={v} className="segment"><input type="radio" name="sb-seg" checked={seg === v} onChange={() => setSeg(v)} /><span>{v[0].toUpperCase() + v.slice(1)}</span></label>)}</div>
+        </fieldset>
+      </Item>
+      <Item name="Form fields" note="Text, search with icon, select, textarea, checkbox and radio choices, file drop.">
+        <div className="halves">
+          <div className="stack">
+            <Input label="Name of the space" placeholder="e.g. Steps beside the tea stall" />
+            <div className="field"><label htmlFor="sb-search">Search for a space</label><input id="sb-search" className="input input-search" type="search" placeholder="Search location or lat, lon" /></div>
+            <Select label="Sort by" options={[{ value: 'votes', label: 'Most votes' }, { value: 'recent', label: 'Most recent' }]} />
+          </div>
+          <div className="stack">
+            <Input label="Comments" textarea placeholder="How does it feel to be here?" />
+            <div className="row"><Choice name="sb-c" value="a" checked onChange={() => {}}>I’m here</Choice><Choice name="sb-c" value="b" onChange={() => {}}>I’m not there</Choice></div>
+            <FileDrop label="Drawings (optional)" files={files} onChange={setFiles} samples={['sketch-plan.pdf', 'section.dwg']} />
+          </div>
+        </div>
+      </Item>
+      <Item name="Tabs (New: numbered)" note="Space page tabs. Contests only appears while a contest is running.">
+        <Tabs idBase="sb" tabs={tabs} active={tab} onChange={setTab} />
+        <TabPanel idBase="sb" id={tab}><p className="small muted">Panel for {tab}.</p></TabPanel>
+      </Item>
+      <Item name="Steps" note="Progress through a wizard.">
+        <Steps steps={['Photos', 'Area', 'Questionnaire', 'Review']} current={1} />
+      </Item>
+      <Item name="Confirmation banner" note="After posting, publishing or submitting.">
+        <Banner banner={{ title: 'Redesign published', text: 'It shows on this space and in your portfolio.', links: [['/portfolio', 'Open your portfolio']] }} onClose={() => {}} />
+      </Item>
+      <Item name="Winner banner (New)" note="Across the top of every page once a winner is announced, with View redesign. Dismissible.">
+        {closed ? <WinnerBanner preview={closed} /> : <p className="small muted">No closed contest in the demo data.</p>}
+      </Item>
+      <Item name="Note and empty state">
+        <div className="stack"><p className="note">Pending approval: architects are checking that this is an interstitial space.</p><Empty title="No experiences yet"><p>Be the first to add one.</p></Empty></div>
+      </Item>
+      <Item name="Approval tally" note="Votes so far on Waiting for review.">
+        <Tally yes={2} no={1} />
+      </Item>
+      <Item name="Table">
+        <div className="table-wrap"><table><thead><tr><th>Space</th><th>Type</th><th>Votes so far</th></tr></thead><tbody><tr><td>Courtyard passage, Kishanpole lane</td><td>New space</td><td>2 yes, 1 no</td></tr><tr><td>Gateway niche, Jaipur Darwaza</td><td>New space</td><td>0 yes, 0 no</td></tr></tbody></table></div>
+      </Item>
+      <Item name="Map card (New)" note="Beside the selected pin on the landing map. The whole card opens the record.">
+        <div className="sb-map-card-frame">{jkk && <MapCard space={jkk} />}</div>
+      </Item>
+      <Item name="Record card (New default space card)" note="Recently documented and Browse spaces. The Wikipedia description shows for Jawahar Kala Kendra; other spaces show how people say it feels.">
+        <div className="grid grid-3">{[jkk, s2, get.space('s5')].filter(Boolean).map((sp) => <SpaceCard key={sp.id} space={sp} variant="record" headingLevel={4} />)}</div>
+      </Item>
+      <Item name="How a space gets better (New)" note="Four numbered cards on the landing page, no inner card.">
+        <HowItWorks />
+      </Item>
+      <Item name="Contest box (New)" note="In the space header while a contest runs.">
+        {live && <ContestBox contest={live} />}
+      </Item>
+      <Item name="Votes and overall consensus (New)" note="The consensus meter appears once 10 or more people have rated the space. The second one is a sample.">
+        <div className="stack">{jkk && <Consensus space={jkk} />}{jkk && <Consensus space={jkk} sample={{ n: 14, yes: 11, pct: 79 }} />}</div>
+      </Item>
+      <Item name="Photo card (New)" note="The header photo with who provided it.">
+        <figure className="photo-card sb-photo">{jkk && <ImageBox label="Photo" shape="portrait" src={jkk.photos[0]?.src} alt={jkk.photos[0]?.alt} />}<figcaption className="photo-credit">Provided by: {get.user(jkk?.photos[0]?.credit)?.name}</figcaption></figure>
+      </Item>
+      <Item name="Synthesis cards (New)" note="Top of the Experiences tab; Redesign need is highlighted.">
+        {jkk && <Synthesis space={jkk} posts={posts} />}
+      </Item>
+      <Item name="Field observation (New)" note="One experience: who, when, the comment, their redesign need rating, photos. All answers fold away.">
+        <ul className="list observations">{posts.slice(0, 1).map((c) => <Observation key={c.id} c={c} space={jkk} />)}</ul>
+      </Item>
+      <Item name="Competition card (New)" note="Contests tab, only while a contest runs.">
+        {live && <ContestCard contest={live} />}
+      </Item>
+      <Item name="Material log (New)" note="Base Library tab.">
+        {jkk && <MaterialLog space={jkk} />}
+      </Item>
+      {redesign && (
+        <Item name="Redesign card" note="Redesigns tab and portfolios.">
+          <div className="grid grid-tight"><RedesignCard redesign={redesign} /></div>
+        </Item>
+      )}
+    </section>
+  );
+}
+
 function Sandbox() {
   const choices = useChoices();
   const changed = Object.keys(DEFAULTS).filter((k) => choices[k] !== DEFAULTS[k]);
@@ -103,6 +246,13 @@ function Sandbox() {
         <div className="header-in">
           <a className="brand" href={appUrl('/')}>reSpace</a>
           <span className="small muted grow">Component sandbox</span>
+          <label className="row small sb-theme">Theme
+            <select className="input" value={choices.theme} onChange={(e) => setChoice('theme', e.target.value)}>
+              {THEMES.filter((t) => !t.more).map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}
+              <option disabled value="">──────────</option>
+              {THEMES.filter((t) => t.more).map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}
+            </select>
+          </label>
           <a className="btn" href={appUrl('/browse')}>Back to the prototype</a>
         </div>
       </header>
@@ -117,6 +267,8 @@ function Sandbox() {
             </p>
           )}
         </div>
+        <SandboxCatalogue />
+        <hr className="rule" />
         <SandboxSpaceCards />
         <hr className="rule" />
         <SandboxLanding />

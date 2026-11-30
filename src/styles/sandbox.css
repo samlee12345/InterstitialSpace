@@ -5,3 +5,10 @@
 .sb-frame .grid-tight { max-width: var(--width-browse-list); }
 .sb-frame-page { background: var(--color-surface); }
 code { font-size: var(--text-sm); background: var(--color-sunken); padding: 0 var(--space-1); border-radius: var(--radius-sm); }
+
+/* Round 40: component catalogue */
+.sb-item { display: flex; flex-direction: column; gap: var(--space-3); }
+.sb-theme select { width: auto; min-width: 16rem; }
+.sb-map-card-frame { position: relative; height: 26rem; background: var(--color-sunken); }
+.sb-map-card-frame .map-card { left: var(--space-5); }
+.sb-photo { max-width: 14rem; }

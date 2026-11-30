@@ -8,7 +8,7 @@
   stay round), no saturated colour. Space Grotesk headings, Hanken Grotesk body,
   JetBrains Mono for labels, codes, tallies and chips. Overlays (map search,
   menus, modals) get a dark hairline and a low offset shadow; panels are flat.
-  Photographs render in greyscale. Things that need attention are shown in
+  Photographs keep their colour (round 40). Things that need attention are shown in
   solid black rather than a colour. The fonts are bundled (Fontsource), so they
   work offline.
 
@@ -141,12 +141,8 @@
 /* Toasts: carbon slab */
 [data-theme="monograph"] .toast { border-radius: 0; }
 
-/* Photographs in greyscale; placeholders as vellum with a hairline */
+/* Photographs keep their colour (Sam, round 40); placeholders as vellum with a hairline */
 [data-theme="monograph"] .imgbox { border-color: var(--color-placeholder-line); }
-[data-theme="monograph"] .imgbox img,
-[data-theme="monograph"] .exp-photo img,
-[data-theme="monograph"] .photo-view img,
-[data-theme="monograph"] .map-popover-photo img { filter: grayscale(1); }
 [data-theme="monograph"] .imgbox span { font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.06em; }
 
 /* Map pins are the only curves */
@@ -162,3 +158,38 @@
 @media (prefers-reduced-motion: reduce) {
   [data-theme="monograph"] .btn { transition: none; }
 }
+
+/* Round 40: the mockup pieces */
+[data-theme="monograph"] .record-votes,
+[data-theme="monograph"] .record-kicker,
+[data-theme="monograph"] .record-link,
+[data-theme="monograph"] .map-card-status,
+[data-theme="monograph"] .map-card-meta,
+[data-theme="monograph"] .contest-box-kicker,
+[data-theme="monograph"] .consensus-label,
+[data-theme="monograph"] .synth-num,
+[data-theme="monograph"] .need-label,
+[data-theme="monograph"] .tab-num,
+[data-theme="monograph"] .winner-banner-tag,
+[data-theme="monograph"] .photo-credit,
+[data-theme="monograph"] .spec-list dt,
+[data-theme="monograph"] .contest-box .badge,
+[data-theme="monograph"] .stats { font-family: var(--mono-font-code); }
+[data-theme="monograph"] .spec-list dt,
+[data-theme="monograph"] .photo-credit { font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.06em; }
+[data-theme="monograph"] .step-num,
+[data-theme="monograph"] .synth-big,
+[data-theme="monograph"] .map-card-title,
+[data-theme="monograph"] .synth-card dt { font-family: var(--mono-font-display); }
+[data-theme="monograph"] .step-num { font-size: 2.5rem; font-weight: 500; letter-spacing: -0.03em; }
+[data-theme="monograph"] .synth-card { border-top-width: var(--border-thin); }
+[data-theme="monograph"] .synth-key { background: var(--color-sunken); border-color: var(--color-border-strong); }
+[data-theme="monograph"] .record-votes { background: var(--color-action); color: var(--color-text-inverse); font-size: 0.6875rem; }
+[data-theme="monograph"] .map-card { border-color: #27272a; }
+[data-theme="monograph"] .contest-box { border-left-color: var(--color-border-strong); }
+[data-theme="monograph"] .winner-banner { background: #09090b; }
+[data-theme="monograph"] .card-record,
+[data-theme="monograph"] .observations > li.observation,
+[data-theme="monograph"] .material-log,
+[data-theme="monograph"] .steps-row li { border-color: var(--color-border); }
+[data-theme="monograph"] .avatar { font-family: var(--mono-font-code); font-weight: 600; }

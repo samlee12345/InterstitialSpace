@@ -5,7 +5,7 @@ import { EditModal } from './Architect.jsx';
 import { celebrate } from '../components/Confetti.jsx';
 import { useDemo } from '../state/DemoContext.jsx';
 import { Badge, Banner, Button, Choice, Empty, FileDrop, FormActions, Icon, ImageBox, Input, Mine, Modal, Opt, Page, Select, StatusBadges, Steps, TabPanel, Tabs } from '../components/ui.jsx';
-import { ContestBadge, ContestPlans, GatheringBadge, activeContest, coverPhoto, RedesignCard, SpaceCard, UserLink, contestStatus, contestWinner, typeLabel } from '../components/domain.jsx';
+import { ContestBadge, ContestPlans, GatheringBadge, activeContest, coverPhoto, photoCredit, RedesignCard, SpaceCard, UserLink, contestStatus, contestWinner, typeLabel } from '../components/domain.jsx';
 import { Dropdown } from '../components/Shell.jsx';
 import { ReviewForm } from './Moderation.jsx';
 import { timeAgo } from '../lib/time.js';
@@ -81,6 +81,7 @@ function BaseLibrary({ space }) {
           </article>
         ))}
       </section>
+      <MaterialLog space={space} />
       <section className="stack-sm" aria-labelledby="lib-model-h">
         <h3 id="lib-model-h" className="h-sm">3D model</h3>
         {model ? (
@@ -98,6 +99,29 @@ function BaseLibrary({ space }) {
           <p className="note">The AI builds the model once the space has {cfg.aiDiagramMinPhotos} photos. This one has {space.photos.length}.</p>
         )}
       </section>
+    </section>
+  );
+}
+
+// Round 40: what the space is made of, compiled from the questionnaire and members' answers.
+export function MaterialLog({ space }) {
+  const q = space.questionnaire || {};
+  const pr = space.properties || {};
+  const rows = [
+    ['Materials', pr.materials],
+    ['Material detail', q.materiality],
+    ['Climate', pr.climate],
+    ['Built by', pr.authorship],
+  ].filter(([, v]) => v);
+  return (
+    <section className="stack-sm" aria-labelledby="lib-material-h">
+      <h3 id="lib-material-h" className="h-sm">Material log</h3>
+      {rows.length ? (
+        <div className="material-log">
+          <dl className="spec-list">{rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+          <p className="xs muted">Compiled by AI from the questionnaire and members’ experiences.</p>
+        </div>
+      ) : <p className="note">Nothing recorded yet. It fills in as people document the space.</p>}
     </section>
   );
 }
@@ -312,75 +336,115 @@ function ExperienceWizard({ space, mine, onClose, onPosted, initialPhotos = 0 })
   );
 }
 
+// Round 40: the six synthesis cards (Experiences tab), shared with the sandbox.
+export function Synthesis({ space, posts }) {
+  const { state } = useDemo();
+  const q = space.questionnaire || {};
+  const scored = posts.filter((c) => c.answers?.need !== undefined);
+  const avg = scored.length ? (scored.reduce((n, c) => n + c.answers.need, 0) / scored.length).toFixed(1) : null;
+  return (
+    <section className="synthesis" aria-labelledby="synth-h">
+      <div className="row between">
+        <h3 id="synth-h">What people say it’s like</h3>
+        <span className="xs muted">Summarised by AI from {posts.length} experiences and the questionnaire</span>
+      </div>
+      <dl className="synth-grid">
+        {[
+          ['How it feels', q.feelings],
+          ['Arriving and leaving', q.transition],
+          ['Materials', q.materiality],
+          ['Senses', q.sensory],
+          ['How it’s used', <>{space.properties.activity}<span className="synth-sub">Pass through or gather: {gatheringSummary(gatheringOf(space.id, state.comments))}</span></>],
+        ].map(([label, value], n) => (
+          <div key={label} className="synth-card">
+            <dt><span className="synth-num" aria-hidden="true">{String(n + 1).padStart(2, '0')}</span>{label}</dt>
+            <dd>{value || <span className="muted">Not answered yet</span>}</dd>
+          </div>
+        ))}
+        <div className="synth-card synth-key">
+          <dt><span className="synth-num" aria-hidden="true">06</span>Redesign need</dt>
+          <dd>{avg ? <><span className="synth-big">{avg}</span> out of 10, from {scored.length} {scored.length === 1 ? 'person' : 'people'}</> : 'Not rated yet'}</dd>
+        </div>
+      </dl>
+    </section>
+  );
+}
+
+// Round 40: one field observation: who, when, the comment, their redesign-need rating, photos.
+export function Observation({ c, space }) {
+  const { state, get } = useDemo();
+  const now = Date.now() + state.weekSkip * 7 * 86400000;
+  const u = get.user(c.userId);
+  const role = u?.role === 'architect' ? 'Architect' : u?.role === 'paid' ? 'Organisation' : 'Community member';
+  return (
+    <li className="experience observation">
+      <div className="stack-sm grow">
+        <div className="obs-head">
+          <span className="avatar" aria-hidden="true">{(u?.name || '?').split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase()}</span>
+          <div className="stack-xs grow">
+            <div className="row">
+              <UserLink id={c.userId} you={false} className="bold small" />
+              {u?.verified && <Badge>Verified</Badge>}
+              <span className="xs muted">{role}</span>
+              <Mine userId={c.userId} />
+            </div>
+            <div className="row xs muted">
+              {c.date && <time dateTime={c.date} title={c.date}>{timeAgo(c.updatedAt || c.date, now)}{c.updatedAt ? ' (updated)' : ''}</time>}
+              {!c.onSite && <span>off site</span>}
+            </div>
+          </div>
+        </div>
+        <p className="obs-text">{c.text}</p>
+        {c.answers?.need !== undefined && (
+          <div className="need-rating">
+            <span className="need-label">Redesign need {c.answers.need}/10</span>
+            <span className="need-bar" aria-hidden="true">{Array.from({ length: 10 }, (_, k) => <i key={k} className={k < c.answers.need ? 'on' : ''} />)}</span>
+            {c.answers.why?.length > 0 && <span className="xs muted">{c.answers.why.join(', ').toLowerCase()}</span>}
+          </div>
+        )}
+        <details className="obs-answers">
+          <summary className="small">All answers</summary>
+          <dl className="exp-answers small">
+            {EXPERIENCE_QUESTIONS.map((eq) => {
+              const v = c.answers?.[eq.id];
+              const shown = Array.isArray(v) ? v.join(', ') : v;
+              return shown ? <div key={eq.id}><dt>{ANSWER_LABEL[eq.id]}</dt><dd>{shown}</dd></div> : null;
+            })}
+            {c.drawings?.length > 0 && <div><dt>Drawings</dt><dd>{c.drawings.map((f) => <span key={f} className="file-chip">{f}</span>)}</dd></div>}
+          </dl>
+        </details>
+      </div>
+      {c.photoIds?.length > 0 && <ExpPhotos photos={c.photoIds.map((id) => space.photos.find((p) => p.id === id) || { id })} by={c.userId} />}
+    </li>
+  );
+}
+
 // ── Experiences: AI summary, then each member's comment with their photos ──
 function Experience({ space }) {
-  const { state, user, get } = useDemo();
-  const now = Date.now() + state.weekSkip * 7 * 86400000;
+  const { state, get } = useDemo();
   // Most relevant first: verified contributors, then more points.
   const posts = state.comments
     .filter((c) => c.spaceId === space.id && !c.archived)
     .sort((a, b) => (get.user(b.userId).verified ? 1 : 0) - (get.user(a.userId).verified ? 1 : 0) || get.user(b.userId).points - get.user(a.userId).points);
-  const scored = posts.filter((c) => c.answers?.need !== undefined);
-  const avg = scored.length ? (scored.reduce((n, c) => n + c.answers.need, 0) / scored.length).toFixed(1) : null;
-  const q = space.questionnaire;
-
   return (
     <section className="stack" data-screen-label="Experiences" aria-labelledby="exp-heading">
       <SectionHead id="exp-heading" title={`Experiences (${posts.length})`} note="How people use and feel about this space, with their photos. One per person; you can update yours with “Add your experience” above." />
 
-      <div className="summary-box">
-        <div className="row between">
-          <h3>What people say it’s like</h3>
-          <span className="xs muted">Summarised by AI from {posts.length} experiences and the questionnaire</span>
-        </div>
-        <dl className="summary-grid">
-          <div><dt>How it feels</dt><dd>{q.feelings}</dd></div>
-          <div><dt>Arriving and leaving</dt><dd>{q.transition}</dd></div>
-          <div><dt>Materials</dt><dd>{q.materiality}</dd></div>
-          <div><dt>Senses</dt><dd>{q.sensory}</dd></div>
-          <div><dt>How it’s used</dt><dd>{space.properties.activity}</dd></div>
-          <div><dt>Pass through or gather</dt><dd>{gatheringSummary(gatheringOf(space.id, state.comments))}</dd></div>
-          <div><dt>Redesign need</dt><dd>{avg ? `${avg} out of 10, from ${scored.length} ${scored.length === 1 ? 'person' : 'people'}` : 'Not rated yet'}</dd></div>
-        </dl>
-      </div>
+      <Synthesis space={space} posts={posts} />
 
-      <ul className="list">
-        {posts.map((c) => (
-          <li key={c.id} className="experience">
-            <div className="stack-sm grow">
-              <div className="row">
-                <UserLink id={c.userId} you={false} className="bold small" />
-                {get.user(c.userId).verified && <Badge>Verified</Badge>}
-                <Mine userId={c.userId} />
-                {c.date && <time className="xs muted" dateTime={c.date} title={c.date}>{timeAgo(c.updatedAt || c.date, now)}{c.updatedAt ? ' (updated)' : ''}</time>}
-                {!c.onSite && <span className="xs muted">off site</span>}
-              </div>
-              {c.answers?.need !== undefined && (
-                <div className="row small">
-                  <Badge kind={c.answers.need >= NEEDS_REDESIGN ? 'solid' : ''}>Redesign need {c.answers.need}/10{c.answers.why?.length ? `: ${c.answers.why.join(', ').toLowerCase()}` : ''}</Badge>
-                </div>
-              )}
-              <dl className="exp-answers small">
-                {EXPERIENCE_QUESTIONS.map((q) => {
-                  const v = c.answers?.[q.id];
-                  const shown = Array.isArray(v) ? v.join(', ') : v;
-                  return shown ? <div key={q.id}><dt>{ANSWER_LABEL[q.id]}</dt><dd>{shown}</dd></div> : null;
-                })}
-                <div><dt>Comments</dt><dd>{c.text}</dd></div>
-                {c.drawings?.length > 0 && <div><dt>Drawings</dt><dd>{c.drawings.map((f) => <span key={f} className="file-chip">{f}</span>)}</dd></div>}
-              </dl>
-            </div>
-            {c.photoIds?.length > 0 && <ExpPhotos photos={c.photoIds.map((id) => space.photos.find((p) => p.id === id) || { id })} by={c.userId} />}
-          </li>
-        ))}
-        {posts.length === 0 && <li className="muted">No experiences yet. Be the first to add one.</li>}
-      </ul>
+      <section className="stack" aria-labelledby="obs-h">
+        <h3 id="obs-h" className="h-sm">Field observations ({posts.length})</h3>
+        <ul className="list observations">
+          {posts.map((c) => <Observation key={c.id} c={c} space={space} />)}
+          {posts.length === 0 && <li className="muted">No experiences yet. Be the first to add one.</li>}
+        </ul>
+      </section>
     </section>
   );
 }
 
 // ── Contest: only rendered when this space has a contest. The whole card opens the contest. ──
-function ContestCard({ contest }) {
+export function ContestCard({ contest }) {
   const { isArchitect, user, get } = useDemo();
   const entered = user && contest.entries.some((e) => e.architectId === user.id);
   const won = contestWinner(contest);
@@ -396,18 +460,28 @@ function ContestCard({ contest }) {
       </section>
     );
   }
+  // Round 40: the competition card (Contests tab, only while it runs).
   return (
-    <section className="contest-card" data-screen-label="Contest" aria-labelledby={`contest-${contest.id}`}>
-      <div className="stack-sm grow">
+    <section className="contest-card competition-card" data-screen-label="Contest" aria-labelledby={`contest-${contest.id}`}>
+      <div className="stack">
         <div className="row"><Badge kind={contest.status === 'live' ? 'solid' : ''}>Contest: {contestStatus(contest).toLowerCase()}</Badge>{entered && <Badge>You entered</Badge>}</div>
-        <h2 id={`contest-${contest.id}`}><Link className="stretched" to={`/contest/${contest.id}`}>{contest.title}</Link></h2>
-        <p className="small">
-          <span className="display-sm">{contest.prize}</span> prize, and {contest.shortlistPay} to each of {contest.shortlistSize} shortlisted architects. Co-hosted by {contest.coHost}. Round 1 concepts due {contest.deadline}; round 2 proposals due {contest.deadline2}.
-        </p>
+        <h2 id={`contest-${contest.id}`}><Link to={`/contest/${contest.id}`}>{contest.title}</Link></h2>
+        {contest.brief && <p className="prose">{contest.brief}</p>}
+        <dl className="spec-list">
+          <div><dt>Prize</dt><dd>{contest.prize}</dd></div>
+          <div><dt>Shortlist</dt><dd>{contest.shortlistPay} to each of {contest.shortlistSize} architects</dd></div>
+          <div><dt>Co-host</dt><dd>{contest.coHost}</dd></div>
+          <div><dt>Round 1 concepts due</dt><dd>{contest.deadline}</dd></div>
+          <div><dt>Round 2 proposals due</dt><dd>{contest.deadline2}</dd></div>
+          <div><dt>Entries so far</dt><dd>{contest.entries.length}</dd></div>
+        </dl>
+        <div className="row">
+          {contest.status === 'live' && contest.phase !== 2 && !entered && (
+            <Button variant="primary" to={isArchitect ? `/contest/${contest.id}/enter` : '/architects'} title={isArchitect ? undefined : 'Architects enter contests: verify as an architect first'}>Submit an entry</Button>
+          )}
+          <Button to={`/contest/${contest.id}`}>View contest page</Button>
+        </div>
       </div>
-      {isArchitect && contest.status === 'live' && contest.phase !== 2 && !entered && (
-        <Button variant="primary" className="above-stretch" to={`/contest/${contest.id}/enter`}>Submit an entry</Button>
-      )}
     </section>
   );
 }
@@ -556,11 +630,12 @@ function UploadRedesign({ space, primary }) {
   return <Button variant={primary ? 'primary' : 'default'} to={isArchitect ? `/space/${space.id}/upload-redesign` : '/architects'} title={isArchitect ? undefined : 'Architects upload redesigns: verify as an architect first'}>Upload redesign</Button>;
 }
 
-function OptionsMenu({ space, onReport, onDesignate }) {
+function OptionsMenu({ space, live, onReport, onDesignate }) {
   const { need, isArchitect } = useDemo();
   return (
     <Dropdown label={<>Options <span className="caret" aria-hidden="true" /></>}>
       <button type="button" className="menu-item" onClick={() => need('report') && onReport()}>Report an update</button>
+      {!live && <Link className="menu-item" to={`/contest/request?space=${space.id}`}>Request to host a contest</Link>}
       {isArchitect && <button type="button" className="menu-item" onClick={onDesignate}>Designate designer</button>}
       <Link className="menu-item" to={`/removal/${space.id}`}>Request removal of space on platform</Link>
     </Dropdown>
@@ -614,8 +689,54 @@ function DesignateDesigner({ space, onClose }) {
   );
 }
 
+// Round 40: overall consensus on redesign need, once 10 or more people have answered.
+export const CONSENSUS_MIN = 10;
+function consensusOf(state, spaceId) {
+  const rated = state.comments.filter((c) => c.spaceId === spaceId && !c.archived && c.answers?.need !== undefined);
+  if (rated.length < CONSENSUS_MIN) return null;
+  const yes = rated.filter((c) => c.answers.need >= NEEDS_REDESIGN).length;
+  return { n: rated.length, yes, pct: Math.round((yes / rated.length) * 100) };
+}
+
+// Votes for an upgrade, plus the overall consensus once 10+ people have rated it.
+// `sample` lets the sandbox show the meter before a space reaches 10.
+export function Consensus({ space, sample }) {
+  const { state } = useDemo();
+  const consensus = sample || consensusOf(state, space.id);
+  return (
+    <div className="consensus">
+      <span className="vote-line"><span className="bold">{space.votes}</span> {space.votes === 1 ? 'vote' : 'votes'} for an upgrade</span>
+      {consensus && (
+        <div className="consensus-meter">
+          <span className="consensus-label">Overall consensus</span>
+          <div className="meter" role="img" aria-label={`${consensus.pct}% say it needs an upgrade`}><span style={{ width: `${consensus.pct}%` }} /></div>
+          <span className="small">{consensus.pct}% of {consensus.n} people say it needs an upgrade</span>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// Round 40: the running contest, in the header (the full card is in the Contests tab).
+export function ContestBox({ contest }) {
+  const stage = contestStatus(contest);
+  const due = contest.phase === 2 ? `Proposals due ${contest.deadline2}` : /^Round 1/i.test(stage) ? `Concepts due ${contest.deadline}` : null;
+  return (
+    <div className="contest-box">
+      <div className="stack-sm grow">
+        <span className="contest-box-kicker">Contest · {stage}</span>
+        <Link className="bold" to={`/contest/${contest.id}`}>{contest.title}</Link>
+        <span className="small muted">{contest.prize} prize · judged by {contest.coHost}</span>
+      </div>
+      {due && <span className="badge">{due}</span>}
+      <Button to={`/contest/${contest.id}`}>View brief <span aria-hidden="true">→</span></Button>
+    </div>
+  );
+}
+
 // Header with three layouts (Demo bar, Space page): the photo is portrait.
-// Details, then the pending notice (with Moderate), then votes and Options.
+// Round 40: details, then the actions right under the location, then the contest
+// box, votes and consensus; the photo card credits who provided the photo.
 function Header({ space, onReport, onDesignate, onModerate, onAddExperience, hasMine }) {
   const { get, user, isArchitect, isModerator, state } = useDemo();
   const live = activeContest(state, space.id);
@@ -624,6 +745,7 @@ function Header({ space, onReport, onDesignate, onModerate, onAddExperience, has
   const designer = space.designer && get.user(space.designer);
   const ext = space.designerExternal;
   const canModerate = (isArchitect || isModerator) && space.status === 'pending' && space.uploadedBy !== user?.id;
+  const creditId = photoCredit(space);
   const text = (
     <div className="space-head-text stack">
       <div className="stack-sm">
@@ -636,13 +758,17 @@ function Header({ space, onReport, onDesignate, onModerate, onAddExperience, has
         </p>
         {designer && <p className="small">Designed by <Link to={`/architect/${designer.id}`}>{designer.name}</Link></p>}
         {!designer && ext && <p className="small">Designed by {ext.name} <span className="muted">(not on the platform)</span></p>}
-        {live && <p className="small"><span className="bold">Contest:</span> <Link to={`/contest/${live.id}`}>{live.title}</Link> <span className="muted">· {contestStatus(live)}</span></p>}
-        {space.redesigned && (
-          <p className="small">
-            <span className="bold">Redesigned {space.redesigned.date}:</span> built from “{space.redesigned.title}” by <UserLink id={space.redesigned.architectId} />, winner of <Link to={`/contest/${space.redesigned.contestId}`}>the contest</Link>. Earlier experiences are in Archived.
-          </p>
-        )}
       </div>
+      <div className="space-head-actions">
+        <Button variant="primary" onClick={onAddExperience}>{hasMine ? 'Update your experience' : 'Add your experience'}</Button>
+        <UploadRedesign space={space} />
+        <OptionsMenu space={space} live={live} onReport={onReport} onDesignate={onDesignate} />
+      </div>
+      {space.redesigned && (
+        <p className="small">
+          <span className="bold">Redesigned {space.redesigned.date}:</span> built from “{space.redesigned.title}” by <UserLink id={space.redesigned.architectId} />, winner of <Link to={`/contest/${space.redesigned.contestId}`}>the contest</Link>. Earlier experiences are in Archived.
+        </p>
+      )}
       {space.status === 'pending' && (
         <div className="note row between pending-note">
           <span>Pending approval: architects are checking that this is an interstitial space, its location and area are right, and it isn’t already on the platform.</span>
@@ -652,19 +778,20 @@ function Header({ space, onReport, onDesignate, onModerate, onAddExperience, has
       {space.movedTo && get.space(space.movedTo) && (
         <p className="note">Declined: this is part of <Link to={`/space/${space.movedTo}`}>{get.space(space.movedTo).name}</Link>, so its contributions were moved there.</p>
       )}
-      <div className="space-head-actions">
-        <span className="vote-line"><span className="bold">{space.votes}</span> {space.votes === 1 ? 'vote' : 'votes'} for an upgrade</span>
-        <Button variant="primary" onClick={onAddExperience}>{hasMine ? 'Update your experience' : 'Add your experience'}</Button>
-        <UploadRedesign space={space} />
-        <OptionsMenu space={space} onReport={onReport} onDesignate={onDesignate} />
-      </div>
+      {live && <ContestBox contest={live} />}
+      <Consensus space={space} />
     </div>
   );
   return (
     <header className={`space-head space-head-${layout}`}>
       {layout === 'compact' && <div className="space-head-thumb"><ImageBox label="Photo" shape="portrait" src={coverPhoto(space)?.src} alt={coverPhoto(space)?.alt} /></div>}
       {text}
-      {layout === 'portrait' && <div className="space-head-photo"><ImageBox label="Photo of the space (portrait)" shape="portrait" src={coverPhoto(space)?.src} alt={coverPhoto(space)?.alt} /></div>}
+      {layout === 'portrait' && (
+        <figure className="space-head-photo photo-card">
+          <ImageBox label="Photo of the space (portrait)" shape="portrait" src={coverPhoto(space)?.src} alt={coverPhoto(space)?.alt} />
+          {creditId && get.user(creditId) && <figcaption className="photo-credit">Provided by: <UserLink id={creditId} you={false} /></figcaption>}
+        </figure>
+      )}
       {layout === 'strip' && (
         <ul className="space-head-photos" aria-label="Photos of the space">
           {Array.from({ length: Math.min(6, Math.max(space.photos.length, 1)) }, (_, i) => <li key={i}><ImageBox label={space.photos.length ? `Photo ${i + 1}` : 'No photos yet'} shape="portrait" src={space.photos[i]?.src} alt={space.photos[i]?.alt} /></li>)}
@@ -688,7 +815,7 @@ export default function Space() {
   const [params, setParams] = useSearchParams();
   const loc = useLocation();
   const nav = useNavigate();
-  const { state, get, user, isPaid, need } = useDemo();
+  const { state, get, user, need } = useDemo();
   const [reporting, setReporting] = useState(false);
   const [designating, setDesignating] = useState(false);
   const [moderating, setModerating] = useState(false);
@@ -700,7 +827,9 @@ export default function Space() {
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const space = get.space(id);
   // Round 30: Archived only appears once the space has been updated (an earlier round exists).
-  const tabs = TABS.filter((t) => t.id !== 'archived' || (space?.archive || []).length > 0);
+  // Round 40: Contests only appears while a contest is running (closed ones are on the contest pages).
+  const running = space ? activeContest(state, space.id) : null;
+  const tabs = TABS.filter((t) => (t.id !== 'archived' || (space?.archive || []).length > 0) && (t.id !== 'contests' || !!running));
   const asked = { diagram: 'library', model: 'library' }[params.get('tab')] || params.get('tab');   // old links
   const tab = tabs.some((t) => t.id === asked) ? asked : 'experience';
   const banner = loc.state?.banner;
@@ -722,7 +851,7 @@ export default function Space() {
       </Page>
     );
   }
-  const contests = state.contests.filter((c) => c.spaceId === space.id);
+  const contests = running ? [running] : [];
   const related = { parent: space.parentId ? get.space(space.parentId) : null, children: state.spaces.filter((x) => x.parentId === space.id && !x.removed) };
   const pendingUpdate = state.updateReports.find((r) => r.spaceId === space.id && r.status === 'pending');
   const mine = user && state.comments.find((c) => c.spaceId === space.id && c.userId === user.id && !c.archived);
@@ -751,21 +880,14 @@ export default function Space() {
         </div>
       )}
 
-      <Tabs idBase="space" tabs={tabs.map((t) => ({ ...t, label: `${t.label} (${counts[t.id]})` }))} active={tab} onChange={(t) => setParams({ tab: t }, { replace: true })} />
+      <Tabs idBase="space" tabs={tabs.map((t, i) => ({ ...t, label: <><span className="tab-num" aria-hidden="true">{String(i + 1).padStart(2, '0')} / </span>{`${t.label} (${counts[t.id]})`}</> }))} active={tab} onChange={(t) => setParams({ tab: t }, { replace: true })} />
       <TabPanel idBase="space" id={tab}>
         {tab === 'experience' && <Experience space={space} />}
         {tab === 'library' && <BaseLibrary space={space} />}
         {tab === 'redesigns' && <Redesigns space={space} />}
         {tab === 'related' && <RelatedSpaces space={space} />}
         {tab === 'archived' && <Archived space={space} />}
-        {tab === 'contests' && (contests.length > 0 ? (
-          contests.map((c) => <ContestCard key={c.id} contest={c} />)
-        ) : (
-          <Empty title="No contest for this space">
-            <p>Contests start from spaces the community has documented and voted on.</p>
-            <div className="row"><Button to="/contests">Browse contests</Button>{isPaid && <Button to="/contest/request">Request to host a contest</Button>}</div>
-          </Empty>
-        ))}
+        {tab === 'contests' && contests.map((c) => <ContestCard key={c.id} contest={c} />)}
       </TabPanel>
       {reporting && <ReportUpdate space={space} onClose={() => setReporting(false)} />}
       {adding && user && (

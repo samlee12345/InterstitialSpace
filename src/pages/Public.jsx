@@ -3,14 +3,14 @@ import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { useDemo } from '../state/DemoContext.jsx';
 import { Button, Choice, DemoOnly, Empty, FormActions, Icon, ImageBox, Input, Modal, Page, Select } from '../components/ui.jsx';
 import { gatheringOf } from '../lib/gathering.js';
-import { Contributions, MapBox, SpaceCard, distanceM, matchesSearch, parseLatLng, typeLabel } from '../components/domain.jsx';
+import { Contributions, MapBox, SpaceCard, activeContest, coverPhoto, distanceM, matchesSearch, parseLatLng, spaceDescription, typeLabel } from '../components/domain.jsx';
 import { useChoices } from '../design/choices.js';
 
 const VISITOR_LIMIT = 10;
 
 // What the section under the hero says. Compare in the sandbox; the chosen one is in design/choices.js.
 // Every claim here comes from the dev spec; nothing new is promised.
-function HowItWorks() {
+export function HowItWorks() {
   const steps = [
     ['Document a space', 'Anyone with an account photographs a stoop, step or courtyard and says how it feels and what should change. Documentation is free and open.'],
     ['Vote for what needs fixing', 'Votes, worth more when cast on site, show architects, local authorities and contest co-hosts which spaces people care about most.'],
@@ -21,8 +21,9 @@ function HowItWorks() {
     <section className="stack" aria-labelledby="how-heading">
       <h2 id="how-heading">How a space gets better</h2>
       <ol className="steps-row">
-        {steps.map(([title, text]) => (
+        {steps.map(([title, text], i) => (
           <li key={title}>
+            <span className="step-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
             <h3>{title}</h3>
             <p className="small">{text}</p>
           </li>
@@ -97,7 +98,7 @@ function RecentlyDocumented() {
         <h2 id="recent-heading">Recently documented</h2>
         <Link to="/browse">See all spaces</Link>
       </div>
-      <div className="grid">{visibleSpaces.slice(0, 4).map((s) => <SpaceCard key={s.id} space={s} />)}</div>
+      <div className="grid grid-3">{visibleSpaces.slice(0, 3).map((s) => <SpaceCard key={s.id} space={s} />)}</div>
     </section>
   );
 }
@@ -148,7 +149,7 @@ function SelectedSpace({ space, onClose, onSelect }) {
         <span className="xs muted">Selected on the map</span>
         <button type="button" className="link-btn small" onClick={onClose}>Clear<span className="visually-hidden"> selection</span></button>
       </div>
-      <SpaceCard space={space} variant="row" headingLevel={2} />
+      <h2 className="h-sm">{space.name}</h2>
       <section className="stack-sm" aria-labelledby="connected-h">
         <h3 id="connected-h" className="demo-h">Connected spaces ({connected.length})</h3>
         {connected.length === 0 ? (
@@ -167,6 +168,33 @@ function SelectedSpace({ space, onClose, onSelect }) {
         )}
       </section>
     </div>
+  );
+}
+
+// Round 40: the selected space as a card on the map, beside its pin (the map centres on it).
+export function MapCard({ space }) {
+  const { state, get } = useDemo();
+  const live = activeContest(state, space.id);
+  const desc = spaceDescription(space);
+  const photo = coverPhoto(space);
+  const designer = space.designer ? get.user(space.designer)?.name : space.designerExternal?.name?.replace(/\s*\(.*$/, '');
+  const status = live ? 'Contest open' : space.redesigned ? 'Redesigned' : space.status === 'pending' ? 'Pending approval' : 'Approved';
+  return (
+    <Link to={`/space/${space.id}`} className="map-card" aria-label={`${space.name}: view record`}>
+      <div className="map-card-img">
+        <ImageBox label="Photo" src={photo?.src} alt={photo?.alt} />
+        <span className="record-votes">{space.votes} {space.votes === 1 ? 'vote' : 'votes'}</span>
+      </div>
+      <div className="map-card-body">
+        <h2 className="map-card-title">{space.name}</h2>
+        <span className="map-card-meta">{designer ? `Designed by ${designer}` : typeLabel(space.type)} · {space.city || 'Jaipur'}</span>
+        {desc.text && <p className="xs map-card-desc">{desc.text}</p>}
+        <div className="map-card-foot">
+          <span className="map-card-status">Status: {status}</span>
+          <span className="record-link">View record <span aria-hidden="true">→</span></span>
+        </div>
+      </div>
+    </Link>
   );
 }
 
@@ -192,7 +220,7 @@ function MapLanding() {
   const pins = q.trim() && !selected ? results : visibleSpaces;
   const focus = selected ? { lat: selected.lat, lng: selected.lng } : locate === 'new' ? me : point && q.trim() ? point : null;
 
-  const select = (s) => { setSelectedId(s.id); setLocate('idle'); setTimeout(() => panel.current?.querySelector('.selected-space a')?.focus(), 0); };
+  const select = (s) => { setSelectedId(s.id); setLocate('idle'); setTimeout(() => document.querySelector('.map-card')?.focus(), 0); };
   const back = () => { setSelectedId(null); setLocate('idle'); setMe(null); };
   const addPlace = (name) => {
     const to = `/space/new${name ? `?name=${encodeURIComponent(name)}` : ''}`;
@@ -274,7 +302,7 @@ function MapLanding() {
       <p className="small">A map of everyday in-between spaces in Jaipur, documented by the people who use them. Architects propose redesigns, and the platform is a co-op owned by its members.</p>
       <form onSubmit={(e) => { e.preventDefault(); if (results.length === 1) select(results[0]); }}>
         <label htmlFor="map-q" className="small bold">Search for a space</label>
-        <input id="map-q" className="input" type="search" value={q} onChange={(e) => { setQ(e.target.value); if (selectedId) setSelectedId(null); }} placeholder="Search location or lat, lon" autoComplete="off" />
+        <input id="map-q" className="input input-search" type="search" value={q} onChange={(e) => { setQ(e.target.value); if (selectedId) setSelectedId(null); }} placeholder="Search location or lat, lon" autoComplete="off" />
       </form>
       <div><Button onClick={locateMe}><Icon name="locate" />Use my location</Button></div>
       {below}
@@ -296,6 +324,7 @@ function MapLanding() {
         label={null}
       >
         <div className="map-search" role="region" aria-label="Search and details" ref={panel}>{content}</div>
+        {selected && <MapCard space={selected} />}
         {focus && <button type="button" className="btn map-zoom-out" onClick={back}>Show all of Jaipur</button>}
         <span className="map-label map-label-bl">Dashed pins are pending.</span>
       </MapBox>
@@ -343,6 +372,7 @@ export function Landing() {
 
 const SORTS = {
   votes: { label: 'Most votes', fn: (a, b) => b.votes - a.votes },
+  recent: { label: 'Most recent', fn: (a, b) => (b.addedAt || '').localeCompare(a.addedAt || '') },
   photos: { label: 'Most photos', fn: (a, b) => b.photos.length - a.photos.length },
   name: { label: 'Name (A to Z)', fn: (a, b) => a.name.localeCompare(b.name) },
 };
@@ -394,8 +424,19 @@ export function Browse() {
           <div className="row row-end filters">
             <Select label="Country" value={country} onChange={(e) => { setCountry(e.target.value); setCity('all'); }} options={[{ value: 'all', label: 'All countries' }, ...countries.map((c) => ({ value: c, label: c }))]} />
             <Select label="City" value={city} onChange={(e) => setCity(e.target.value)} options={[{ value: 'all', label: 'All cities' }, ...cities.map((c) => ({ value: c, label: c }))]} />
-            <Select label="Type" value={typeNow} onChange={(e) => setType(e.target.value)} options={types.map((t) => ({ value: t, label: t === 'all' ? `All types in ${city !== 'all' ? city : country !== 'all' ? country : 'all places'}` : typeLabel(t) }))} />
           </div>
+          {/* Round 40: types as filter chips with counts (moved here from the landing mockup) */}
+          <fieldset className="chips-field type-chips">
+            <legend>Type</legend>
+            <div className="chips">
+              {types.map((t) => (
+                <label key={t} className="chip">
+                  <input type="radio" name="type" value={t} checked={typeNow === t} onChange={() => setType(t)} />
+                  <span>{t === 'all' ? 'All' : typeLabel(t)} ({t === 'all' ? inPlace.length : inPlace.filter((x) => x.type === t).length})</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
           <div className="row row-end">
             <fieldset className="segmented">
               <legend>Status</legend>

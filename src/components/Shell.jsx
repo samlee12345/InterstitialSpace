@@ -126,6 +126,31 @@ function AccountMenu() {
   );
 }
 
+// Round 40: site-wide dark banner once a contest winner is announced (this session).
+export function WinnerBanner({ preview }) {
+  const { state, get, dispatch } = useDemo();
+  const latest = preview || state.contests.filter((c) => c.status === 'closed' && c.announcedAt).sort((a, b) => b.announcedAt - a.announcedAt)[0];
+  if (!latest || (!preview && state.winnerBannerHidden === latest.id)) return null;
+  const space = get.space(latest.spaceId);
+  const entry = latest.entries.find((e) => e.id === latest.winner);
+  if (!space || !entry) return null;
+  const built = !!latest.built || space.redesigned?.contestId === latest.id;
+  return (
+    <div className="winner-banner" role="region" aria-label="Contest result">
+      <div className="winner-banner-in">
+        <span className="winner-banner-tag">Winner</span>
+        <p className="grow">
+          {built
+            ? <>{space.name} has been rebuilt from “{entry.title}”, the winning design chosen by {latest.coHost}.</>
+            : <>{latest.coHost} chose “{entry.title}” as the winning design for {space.name} and will rebuild it.</>}
+        </p>
+        <Link to={`/contest/${latest.id}`} className="winner-banner-link">View redesign <span aria-hidden="true">→</span></Link>
+        <button type="button" className="winner-banner-close" aria-label="Dismiss" onClick={() => dispatch({ type: 'HIDE_WINNER_BANNER', contestId: latest.id })}><Icon name="close" /></button>
+      </div>
+    </div>
+  );
+}
+
 function Header() {
   const { isMember, isArchitect, user, role } = useDemo();
   return (
@@ -688,6 +713,7 @@ export default function Shell() {
     <>
       <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus(); }}>Skip to content</a>
       <Header />
+      <WinnerBanner />
       <Outlet />
       <Footer />
       <SignupPrompt />
