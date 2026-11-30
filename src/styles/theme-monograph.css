@@ -1,0 +1,164 @@
+/*
+  theme-monograph.css — optional "Monograph" theme (round 39).
+  Source: "DESIGN - Monograph theme.md" in the Design Project folder (Sam's
+  Google Stitch design system "Architectural Monograph").
+
+  Austere, civic, archival: paper white, carbon-black ink, zinc greys, 1px
+  hairlines like sectional line weights, 0px corners everywhere (only map pins
+  stay round), no saturated colour. Space Grotesk headings, Hanken Grotesk body,
+  JetBrains Mono for labels, codes, tallies and chips. Overlays (map search,
+  menus, modals) get a dark hairline and a low offset shadow; panels are flat.
+  Photographs render in greyscale. Things that need attention are shown in
+  solid black rather than a colour. The fonts are bundled (Fontsource), so they
+  work offline.
+
+  The DESIGN.md front matter lists a faintly violet surface (#fbf8ff); the
+  written spec says paper white (#FFFFFF) and zinc greys, which is what is used.
+
+  Scoped to html[data-theme="monograph"], set from Demo controls › Theme. To
+  drop it, delete this file, its imports in main.jsx and sandbox.jsx, its entry
+  in THEMES (src/design/choices.js) and the three @fontsource packages.
+*/
+@import '@fontsource/space-grotesk/latin-500.css';
+@import '@fontsource/space-grotesk/latin-600.css';
+@import '@fontsource/hanken-grotesk/latin-400.css';
+@import '@fontsource/hanken-grotesk/latin-500.css';
+@import '@fontsource/hanken-grotesk/latin-600.css';
+@import '@fontsource/jetbrains-mono/latin-400.css';
+@import '@fontsource/jetbrains-mono/latin-500.css';
+@import '@fontsource/jetbrains-mono/latin-600.css';
+
+[data-theme="monograph"] {
+  --color-bg: #ffffff;
+  --color-surface: #ffffff;
+  --color-sunken: #f4f4f5;            /* washed concrete / vellum */
+  --color-border: #e4e4e7;            /* hairline */
+  --color-border-strong: #09090b;
+  --color-text: #09090b;              /* carbon ink */
+  --color-text-muted: #71717a;        /* zinc metadata */
+  --color-text-inverse: #ffffff;
+  --color-action: #09090b;
+  --color-action-hover: #27272a;
+  --color-accent: #09090b;            /* no saturated colour: attention is solid black */
+  --color-accent-strong: #09090b;
+  --color-accent-soft: #f4f4f5;
+  --color-placeholder: #f4f4f5;
+  --color-placeholder-line: #d4d4d8;
+
+  --font-body: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --mono-font-display: "Space Grotesk", "Hanken Grotesk", system-ui, sans-serif;
+  --mono-font-code: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --text-xl: 1.375rem;                /* headline-md 22px */
+  --text-2xl: 2rem;                   /* headline-lg 32px */
+  --text-3xl: 3.5rem;                 /* display-hero 56px */
+  --leading-body: 1.625;              /* body-lg 16/26 */
+
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-pill: 0;
+  --shadow-1: none;
+  --shadow-2: 0 4px 16px -2px rgb(9 9 11 / 0.08), 0 1px 2px 0 rgb(9 9 11 / 0.04);
+  accent-color: #09090b;
+}
+
+[data-theme="monograph"] body { letter-spacing: -0.005em; }
+
+/* Headlines: Space Grotesk */
+[data-theme="monograph"] h1,
+[data-theme="monograph"] h2,
+[data-theme="monograph"] h3,
+[data-theme="monograph"] .brand { font-family: var(--mono-font-display); }
+[data-theme="monograph"] h1 { font-weight: 600; letter-spacing: -0.03em; line-height: 1.14; }
+[data-theme="monograph"] h2 { font-weight: 500; letter-spacing: -0.02em; line-height: 1.25; }
+[data-theme="monograph"] h3 { font-weight: 600; letter-spacing: 0; }
+
+/* Mono for codes, tallies and small labels */
+[data-theme="monograph"] .badge,
+[data-theme="monograph"] .chip span,
+[data-theme="monograph"] th,
+[data-theme="monograph"] .crumbs,
+[data-theme="monograph"] .breadcrumbs,
+[data-theme="monograph"] .imgbox span { font-family: var(--mono-font-code); }
+[data-theme="monograph"] .badge { font-size: 0.6875rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; border-color: var(--color-border); }
+[data-theme="monograph"] .badge-solid,
+[data-theme="monograph"] .badge-accent { border-color: var(--color-action); }
+[data-theme="monograph"] th { font-size: 0.6875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-text-muted); }
+
+/* Form labels: uppercase micro-labels in zinc */
+[data-theme="monograph"] .field > label,
+[data-theme="monograph"] .field > .label,
+[data-theme="monograph"] .segmented legend { font-family: var(--mono-font-code); font-size: 0.6875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-text-muted); }
+
+/* Buttons: sharp; black primary; outlined secondary */
+[data-theme="monograph"] .btn { border-color: var(--color-border-strong); font-weight: 500; transition: background-color 0.12s ease; }
+[data-theme="monograph"] .btn:hover { background: var(--color-sunken); }
+[data-theme="monograph"] .btn-primary:hover { background: var(--color-action-hover); }
+[data-theme="monograph"] .btn:active { opacity: 0.85; }
+[data-theme="monograph"] .btn-quiet { border-color: transparent; }
+[data-theme="monograph"] .btn-quiet:hover { background: var(--color-sunken); }
+
+/* Inputs: hairline, black on focus, no glow (keyboard focus still outlined) */
+[data-theme="monograph"] .input { border-color: var(--color-border); }
+[data-theme="monograph"] .input:focus { border-color: var(--color-border-strong); box-shadow: none; }
+[data-theme="monograph"] :focus-visible { outline: var(--border-thick) solid var(--color-border-strong); outline-offset: var(--border-thick); }
+
+/* Chips and filters */
+[data-theme="monograph"] .chip span { border-color: var(--color-border); color: var(--color-text-muted); font-size: 0.75rem; letter-spacing: 0.04em; }
+[data-theme="monograph"] .chip input:checked + span { border-color: var(--color-action); color: var(--color-text-inverse); }
+
+/* Tabs: mono, uppercase, a black rule under the open one */
+[data-theme="monograph"] .tabs { border-bottom: var(--border-thin) solid var(--color-border); gap: var(--space-5); }
+[data-theme="monograph"] .tab { font-family: var(--mono-font-code); font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; background: transparent; border: 0; border-bottom: var(--border-thick) solid transparent; padding-inline: 0; color: var(--color-text-muted); }
+[data-theme="monograph"] .tab:hover { color: var(--color-text); }
+[data-theme="monograph"] .tab[aria-selected="true"] { background: transparent; color: var(--color-text); border-bottom-color: var(--color-text); margin-bottom: calc(var(--border-thin) * -1); }
+
+/* Flat panels framed by hairlines */
+[data-theme="monograph"] .card,
+[data-theme="monograph"] .contest-card,
+[data-theme="monograph"] .teaser-cta > div,
+[data-theme="monograph"] .table-wrap,
+[data-theme="monograph"] .alert { border: var(--border-thin) solid var(--color-border); box-shadow: none; }
+/* Floating overlays: dark hairline plus the low offset shadow */
+[data-theme="monograph"] .map-search,
+[data-theme="monograph"] .menu,
+[data-theme="monograph"] .modal { border: var(--border-thin) solid #27272a; box-shadow: var(--shadow-2); }
+/* Recessed plates */
+[data-theme="monograph"] .summary-box,
+[data-theme="monograph"] .note { background: var(--color-sunken); border: var(--border-thin) solid var(--color-border); }
+
+/* Attention: black frame, not a colour */
+[data-theme="monograph"] .banner { background: var(--color-sunken); border: var(--border-thin) solid var(--color-border-strong); border-left-width: 4px; }
+
+/* Header: paper white, hairline */
+[data-theme="monograph"] .header { background: var(--color-bg); border-bottom-color: var(--color-border); }
+[data-theme="monograph"] .brand { font-weight: 600; letter-spacing: -0.02em; border-width: var(--border-thin); }
+[data-theme="monograph"] .nav { column-gap: var(--space-2); }
+[data-theme="monograph"] .nav a { font-size: 0.875rem; white-space: nowrap; }
+[data-theme="monograph"] .nav a.active, [data-theme="monograph"] .nav a[aria-current="page"] { font-weight: 500; }
+[data-theme="monograph"] .header-link { font-size: 0.875rem; }
+[data-theme="monograph"] .header .btn { padding-inline: var(--space-3); }
+
+/* Toasts: carbon slab */
+[data-theme="monograph"] .toast { border-radius: 0; }
+
+/* Photographs in greyscale; placeholders as vellum with a hairline */
+[data-theme="monograph"] .imgbox { border-color: var(--color-placeholder-line); }
+[data-theme="monograph"] .imgbox img,
+[data-theme="monograph"] .exp-photo img,
+[data-theme="monograph"] .photo-view img,
+[data-theme="monograph"] .map-popover-photo img { filter: grayscale(1); }
+[data-theme="monograph"] .imgbox span { font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* Map pins are the only curves */
+[data-theme="monograph"] .pin,
+[data-theme="monograph"] .pin::before,
+[data-theme="monograph"] .pin-me,
+[data-theme="monograph"] .spinner,
+[data-theme="monograph"] .demo-notes,
+[data-theme="monograph"] .dot { border-radius: 50vh; }
+[data-theme="monograph"] .pin-num { font-family: var(--mono-font-code); }
+[data-theme="monograph"] .map-real .leaflet-tile-pane { filter: grayscale(1) contrast(0.92) brightness(1.06); }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="monograph"] .btn { transition: none; }
+}

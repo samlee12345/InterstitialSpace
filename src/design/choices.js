@@ -9,7 +9,7 @@ export const DEFAULTS = {
   createFlow: 'popover', // Create new space: 'inline' (A), 'overlay' (B: photos first in an overlay), 'confirm' (C: nearby-space confirmation overlay after the area)
   landingLayout: 'map', // the map is the landing page (round 10: map first only)
   spaceHeader: 'portrait', // space page header: 'portrait' (photo right of the title), 'strip' (photo strip under it), 'compact' (thumbnail in the title row)
-  theme: 'grayscale', // 'grayscale' (default), 'editorial', 'exa', 'capacity' or 'figma' (styles/theme-*.css), switched in Demo controls › Theme
+  theme: 'grayscale', // 'grayscale' (default), 'monograph', 'capacity', 'figma', 'editorial' or 'exa' (styles/theme-*.css), switched in Demo controls › Theme
   contestEligibility: 'both', // who can enter contests: 'both', 'licensed' (licensed architects only), 'students' (students, paired with a licensed architect)
 };
 
@@ -29,6 +29,7 @@ let current = read();
 // The theme is a data-theme attribute on <html>; theme CSS files scope to it.
 export const THEMES = [
   { id: 'grayscale', label: 'Grayscale (default)' },
+  { id: 'monograph', label: 'Monograph: paper white, sharp, mono labels' },
   { id: 'capacity', label: 'Capacity (light): serif, cobalt buttons' },
   { id: 'figma', label: 'Figma: black on white, mono labels' },
   // below the divider in the dropdown

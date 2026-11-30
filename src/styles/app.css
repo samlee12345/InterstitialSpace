@@ -140,8 +140,8 @@ tr:last-child td { border-bottom: 0; }
 .pin-pending { background: var(--color-surface); border: var(--border-thick) dashed var(--color-border-strong); }
 
 /* Vote tally */
-.tally { display: flex; gap: var(--space-1); }
-.tally i { width: var(--space-6); height: var(--size-tally); border: var(--border-thin) solid var(--color-border-strong); background: var(--color-surface); }
+.tally { display: flex; gap: var(--space-1); min-width: 0; max-width: 100%; }
+.tally i { width: var(--space-6); flex: 0 1 var(--space-6); min-width: 0; height: var(--size-tally); border: var(--border-thin) solid var(--color-border-strong); background: var(--color-surface); }
 .tally i.yes { background: var(--color-action); }
 .tally i.no { background-image: repeating-linear-gradient(45deg, var(--color-border-strong) 0 var(--border-thick), transparent var(--border-thick) var(--space-1)); }
 

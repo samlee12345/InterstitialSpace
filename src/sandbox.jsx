@@ -15,6 +15,7 @@ import './styles/theme-editorial.css';
 import './styles/theme-exa.css';
 import './styles/theme-capacity.css';
 import './styles/theme-figma.css';
+import './styles/theme-monograph.css';
 import './styles/sandbox.css';
 import { DemoProvider, useDemo } from './state/DemoContext.jsx';
 import { SpaceCard, SPACE_CARD_VARIANTS } from './components/domain.jsx';

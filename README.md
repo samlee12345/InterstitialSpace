@@ -200,6 +200,14 @@ been added. Use it to click through long forms quickly in the demo.
   timeline), on the contest page and on the space page.
 - **Map pins** are plain: solid for approved spaces, dashed and hollow for
   pending ones. Space cards show votes, redesigns and photos.
+- **Round 39.** Monograph theme (styles/theme-monograph.css), from Sam's
+  Google Stitch design system "Architectural Monograph" ("DESIGN - Monograph
+  theme.md" in the Design Project folder). Paper white, carbon ink, zinc
+  greys, 1px hairlines, 0px corners (map pins stay round), no saturated
+  colour (attention is solid black), greyscale photos. Space Grotesk,
+  Hanken Grotesk and JetBrains Mono are bundled with @fontsource (Latin only),
+  so they work offline. Second in Demo controls › Theme. Also: the 10-box
+  approvals meter no longer runs past its card, in every theme.
 - **Round 38.** Confetti (src/components/Confetti.jsx, the Lottie file in
   src/assets/confetti.json, played with lottie-web's light player, loaded only
   the first time it plays) after: posting your first experience on a space,

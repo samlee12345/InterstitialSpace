@@ -1876,8 +1876,8 @@ def run():
         pg.goto(BASE + "/space/s2")
         pg.locator(".demo-pill").click()
         opts = pg.locator("#demo-theme option").evaluate_all("os => os.map(o => o.value)")
-        assert opts == ["grayscale", "capacity", "figma", "", "editorial", "exa"], opts  # "" is the divider
-        assert pg.locator("#demo-theme option").nth(3).evaluate("o => o.disabled")
+        assert opts == ["grayscale", "monograph", "capacity", "figma", "", "editorial", "exa"], opts  # "" is the divider
+        assert pg.locator("#demo-theme option").nth(4).evaluate("o => o.disabled")
         bgs = {}
         for t in ["exa", "capacity", "figma"]:
             pg.locator("#demo-theme").select_option(t)
@@ -1944,6 +1944,36 @@ def run():
         expect(pg.locator(".confetti-layer svg")).to_have_count(1)
         expect(pg.locator(".confetti-layer")).to_be_hidden(timeout=6000)   # clears itself
         step("Confetti: winner's home page once, Edit redesign opens the editor, none with reduced motion")
+
+        # round 39: Monograph theme (Sam's Stitch DESIGN.md)
+        pg.goto(BASE + "/space/s17")   # has a real photo; the walkthrough above removed s16
+        panel(True)
+        pg.locator("#demo-theme").select_option("monograph")
+        panel(False)
+        assert pg.evaluate("document.documentElement.dataset.theme") == "monograph"
+        pg.wait_for_function("() => document.fonts.check('600 16px \"Space Grotesk\"') && document.fonts.check('16px \"Hanken Grotesk\"')")
+        h1 = pg.locator("h1").first
+        assert "Space Grotesk" in h1.evaluate("e => getComputedStyle(e).fontFamily")
+        assert "Hanken Grotesk" in pg.evaluate("getComputedStyle(document.body).fontFamily")
+        assert pg.evaluate("getComputedStyle(document.documentElement).backgroundColor") == "rgb(255, 255, 255)"
+        btn = pg.locator(".space-head .btn-primary").first
+        assert btn.evaluate("e => getComputedStyle(e).borderRadius") == "0px"
+        assert btn.evaluate("e => getComputedStyle(e).backgroundColor") == "rgb(9, 9, 11)"
+        tab = pg.locator(".tabs .tab").first
+        assert "JetBrains Mono" in tab.evaluate("e => getComputedStyle(e).fontFamily")
+        assert tab.evaluate("e => getComputedStyle(e).textTransform") == "uppercase"
+        assert "grayscale" in pg.locator(".imgbox img").first.evaluate("e => getComputedStyle(e).filter")
+        assert pg.locator(".header").bounding_box()["height"] < 80
+        pg.goto(BASE + "/moderation")
+        tally = pg.locator(".tally").first.bounding_box(); card = pg.locator(".tally").first.locator("xpath=..").bounding_box()
+        assert tally["x"] + tally["width"] <= card["x"] + card["width"] + 1   # the 10-box meter fits its card
+        pg.goto(BASE + "/")
+        pins = pg.locator(".pin")
+        if pins.count(): assert pins.first.evaluate("e => getComputedStyle(e).borderRadius") != "0px"   # pins stay round
+        panel(True)
+        pg.locator("#demo-theme").select_option("grayscale")
+        panel(False)
+        step("Monograph theme: Space Grotesk, Hanken Grotesk, JetBrains Mono, 0px corners, greyscale photos, round pins")
 
         # every route loads for every role without errors
         routes = ["/", "/browse", "/space/s1", "/space/s1?tab=library", "/space/s1?tab=diagram", "/space/new", "/item/r1", "/item/m1", "/checkout?item=r4&rights=licence",
