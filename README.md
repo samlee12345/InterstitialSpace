@@ -200,6 +200,11 @@ been added. Use it to click through long forms quickly in the demo.
   timeline), on the contest page and on the space page.
 - **Map pins** are plain: solid for approved spaces, dashed and hollow for
   pending ones. Space cards show votes, redesigns and photos.
+- **Round 37.** Demo controls › Theme lists Grayscale, Capacity and Figma
+  first, then a divider, then Editorial and Exa. Capacity's accent is now
+  cobalt blue (#0047ab) instead of orange: primary buttons are cobalt with
+  white text, "needs attention" badges and banners are cobalt, and the image
+  placeholders use a soft cobalt gradient.
 - **Round 36.** Three more themes in Demo controls › Theme, each from a
   design file in fudge-design-md and kept in that browser only.
   Exa (styles/theme-exa.css): warm off-white, light serif headings, mono

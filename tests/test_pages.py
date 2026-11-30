@@ -1862,7 +1862,8 @@ def run():
         pg.goto(BASE + "/space/s2")
         pg.locator(".demo-pill").click()
         opts = pg.locator("#demo-theme option").evaluate_all("os => os.map(o => o.value)")
-        assert opts == ["grayscale", "editorial", "exa", "capacity", "figma"], opts
+        assert opts == ["grayscale", "capacity", "figma", "", "editorial", "exa"], opts  # "" is the divider
+        assert pg.locator("#demo-theme option").nth(3).evaluate("o => o.disabled")
         bgs = {}
         for t in ["exa", "capacity", "figma"]:
             pg.locator("#demo-theme").select_option(t)
@@ -1878,8 +1879,8 @@ def run():
         pg.locator("#demo-theme").select_option("capacity")
         pg.wait_for_timeout(400)  # let the button colour transition finish
         btn = pg.locator("main .btn-primary").first
-        assert btn.evaluate("e => getComputedStyle(e).backgroundColor") == "rgb(246, 137, 74)"
-        assert btn.evaluate("e => getComputedStyle(e).color") == "rgb(9, 9, 11)"  # dark text on orange
+        assert btn.evaluate("e => getComputedStyle(e).backgroundColor") == "rgb(0, 71, 171)"  # cobalt
+        assert btn.evaluate("e => getComputedStyle(e).color") == "rgb(255, 255, 255)"
         assert "serif" in pg.locator("h1").first.evaluate("e => getComputedStyle(e).fontFamily")
         pg.locator("#demo-theme").select_option("figma")
         assert pg.locator(".tabs .tab").first.evaluate("e => getComputedStyle(e).textTransform") == "uppercase"
@@ -1891,7 +1892,7 @@ def run():
         pg.locator("#demo-theme").select_option("grayscale")
         assert pg.evaluate("document.documentElement.dataset.theme") is None
         pg.locator(".demo-drawer").get_by_role("button", name="Close", exact=True).click()
-        step("Exa, Capacity (light) and Figma themes switch on from Demo controls and revert")
+        step("Capacity (cobalt) and Figma first, Editorial and Exa below a divider; all switch on and revert")
 
         # every route loads for every role without errors
         routes = ["/", "/browse", "/space/s1", "/space/s1?tab=library", "/space/s1?tab=diagram", "/space/new", "/item/r1", "/item/m1", "/checkout?item=r4&rights=licence",

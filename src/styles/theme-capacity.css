@@ -6,11 +6,10 @@
   Flipped on purpose: the source is a near-black canvas with white text; here
   the page is light with near-black text. Everything else follows the source:
   large light serif headlines over a neutral sans, zinc greys, thin borders,
-  soft 12–16px corners, pill buttons, warm orange only on the primary action
-  and things that need attention, and a selected chip shown by inverting it.
-  Warm desert-gradient image placeholders stand in for the scenic hero art.
-
-  Orange is too light for white text, so orange fills carry near-black text.
+  soft 12–16px corners, pill buttons, one accent colour only on the primary
+  action and things that need attention, and a selected chip shown by
+  inverting it. The source's warm orange is replaced with cobalt blue (round 37).
+  Soft cobalt-gradient image placeholders stand in for the scenic hero art.
 
   Scoped to html[data-theme="capacity"], set from Demo controls › Theme. To
   drop it, delete this file, its imports in main.jsx and sandbox.jsx, and its
@@ -28,13 +27,13 @@
   --color-text-inverse: #fafafa;
   --color-action: #09090b;          /* selected chips, solid badges: inverted */
   --color-action-hover: #27272a;
-  --cap-orange: #f6894a;            /* primary CTA */
-  --cap-orange-strong: #fe4019;
-  --color-accent: #f6894a;
-  --color-accent-strong: #b23a0b;
-  --color-accent-soft: #fff1e8;
-  --color-placeholder: #fbe6d7;
-  --color-placeholder-line: #f0d2bf;
+  --cap-cobalt: #0047ab;            /* primary CTA and accent */
+  --cap-cobalt-strong: #00377f;
+  --color-accent: #0047ab;
+  --color-accent-strong: #00377f;
+  --color-accent-soft: #eaf0fb;
+  --color-placeholder: #e4ecf9;
+  --color-placeholder-line: #cfdcf2;
 
   --font-body: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --cap-font-display: ui-serif, "Iowan Old Style", "New York", Georgia, "Times New Roman", serif;
@@ -53,14 +52,14 @@
 [data-theme="capacity"] h2 { font-family: var(--cap-font-display); font-weight: var(--weight-regular); line-height: 1.05; letter-spacing: -0.04em; }
 [data-theme="capacity"] h3 { font-weight: 600; letter-spacing: -0.01em; }
 
-/* Buttons: pills; orange primary with dark text; light secondary */
+/* Buttons: pills; cobalt primary with white text; light secondary */
 [data-theme="capacity"] .btn { border-radius: var(--radius-pill); border-color: var(--color-border); padding-inline: var(--space-5); transition: background-color 0.15s ease, border-color 0.15s ease; }
 [data-theme="capacity"] .btn:hover { border-color: var(--color-border-strong); }
-[data-theme="capacity"] .btn-primary { background: var(--cap-orange); border-color: var(--cap-orange); color: var(--color-text); }
-[data-theme="capacity"] .btn-primary:hover { background: var(--cap-orange-strong); border-color: var(--cap-orange-strong); color: var(--color-text); }
-[data-theme="capacity"] .btn-primary:disabled:hover { background: var(--cap-orange); border-color: var(--cap-orange); }
+[data-theme="capacity"] .btn-primary { background: var(--cap-cobalt); border-color: var(--cap-cobalt); color: #ffffff; }
+[data-theme="capacity"] .btn-primary:hover { background: var(--cap-cobalt-strong); border-color: var(--cap-cobalt-strong); color: #ffffff; }
+[data-theme="capacity"] .btn-primary:disabled:hover { background: var(--cap-cobalt); border-color: var(--cap-cobalt); }
 [data-theme="capacity"] .btn-quiet { padding-inline: var(--space-2); }
-[data-theme="capacity"] :focus-visible { outline: var(--border-thick) solid var(--color-text); outline-offset: var(--border-thick); box-shadow: 0 0 0 5px rgb(246 137 74 / 0.35); }
+[data-theme="capacity"] :focus-visible { outline: var(--border-thick) solid var(--color-text); outline-offset: var(--border-thick); box-shadow: 0 0 0 5px rgb(0 71 171 / 0.3); }
 
 /* Cards: flat, thin borders, 16px corners */
 [data-theme="capacity"] .card,
@@ -89,7 +88,7 @@
 /* Badges and chips: muted until selected, then inverted */
 [data-theme="capacity"] .badge { border-color: var(--color-border); color: var(--color-text-muted); }
 [data-theme="capacity"] .badge-solid { border-color: var(--color-action); color: var(--color-text-inverse); }
-[data-theme="capacity"] .badge-accent { color: var(--color-text); }
+[data-theme="capacity"] .badge-accent { color: #ffffff; }
 [data-theme="capacity"] .banner { border: var(--border-thin) solid var(--color-accent); }
 [data-theme="capacity"] .chip span { border-color: var(--color-border); color: var(--color-text-muted); }
 [data-theme="capacity"] .chip input:checked + span { border-color: var(--color-action); color: var(--color-text-inverse); }
@@ -110,21 +109,21 @@
 [data-theme="capacity"] .header-link { border-bottom: 0; font-size: 0.875rem; }
 [data-theme="capacity"] .header .btn { padding-inline: var(--space-3); }
 
-/* Signature: warm desert gradient behind image placeholders */
+/* Signature: soft cobalt gradient behind image placeholders */
 [data-theme="capacity"] .imgbox {
   border-color: transparent;
   border-radius: var(--radius-md);
   background-color: var(--color-placeholder);
   background-image:
-    radial-gradient(ellipse at 20% 110%, rgb(246 137 74 / 0.55) 0, transparent 60%),
-    radial-gradient(ellipse at 85% 100%, rgb(217 160 158 / 0.6) 0, transparent 55%),
-    linear-gradient(180deg, #fdf1e7 0%, #f9d9c2 100%);
+    radial-gradient(ellipse at 20% 110%, rgb(0 71 171 / 0.28) 0, transparent 60%),
+    radial-gradient(ellipse at 85% 100%, rgb(150 170 225 / 0.5) 0, transparent 55%),
+    linear-gradient(180deg, #f1f5fd 0%, #d9e4f7 100%);
 }
 [data-theme="capacity"] .imgbox.imgbox-real { background-image: none; }
 [data-theme="capacity"] .imgbox span { border-radius: var(--radius-pill); border-color: transparent; padding-inline: var(--space-3); }
 [data-theme="capacity"] .imgbox-hero { border-radius: var(--cap-radius-card); }
 
-[data-theme="capacity"] .map-real .leaflet-tile-pane { filter: grayscale(0.8) sepia(0.15) contrast(0.92) brightness(1.04); }
+[data-theme="capacity"] .map-real .leaflet-tile-pane { filter: grayscale(1) contrast(0.92) brightness(1.05); }
 
 @media (prefers-reduced-motion: reduce) {
   [data-theme="capacity"] .btn { transition: none; }

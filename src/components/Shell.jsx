@@ -565,7 +565,9 @@ function DemoPanel() {
           <label className="stack-sm small" htmlFor="demo-theme">
             Theme
             <select id="demo-theme" className="input" value={choices.theme} onChange={(e) => setChoice('theme', e.target.value)}>
-              {THEMES.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}
+              {THEMES.filter((t) => !t.more).map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}
+              <option disabled value="" aria-hidden="true">──────────────</option>
+              {THEMES.filter((t) => t.more).map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}
             </select>
           </label>
           <label className="row small">

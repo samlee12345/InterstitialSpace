@@ -29,10 +29,11 @@ let current = read();
 // The theme is a data-theme attribute on <html>; theme CSS files scope to it.
 export const THEMES = [
   { id: 'grayscale', label: 'Grayscale (default)' },
-  { id: 'editorial', label: 'Editorial: serif, pill buttons, soft cards' },
-  { id: 'exa', label: 'Exa: warm white, serif headings, blue accent' },
-  { id: 'capacity', label: 'Capacity (light): serif, orange buttons' },
+  { id: 'capacity', label: 'Capacity (light): serif, cobalt buttons' },
   { id: 'figma', label: 'Figma: black on white, mono labels' },
+  // below the divider in the dropdown
+  { id: 'editorial', label: 'Editorial: serif, pill buttons, soft cards', more: true },
+  { id: 'exa', label: 'Exa: warm white, serif headings, blue accent', more: true },
 ];
 function applyTheme() {
   if (typeof document === 'undefined') return;
