@@ -16,14 +16,16 @@ import './styles/theme-exa.css';
 import './styles/theme-capacity.css';
 import './styles/theme-figma.css';
 import './styles/theme-monograph.css';
+import './styles/library.css';
 import './styles/sandbox.css';
 import { DemoProvider, useDemo } from './state/DemoContext.jsx';
 import { SpaceCard, SPACE_CARD_VARIANTS, RedesignCard } from './components/domain.jsx';
 import { HowItWorks, MapCard } from './pages/Public.jsx';
 import { CONTEST_CARD_VARIANTS, Consensus, ContestBox, ContestCard, MaterialLog, Observation, Synthesis } from './pages/Space.jsx';
 import { LANDING_VARIANTS } from './pages/Public.jsx';
-import { Badge, Banner, Button, Choice, Empty, FileDrop, Icon, ImageBox, Input, Select, StatusBadges, Steps, TabPanel, Tabs, Tally } from './components/ui.jsx';
+import { Badge, Banner, Button, Choice, Empty, FileDrop, FormActions, Icon, ImageBox, Input, Modal, Select, StatusBadges, Steps, TabPanel, Tabs, Tally } from './components/ui.jsx';
 import { NotesBridge, WinnerBanner } from './components/Shell.jsx';
+import { Alert, CheckLine, Combobox, CountedTextarea, FileQueue, NumberStepper, Pagination, SearchAction, StateInput, TagInput, Toggle, UploadProgress } from './components/library.jsx';
 import { TypeSystem } from './components/TypeSystem.jsx';
 import { DEFAULTS, THEMES, resetChoices, setChoice, useChoices } from './design/choices.js';
 
@@ -95,6 +97,163 @@ function SandboxContestCards() {
           <Frame>{live && <ContestCard contest={live} variant={id} />}</Frame>
         </article>
       ))}
+    </section>
+  );
+}
+
+// Round 45: components added from Sam's Stitch library ("Architectural Component Library &
+// Interactive States"), in reSPACE's own words. Conflicts with earlier decisions are in the
+// next section, side by side.
+const TYPOLOGIES = [
+  { label: 'Water structures', options: [{ value: 'stepwell', label: 'Stepwell (baori)', meta: '3 spaces' }, { value: 'kund', label: 'Kund / stepped tank', meta: '2 spaces' }] },
+  { label: 'Courtyards', options: [{ value: 'chowk', label: 'Chowk (enclosed yard)', meta: '4 spaces' }, { value: 'haveli', label: 'Haveli courtyard', meta: '2 spaces' }] },
+  { label: 'Edges and thresholds', options: [{ value: 'otla', label: 'Otla (shopfront plinth)', meta: '3 spaces' }, { value: 'gate', label: 'City gate niche', meta: '2 spaces' }, { value: 'arcade', label: 'Bazaar arcade', meta: '1 space' }] },
+];
+
+function SandboxStitch() {
+  const [area, setArea] = React.useState(1248.5);
+  const [notes, setNotes] = React.useState('The steps by the tank are worn on the north side; water collects at the bottom landing after rain.');
+  const [toggles, setToggles] = React.useState({ map: true, contours: false, sync: true });
+  const [checks, setChecks] = React.useState({ a: false, b: true, c: false });
+  const [typ, setTyp] = React.useState('stepwell');
+  const [tags, setTags] = React.useState(['Stepwell', 'Amphitheatre', 'Colonnade']);
+  const [queue, setQueue] = React.useState([
+    { name: 'amer-stepwell-section-aa.dwg', type: 'CAD', mb: 14.2, note: 'Location data found', status: 'Checked' },
+    { name: 'north-plinth-elevation.jpg', type: 'IMG', mb: 4.8, note: 'Taken at 26.9855, 75.8507', status: 'Location OK' },
+    { name: 'site-notes.pdf', type: 'PDF', mb: 1.1, note: 'Text document', status: null },
+  ]);
+  const [page, setPage] = React.useState(1);
+  const [dialog, setDialog] = React.useState(null);
+  const [alerts, setAlerts] = React.useState(['info', 'success', 'warning', 'error']);
+  return (
+    <section className="stack-lg" data-screen-label="Stitch library">
+      <div className="stack-sm">
+        <h2>From the Stitch library (New)</h2>
+        <p className="prose small">Components and states from Sam’s Stitch file that the prototype didn’t have yet, built as real components in reSPACE’s own words. They follow the theme picked at the top; Monograph is closest to the Stitch look. Where Stitch disagrees with an earlier decision, the two versions are side by side in the next section.</p>
+      </div>
+      <Item name="Buttons: sizes, danger and loading (New)" note="Small, standard and large; a danger button for actions that remove something; a loading state that keeps the label and shows a spinner.">
+        <div className="stack">
+          <div className="row"><Button size="sm" variant="primary">Small</Button><Button variant="primary">Standard</Button><Button size="lg" variant="primary">Large</Button></div>
+          <div className="row"><Button variant="danger">Take down listing</Button><Button variant="danger" disabled>Take down listing</Button><Button variant="primary" loading>Submitting…</Button><Button loading>Exporting…</Button></div>
+        </div>
+      </Item>
+      <Item name="Field states (New)" note="Filled and checked, error with its message, locked; a search with its action inside the field; a number stepper; a textarea with a character count.">
+        <div className="sb-cols-3">
+          <StateInput label="Space name" defaultValue="Jawahar Kala Kendra, south yard" valid hint="Matches a place on the map." />
+          <StateInput label="Coordinates" defaultValue="26.9124, 75.8" error="Enter latitude and longitude, e.g. 26.9124, 75.8073." />
+          <StateInput label="District" defaultValue="Walled City" locked hint="Set by the map; can’t be changed here." />
+          <SearchAction label="Search spaces" placeholder="Name, area or lat, lon" hint="Searches all 17 documented spaces." />
+          <NumberStepper label="Surface area" unit="m²" value={area} onChange={setArea} step={0.5} decimals={2} hint="Measured from the drawn area." />
+          <CountedTextarea label="Field notes" max={500} value={notes} onChange={setNotes} rows={3} />
+        </div>
+      </Item>
+      <Item name="Checkboxes and switches (New)" note="A checkbox can be part-checked (some of a group). Switches turn a setting on or off straight away, with no Save.">
+        <div className="halves">
+          <div className="stack-sm">
+            <CheckLine label="Water and drainage" hint="Not checked" checked={checks.a} onChange={() => setChecks({ ...checks, a: !checks.a })} />
+            <CheckLine label="Walled city" hint="Checked" checked={checks.b} onChange={() => setChecks({ ...checks, b: !checks.b })} />
+            <CheckLine label="Heritage buffer zones" hint="Some, not all" checked={false} indeterminate onChange={() => {}} />
+            <CheckLine label="Demolition overrides" hint="Not available" checked={false} disabled onChange={() => {}} />
+          </div>
+          <div className="stack">
+            <Toggle label="Satellite map" hint="Photo tiles under the pins" checked={toggles.map} onChange={(v) => setToggles({ ...toggles, map: v })} />
+            <Toggle label="Contour lines" hint="Every 0.5 m" checked={toggles.contours} onChange={(v) => setToggles({ ...toggles, contours: v })} />
+            <Toggle label="Email me about this space" hint="New experiences and contests" checked={toggles.sync} onChange={(v) => setToggles({ ...toggles, sync: v })} />
+            <Toggle label="Developer tools" hint="Not on your plan" checked={false} disabled onChange={() => {}} />
+          </div>
+        </div>
+      </Item>
+      <Item name="Combobox and tags (New)" note="Type to filter a grouped list; arrow keys and Enter work. Tags add with Enter and remove with ×.">
+        <div className="halves">
+          <Combobox label="Type of space" groups={TYPOLOGIES} value={typ} onChange={setTyp} placeholder="Start typing, e.g. stepwell" hint="24 types in 3 groups (sample)." />
+          <TagInput label="Filter by type" tags={tags} onChange={setTags} />
+        </div>
+      </Item>
+      <Item name="Uploading files (New)" note="A file uploading, a file that was refused, and the files attached so far with what was checked.">
+        <div className="halves">
+          <div className="stack">
+            <FileDrop label="Drawings or photos" files={[]} onChange={() => {}} samples={['plan-rev4.dwg']} />
+            <UploadProgress name="jkk-amphitheatre-plan-rev4.dwg" size="24.8 MB" detail="3.4 MB/s, about 3 s left" pct={68} onCancel={() => {}} />
+            <Alert kind="error" title="File too large.">raw-orthophoto.tiff is 58.4 MB; the limit is 50 MB. Export a compressed copy and try again.</Alert>
+          </div>
+          <FileQueue title="Attached" files={queue} limit={50} onRemove={(n) => setQueue(queue.filter((f) => f.name !== n))} onClear={() => setQueue([])} />
+        </div>
+      </Item>
+      <Item name="Alerts (New)" note="Four kinds beside the confirmation banner: information, success, a deadline, and an error. Errors interrupt screen readers; the others don’t.">
+        <div className="stack-sm">
+          {alerts.includes('info') && <Alert kind="info" title="Space submitted." link={['/space/s7', 'View space']} onClose={() => setAlerts(alerts.filter((a) => a !== 'info'))}>Courtyard passage is waiting for review by moderators.</Alert>}
+          {alerts.includes('success') && <Alert kind="success" title="Experience posted." onClose={() => setAlerts(alerts.filter((a) => a !== 'success'))}>You were on site, so you earned full points (+0.25).</Alert>}
+          {alerts.includes('warning') && <Alert kind="warning" title="Closing soon." action={['Submit an entry', () => {}]} onClose={() => setAlerts(alerts.filter((a) => a !== 'warning'))}>Concepts for the Chandpole lane contest are due in 2 days.</Alert>}
+          {alerts.includes('error') && <Alert kind="error" title="Areas overlap." action={['Fix the area', () => {}]} onClose={() => setAlerts(alerts.filter((a) => a !== 'error'))}>Your area covers part of Stepwell terrace. Say how the two relate before you submit.</Alert>}
+          {alerts.length < 4 && <div><Button size="sm" onClick={() => setAlerts(['info', 'success', 'warning', 'error'])}>Show all again</Button></div>}
+        </div>
+      </Item>
+      <Item name="Dialogs (New)" note="A confirmation with a summary and what can’t be undone, and a short form with its step and two actions. Both open as real dialogs.">
+        <div className="row"><Button onClick={() => setDialog('confirm')}>Open confirmation</Button><Button onClick={() => setDialog('form')}>Open form dialog</Button></div>
+        {dialog === 'confirm' && (
+          <Modal title="Announce the winner?" onClose={() => setDialog(null)}>
+            <p className="small">This tells every entrant and puts the winner’s banner across reSPACE for <span className="bold">A shared courtyard for Chandpole lane</span>.</p>
+            <dl className="summary-box"><dt>Winner</dt><dd>Architect B</dd><dt>Prize</dt><dd>$2,500</dd><dt>Judged by</dt><dd>Heritage Trust</dd></dl>
+            <p className="caution-line"><Icon name="alert" />You can’t change the winner after announcing.</p>
+            <FormActions><Button onClick={() => setDialog(null)}>Cancel</Button><Button variant="primary" onClick={() => setDialog(null)}>Announce winner</Button></FormActions>
+          </Modal>
+        )}
+        {dialog === 'form' && (
+          <Modal title="Document a new space" onClose={() => setDialog(null)}>
+            <Input label="Name of the space" defaultValue="Old grain sump courtyard" />
+            <div className="field-row"><Input label="Latitude" defaultValue="26.9214" /><Input label="Longitude" defaultValue="75.8241" /></div>
+            <Select label="Type" options={['Stepwell', 'Courtyard', 'Gate niche']} />
+            <FormActions><span className="modal-foot-note">Step 1 of 3</span><Button onClick={() => setDialog(null)}>Save draft</Button><Button variant="primary" onClick={() => setDialog(null)}>Continue</Button></FormActions>
+          </Modal>
+        )}
+      </Item>
+      <Item name="Status badges with a dot, and pagination (New)" note="A dot marks a live state. Pagination for long lists (Browse, ranking).">
+        <div className="stack">
+          <div className="row"><Badge kind="solid" dot>Contest open</Badge><Badge dot>Pending review</Badge><Badge>Redesigned</Badge><Badge kind="dashed">Archived</Badge><Badge kind="danger">Taken down</Badge></div>
+          <Pagination page={page} pages={18} onChange={setPage} perPage={12} total={216} />
+        </div>
+      </Item>
+    </section>
+  );
+}
+
+// Round 45: where Stitch disagrees with an earlier decision. Current on the left, Stitch on
+// the right; Sam picks, then the losing version goes in the decisions log.
+function Compare({ name, note, current, stitch }) {
+  return (
+    <article className="sb-item" data-screen-label={`Decide: ${name}`}>
+      <div className="stack-xs"><h3>{name}</h3><p className="small muted prose">{note}</p></div>
+      <div className="cmp-grid">
+        <div className="cmp-col"><span className="cmp-head">Now in the prototype</span>{current}</div>
+        <div className="cmp-col"><span className="cmp-head">Stitch library</span>{stitch}</div>
+      </div>
+    </article>
+  );
+}
+
+function SandboxStitchConflicts() {
+  const [tab, setTab] = React.useState('experience');
+  return (
+    <section className="stack-lg" data-screen-label="Stitch conflicts">
+      <div className="stack-sm">
+        <h2>Decide: Stitch library vs what we have</h2>
+        <p className="prose small">These parts of the Stitch file contradict something already decided. Pick a side for each; the other goes into the decisions log as replaced. The right-hand column is a sample in the Stitch style, not wired into the app. Compare them in the theme you’ll present in (the picker at the top).</p>
+      </div>
+      <Compare name="1. Tabs" note="Today you asked to drop the tab numbers (round 44). Stitch numbers them, “[01] Cad elevation”, in mono capitals with a filled selected tab."
+        current={<><Tabs idBase="cmp-t" tabs={[{ id: 'experience', label: 'Experiences (4)' }, { id: 'library', label: 'Base Library (1)' }, { id: 'redesigns', label: 'Redesigns (0)' }]} active={tab} onChange={setTab} /></>}
+        stitch={<div className="alt-tabs alt-mono" role="presentation">{['[01] Experiences', '[02] Base Library', '[03] Redesigns'].map((t, i) => <span key={t} className={`alt-tab ${i === 0 ? 'is-on' : ''}`}>{t}</span>)}</div>} />
+      <Compare name="2. Button labels" note="Ours are sentence case in the body font. Stitch sets every button in mono capitals and numbers main actions, “[01] Sanction space”."
+        current={<div className="row"><Button variant="primary">Submit space</Button><Button>Export drawings (.dwg)</Button><Button variant="quiet">Cancel</Button></div>}
+        stitch={<div className="row"><Button variant="primary" className="alt-btn alt-mono">[01] Submit space</Button><Button className="alt-btn alt-mono">Export drawings (.dwg)</Button><Button variant="quiet" className="alt-btn alt-mono">Cancel</Button></div>} />
+      <Compare name="3. Field labels" note="In Grayscale and most themes our labels are sentence case above the field; Monograph already sets them in mono capitals. Stitch uses mono capitals in every case (10px, wide spacing) and adds a field number beside each, “CAD_FIELD_01”."
+        current={<Input label="Name of the space" placeholder="e.g. Steps beside the tea stall" />}
+        stitch={<div className="field"><span className="row between"><span className="alt-label">Space name</span><span className="alt-label">Field 01</span></span><input className="input" placeholder="e.g. Steps beside the tea stall" aria-label="Space name (Stitch sample)" /></div>} />
+      <Compare name="4. Confirmation banner" note="Ours is the light-blue banner (round 44: title, View … →, ×). Stitch has no colour except red for errors: a grey hairline box with an icon tile."
+        current={<Banner banner={{ title: 'Redesign published', text: 'It shows on this space and in your portfolio.', links: [['/portfolio', 'View portfolio']] }} onClose={() => {}} />}
+        stitch={<Alert kind="success" title="Redesign published." link={['/portfolio', 'View portfolio']} onClose={() => {}}>It shows on this space and in your portfolio.</Alert>} />
+      <Compare name="5. Wording" note="The Stitch file writes like a planning office: codes, capitals and jargon. reSPACE writes for residents in plain words. The new components above use plain words; this only decides labels and messages."
+        current={<div className="stack-sm small"><p><span className="bold">Space submitted.</span> Courtyard passage is waiting for review by moderators.</p><p>Approve this space?</p><p>3 yes votes approve it.</p></div>}
+        stitch={<div className="stack-sm small alt-mono"><p>CADASTRAL_NOTIFICATION: Survey docket #SVR-0184 registered for municipal review.</p><p>Approve architectural sanction?</p><p>Adjudication status: unanimous (8/8 votes)</p></div>} />
     </section>
   );
 }
@@ -288,6 +447,10 @@ function Sandbox() {
           )}
         </div>
         <SandboxCatalogue />
+        <hr className="rule" />
+        <SandboxStitch />
+        <hr className="rule" />
+        <SandboxStitchConflicts />
         <hr className="rule" />
         <SandboxSpaceCards />
         <SandboxContestCards />

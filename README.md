@@ -200,6 +200,17 @@ been added. Use it to click through long forms quickly in the demo.
   timeline), on the contest page and on the space page.
 - **Map pins** are plain: solid for approved spaces, dashed and hollow for
   pending ones. Space cards show votes, redesigns and photos.
+- **Round 45.** Sam's Stitch component library ("Architectural Component
+  Library & Interactive States") added to the sandbox as real components in
+  plain reSPACE wording (src/components/library.jsx, styles/library.css):
+  button sizes, a danger variant and a loading state; fields that show
+  valid, error and locked; search with an action inside; a number stepper;
+  a textarea with a count; part-checked checkboxes; switches; a grouped
+  combobox; tags; upload progress, a refused file and an attached-files
+  queue; alerts in four kinds; a confirmation dialog with a summary and a
+  form dialog with its step; dot badges; pagination. Five places where
+  Stitch contradicts earlier decisions are shown side by side for Sam to
+  pick (tabs, button labels, field labels, confirmation banner, wording).
 - **Round 44.** Sam's notes on the sandbox, map, About and review pages.
   Approval is now the interstitial checklist (9 qualities in 3 groups plus
   2 "Is it right for reSPACE?" checks); a reviewer's ticks decide the vote:

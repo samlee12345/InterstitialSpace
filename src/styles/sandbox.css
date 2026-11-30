@@ -30,3 +30,6 @@ code { font-size: var(--text-sm); background: var(--color-sunken); padding: 0 va
 .type-sample .input { display: inline-flex; align-items: center; width: auto; }
 .type-scale-meta { white-space: nowrap; }
 .type-table td:nth-child(3) { white-space: nowrap; }
+
+/* Round 45 */
+.sb-cols-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); align-items: start; }

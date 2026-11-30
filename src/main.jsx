@@ -13,6 +13,7 @@ import './styles/theme-exa.css';
 import './styles/theme-capacity.css';
 import './styles/theme-figma.css';
 import './styles/theme-monograph.css';
+import './styles/library.css';
 import App from './App.jsx';
 import { DemoProvider } from './state/DemoContext.jsx';
 

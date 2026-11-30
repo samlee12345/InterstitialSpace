@@ -32,6 +32,10 @@
      "Ready to judge" and the confirmation banner. Not the purple, which is
      reserved for demo and review tools. */
   --color-accent: #1a56db;
+  /* Round 45: destructive actions and errors (Stitch library) */
+  --color-danger: #ba1a1a;
+  --color-danger-soft: #ffdad6;
+  --color-danger-strong: #93000a;
   --color-accent-strong: #1440a8;
   --color-accent-soft: #e8effd;
   --color-placeholder: var(--gray-200);

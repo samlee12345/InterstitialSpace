@@ -15,6 +15,19 @@ const ICONS = {
   bell: 'M5.5 13.5V9a4.5 4.5 0 0 1 9 0v4.5l1.5 1.5H4Z M8.5 16.5a1.5 1.5 0 0 0 3 0',
   close: 'M5 5l10 10M15 5L5 15',
   search: 'M8.5 14a5.5 5.5 0 1 1 0-11 5.5 5.5 0 0 1 0 11zM12.5 12.5L17 17',
+  // Round 45: icons for the Stitch component library
+  info: 'M10 17a7 7 0 1 0 0-14 7 7 0 0 0 0 14Z M10 9v4.5 M10 6.5v.01',
+  alert: 'M10 3.5 17 16H3Z M10 8.5v3.5 M10 14v.01',
+  clock: 'M10 17a7 7 0 1 0 0-14 7 7 0 0 0 0 14Z M10 6v4l2.5 2',
+  lock: 'M5.5 9h9v7.5h-9Z M7.5 9V6.5a2.5 2.5 0 0 1 5 0V9',
+  upload: 'M10 13V4 M6.5 7.5 10 4l3.5 3.5 M4 13v3h12v-3',
+  file: 'M5 3h6.5L15 6.5V17H5Z M11.5 3v3.5H15',
+  trash: 'M4.5 6h11 M8 6V4h4v2 M6 6l.8 10.5h6.4L14 6',
+  plus: 'M10 4.5v11 M4.5 10h11',
+  minus: 'M4.5 10h11',
+  'chevron-left': 'M12.5 4.5 7 10l5.5 5.5',
+  'chevron-right': 'M7.5 4.5 13 10l-5.5 5.5',
+  'chevron-down': 'M4.5 7.5 10 13l5.5-5.5',
 };
 export function Icon({ name, label }) {
   return (
@@ -24,9 +37,11 @@ export function Icon({ name, label }) {
   );
 }
 
-export function Button({ variant = 'default', to, className = '', ...p }) {
-  const cls = `btn btn-${variant} ${className}`;
-  return to ? <Link className={cls} to={to} {...p} /> : <button type="button" className={cls} {...p} />;
+// Round 45: size ('sm' | 'lg'), a 'danger' variant and a loading state (spinner, label kept, disabled).
+export function Button({ variant = 'default', to, className = '', size, loading, children, ...p }) {
+  const cls = `btn btn-${variant} ${size ? `btn-${size}` : ''} ${loading ? 'is-loading' : ''} ${className}`;
+  const body = loading ? <><span className="btn-spinner" aria-hidden="true" />{children}</> : children;
+  return to ? <Link className={cls} to={to} {...p}>{body}</Link> : <button type="button" className={cls} {...p} aria-busy={loading || undefined} disabled={loading || p.disabled}>{body}</button>;
 }
 
 
@@ -57,8 +72,8 @@ export function ImageBox({ label = 'Image', shape = '', className = '', src, alt
   );
 }
 
-export function Badge({ kind = '', title, children }) {
-  return <span className={`badge ${kind ? `badge-${kind}` : ''}`} title={title}>{children}</span>;
+export function Badge({ kind = '', title, dot, children }) {
+  return <span className={`badge ${kind ? `badge-${kind}` : ''}`} title={title}>{dot && <span className="badge-dot" aria-hidden="true" />}{children}</span>;
 }
 
 // Points are shown to signed-in members only, never to visitors.
