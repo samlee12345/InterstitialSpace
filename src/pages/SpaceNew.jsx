@@ -341,7 +341,7 @@ function AreaEditor({ center, shape, setShape, candidates, popover, relations = 
         <ul className="list small overlap-list" aria-label="Overlapping spaces">
           {candidates.map(({ s }) => (
             <li key={s.id} className="row between">
-              <span className="row"><span className="mark-num" style={markStyle(markOf[s.id])} aria-hidden="true">{markOf[s.id]}</span><span className="bold">{s.name}</span>{s.status === 'pending' && <Badge kind="dashed">Pending</Badge>}</span>
+              <span className="row"><span className="mark-num" style={markStyle(markOf[s.id])} aria-hidden="true">{markOf[s.id]}</span><span className="overlap-thumb"><ImageBox label="No photo" shape="square" src={coverPhoto(s)?.src} alt={coverPhoto(s)?.alt || ''} /></span><span className="bold">{s.name}</span>{s.status === 'pending' && <Badge kind="dashed">Pending</Badge>}</span>
               <label className="row">
                 <span className="visually-hidden">How does {s.name} relate to your space?</span>
                 <select className="input input-sm" value={relations[s.id] || ''} onChange={(e) => onRelate(s, e.target.value)}>

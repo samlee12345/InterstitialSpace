@@ -10,6 +10,7 @@ export const DEFAULTS = {
   landingLayout: 'map', // the map is the landing page (round 10: map first only)
   spaceHeader: 'portrait', // space page header: 'portrait' (photo right of the title), 'strip' (photo strip under it), 'compact' (thumbnail in the title row)
   theme: 'grayscale', // 'grayscale' (default), 'monograph', 'capacity', 'figma', 'editorial' or 'exa' (styles/theme-*.css), switched in Demo controls › Theme
+  contestCard: 'list', // competition card layout: 'list' (label/value list), 'pairs' (who/when above what it pays), 'figures' (big numbers, then a sentence); see CONTEST_CARD_VARIANTS in pages/Space.jsx
   contestEligibility: 'both', // who can enter contests: 'both', 'licensed' (licensed architects only), 'students' (students, paired with a licensed architect)
 };
 

@@ -59,14 +59,32 @@ export const tally = (m) => {
 const myVote = (m, userId) => (m.votes || {})[userId] || (m.voted.includes(userId) ? { vote: 'yes' } : null);
 export const reviewRow = (state, spaceId) => state.moderation.find((x) => x.spaceId === spaceId) || emptyRow(spaceId);
 
-// What a reviewer checks before voting yes.
-export const CRITERIA = [
-  'It sits between other places: a threshold, edge, step or leftover space',
-  'People use it: the photos or experiences show it in use',
-  'It is open to the public',
-  'The location and the drawn area match the photos',
-  'It isn’t already on the platform: no overlapping space is the same place',
+// Round 44: what makes an interstitial space (Sam's checklist). Only the two marked
+// required decide it; the rest describe it. The fit checks make sure it belongs on reSPACE.
+export const QUALITIES = [
+  { group: 'Spatial position and boundaries', items: [
+    { id: 'between', text: 'Sits between primary zones', required: true },
+    { id: 'defined', text: 'Defined by surrounding structures' },
+    { id: 'buffer', text: 'Acts as a buffer' },
+  ] },
+  { group: 'Function and purpose', items: [
+    { id: 'transitional', text: 'Transitional or infrastructural role' },
+    { id: 'not-destination', text: 'Not a primary destination', required: true },
+    { id: 'enables', text: 'Enables adjacent spaces to work' },
+  ] },
+  { group: 'Experience and design', items: [
+    { id: 'shift', text: 'Distinct shift in atmosphere' },
+    { id: 'ambiguous', text: 'Ambiguous ownership or thresholds' },
+    { id: 'adaptable', text: 'Adaptable or “unprogrammed” potential' },
+  ] },
 ];
+export const FIT_CHECKS = [
+  { id: 'location', text: 'The location and the drawn area match the photos' },
+  { id: 'new', text: 'It isn’t already on the platform: no overlapping space is the same place' },
+];
+const REQUIRED = [...QUALITIES.flatMap((g) => g.items.filter((i) => i.required).map((i) => i.id)), ...FIT_CHECKS.map((f) => f.id)];
+// A reviewer's ticks decide their vote: yes when both required qualities and both fit checks hold.
+export const qualifies = (checks) => REQUIRED.every((id) => checks.includes(id));
 
 // The vote: used on the review page and in the "Moderate" popup on a space page.
 export function ReviewForm({ space, onDone }) {
@@ -74,19 +92,18 @@ export function ReviewForm({ space, onDone }) {
   const m = reviewRow(state, space.id);
   const mine = myVote(m, user.id);
   const [editing, setEditing] = useState(!mine);
-  const [choice, setChoice] = useState(mine?.vote || null);
-  const [checks, setChecks] = useState(mine?.checks || []);
+  const [checks, setChecks] = useState((mine?.checks || []).filter((c) => REQUIRED.includes(c) || QUALITIES.some((g) => g.items.some((i) => i.id === c))));
   const [reason, setReason] = useState(mine?.reason || '');
   const [moveTo, setMoveTo] = useState(mine?.moveTo || '');
   const [err, setErr] = useState('');
   const t = tally(m);
   const near = overlapping(space, visibleSpaces);
-  const toggle = (c) => setChecks(checks.includes(c) ? checks.filter((x) => x !== c) : [...checks, c]);
+  const toggle = (c) => { setErr(''); setChecks(checks.includes(c) ? checks.filter((x) => x !== c) : [...checks, c]); };
+  const yes = qualifies(checks);
   const submit = () => {
-    if (choice === 'yes' && checks.length < CRITERIA.length) return setErr('Tick every criterion to approve. If one doesn’t hold, vote no and say why.');
-    if (choice === 'no' && reason.trim().length < 10) return setErr('Give a reason. It is shown publicly and sent to the contributor.');
+    if (!yes && reason.trim().length < 10) return setErr('This counts as a no: say why. It is shown publicly and sent to the contributor.');
     setErr('');
-    dispatch({ type: 'MOD_VOTE', spaceId: space.id, userId: user.id, yes: choice === 'yes', checks, reason: reason.trim(), moveTo: choice === 'no' ? moveTo || null : null });
+    dispatch({ type: 'MOD_VOTE', spaceId: space.id, userId: user.id, yes, checks, reason: yes ? '' : reason.trim(), moveTo: yes ? null : moveTo || null });
     setEditing(false);
     return onDone?.();
   };
@@ -96,6 +113,12 @@ export function ReviewForm({ space, onDone }) {
     dispatch({ type: 'MOD_MOVE', spaceId: space.id, intoId: moveTo, userId: user.id, reason: reason.trim() });
     return onDone?.();
   };
+  const box = (item) => (
+    <label key={item.id} className="check-line">
+      <input type="checkbox" checked={checks.includes(item.id)} onChange={() => toggle(item.id)} />
+      <span>{item.text}{item.required && <span className="req-tag"> Required</span>}</span>
+    </label>
+  );
   if (space.uploadedBy === user.id) return <p className="note small">You created this space, so you can’t review it.</p>;
   return (
     <div className="stack">
@@ -113,17 +136,21 @@ export function ReviewForm({ space, onDone }) {
       ) : (
         <>
           <fieldset className="stack-sm plain">
-            <legend className="bold">Check before you vote</legend>
-            {CRITERIA.map((c) => <Choice key={c} type="checkbox" checked={checks.includes(c)} onChange={() => toggle(c)} title={c} />)}
+            <legend className="bold">Does it qualify as an interstitial space?</legend>
+            <p className="xs muted">It qualifies when it sits between primary zones and isn’t a primary destination. Tick whatever else describes it.</p>
+            {QUALITIES.map((g) => (
+              <div key={g.group} className="check-group" role="group" aria-label={g.group}>
+                <span className="check-group-title">{g.group}</span>
+                {g.items.map(box)}
+              </div>
+            ))}
           </fieldset>
           <fieldset className="stack-sm plain">
-            <legend className="bold">Does it qualify as an interstitial space?</legend>
-            <div className="row">
-              <Choice name={`vote-${space.id}`} checked={choice === 'yes'} onChange={() => { setChoice('yes'); setErr(''); }} title="Yes, approve it" />
-              <Choice name={`vote-${space.id}`} checked={choice === 'no'} onChange={() => { setChoice('no'); setErr(''); }} title="No, decline it" />
-            </div>
+            <legend className="bold">Is it right for reSPACE?</legend>
+            {FIT_CHECKS.map(box)}
           </fieldset>
-          {choice === 'no' && (
+          <p className={`review-outcome ${yes ? 'is-yes' : 'is-no'}`} aria-live="polite">{yes ? 'Your vote: yes, it qualifies.' : 'Your vote: no. Tick the required items and both checks to approve, or say why it doesn’t qualify.'}</p>
+          {!yes && (
             <>
               <Input label="Reason (public)" textarea value={reason} onChange={(e) => setReason(e.target.value)} hint="Anyone can read this. The contributor can appeal or resubmit." />
               <Select
@@ -138,8 +165,8 @@ export function ReviewForm({ space, onDone }) {
           {err && <span className="error" role="alert">{err}</span>}
           <FormActions>
             {mine && <Button onClick={() => setEditing(false)}>Cancel</Button>}
-            {choice === 'no' && moveTo && isModerator && <Button onClick={moveNow}>Decline and move contributions</Button>}
-            <Button variant="primary" disabled={!choice} onClick={submit}>{mine ? 'Update vote' : 'Submit vote'}</Button>
+            {!yes && moveTo && isModerator && <Button onClick={moveNow}>Decline and move contributions</Button>}
+            <Button variant="primary" onClick={submit}>{yes ? 'Submit vote: approve' : 'Submit vote: decline'}</Button>
           </FormActions>
         </>
       )}
@@ -340,27 +367,28 @@ export function ModerationReview() {
             </dl>
           </section>
 
-          <section className="stack-sm" aria-labelledby="notes-h">
-            <h2 id="notes-h" className="h-sm">Reviewers’ notes ({(m.notes || []).length + Object.values(m.votes || {}).filter((v) => v.reason).length})</h2>
-            <p className="small muted">Only reviewers see these. Reasons for no votes are also shown publicly.</p>
-            <ul className="list small">
-              {(m.notes || []).map((x, i) => <li key={`n${i}`}><UserLink id={x.by} you={false} className="bold" /> <span className="muted">{x.date}</span><br />{x.text}</li>)}
-              {Object.entries(m.votes || {}).filter(([, v]) => v.reason).map(([by, v]) => (
-                <li key={by}><UserLink id={by} you={false} className="bold" /> <Badge>Voted no</Badge> <span className="muted">{v.date}</span><br />{v.reason}{v.moveTo && <> Suggests moving it to <Link to={`/space/${v.moveTo}`}>{get.space(v.moveTo)?.name}</Link>.</>}</li>
-              ))}
-            </ul>
-            {space.uploadedBy !== user.id && (
-              <form className="stack-sm" onSubmit={(e) => { e.preventDefault(); if (note.trim()) { dispatch({ type: 'MOD_NOTE', spaceId: id, userId: user.id, text: note.trim() }); setNote(''); } }}>
-                <Input label="Add a note for other reviewers" textarea value={note} onChange={(e) => setNote(e.target.value)} />
-                <div><Button type="submit" disabled={!note.trim()}>Add note</Button></div>
-              </form>
-            )}
-          </section>
         </div>
 
         <aside className="card stack review-aside">
           <h2 className="h-sm">Your review</h2>
           <ReviewForm key={space.id} space={space} />
+          {/* Round 44: reviewers' notes sit with the vote, in the right panel. */}
+            <section className="stack-sm review-notes" aria-labelledby="notes-h">
+              <h2 id="notes-h" className="h-sm">Reviewers’ notes ({(m.notes || []).length + Object.values(m.votes || {}).filter((v) => v.reason).length})</h2>
+              <p className="small muted">Only reviewers see these. Reasons for no votes are also shown publicly.</p>
+              <ul className="list small">
+                {(m.notes || []).map((x, i) => <li key={`n${i}`}><UserLink id={x.by} you={false} className="bold" /> <span className="muted">{x.date}</span><br />{x.text}</li>)}
+                {Object.entries(m.votes || {}).filter(([, v]) => v.reason).map(([by, v]) => (
+                  <li key={by}><UserLink id={by} you={false} className="bold" /> <Badge>Voted no</Badge> <span className="muted">{v.date}</span><br />{v.reason}{v.moveTo && <> Suggests moving it to <Link to={`/space/${v.moveTo}`}>{get.space(v.moveTo)?.name}</Link>.</>}</li>
+                ))}
+              </ul>
+              {space.uploadedBy !== user.id && (
+                <form className="stack-sm" onSubmit={(e) => { e.preventDefault(); if (note.trim()) { dispatch({ type: 'MOD_NOTE', spaceId: id, userId: user.id, text: note.trim() }); setNote(''); } }}>
+                  <Input label="Add a note for other reviewers" textarea value={note} onChange={(e) => setNote(e.target.value)} />
+                  <div><Button type="submit" disabled={!note.trim()}>Add note</Button></div>
+                </form>
+              )}
+            </section>
         </aside>
       </div>
     </Page>

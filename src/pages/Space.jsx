@@ -5,7 +5,7 @@ import { EditModal } from './Architect.jsx';
 import { celebrate } from '../components/Confetti.jsx';
 import { useDemo } from '../state/DemoContext.jsx';
 import { Badge, Banner, Button, Choice, Empty, FileDrop, FormActions, Icon, ImageBox, Input, Mine, Modal, Opt, Page, Select, StatusBadges, Steps, TabPanel, Tabs } from '../components/ui.jsx';
-import { ContestBadge, ContestPlans, GatheringBadge, activeContest, coverPhoto, photoCredit, RedesignCard, SpaceCard, UserLink, contestStatus, contestWinner, typeLabel } from '../components/domain.jsx';
+import { ContestBadge, ContestPlans, GatheringBadge, activeContest, coverPhoto, photoCredit, RedesignCard, SpaceCard, UserLink, contestStatus, contestWinner, typeLabel, upgradePct } from '../components/domain.jsx';
 import { Dropdown } from '../components/Shell.jsx';
 import { ReviewForm } from './Moderation.jsx';
 import { timeAgo } from '../lib/time.js';
@@ -401,9 +401,9 @@ export function Observation({ c, space }) {
             {c.answers.why?.length > 0 && <span className="xs muted">{c.answers.why.join(', ').toLowerCase()}</span>}
           </div>
         )}
-        <details className="obs-answers">
-          <summary className="small">All answers</summary>
-          <dl className="exp-answers small">
+        {/* Round 44: the other answers are always shown, no accordion. */}
+        {(EXPERIENCE_QUESTIONS.some((eq) => (Array.isArray(c.answers?.[eq.id]) ? c.answers[eq.id].length : c.answers?.[eq.id])) || c.drawings?.length > 0) && (
+          <dl className="exp-answers obs-answers small">
             {EXPERIENCE_QUESTIONS.map((eq) => {
               const v = c.answers?.[eq.id];
               const shown = Array.isArray(v) ? v.join(', ') : v;
@@ -411,7 +411,7 @@ export function Observation({ c, space }) {
             })}
             {c.drawings?.length > 0 && <div><dt>Spatial diagram or 3D model</dt><dd>{c.drawings.map((f) => <span key={f} className="file-chip">{f}</span>)}</dd></div>}
           </dl>
-        </details>
+        )}
       </div>
       {c.photoIds?.length > 0 && <ExpPhotos photos={c.photoIds.map((id) => space.photos.find((p) => p.id === id) || { id })} by={c.userId} />}
     </li>
@@ -443,8 +443,9 @@ function Experience({ space }) {
 }
 
 // ── Contest: only rendered when this space has a contest. The whole card opens the contest. ──
-export function ContestCard({ contest }) {
+export function ContestCard({ contest, variant }) {
   const { isArchitect, user, get } = useDemo();
+  const { contestCard } = useChoices();
   const entered = user && contest.entries.some((e) => e.architectId === user.id);
   const won = contestWinner(contest);
   if (won) {
@@ -459,21 +460,50 @@ export function ContestCard({ contest }) {
       </section>
     );
   }
-  // Round 40: the competition card (Contests tab, only while it runs).
+  // Round 40: the competition card (Contests tab, only while it runs). Round 44: three layouts
+  // to compare in the sandbox (CONTEST_CARD_VARIANTS).
+  const v = CONTEST_CARD_VARIANTS[variant] ? variant : contestCard;
+  const title = <h2 id={`contest-${contest.id}`}><Link className="plain-link" to={`/contest/${contest.id}`}>{contest.title}</Link></h2>;
+  let details;
+  if (v === 'pairs') {
+    // Sam's pairing: who → entries, round 1 → shortlist pay, round 2 → winner's prize.
+    details = (
+      <div className="contest-pairs">
+        <div><span className="contest-pair-top">Co-hosted by {contest.coHost}</span><span className="contest-pair-big">{contest.entries.length}</span><span className="small muted">{contest.entries.length === 1 ? 'entry' : 'entries'} so far</span></div>
+        <div><span className="contest-pair-top">Round 1 concepts due {contest.deadline}</span><span className="contest-pair-big">{contest.shortlistPay}</span><span className="small muted">to each of {contest.shortlistSize} shortlisted architects</span></div>
+        <div><span className="contest-pair-top">Round 2 proposals due {contest.deadline2}</span><span className="contest-pair-big">{contest.prize}</span><span className="small muted">to the winner</span></div>
+      </div>
+    );
+  } else if (v === 'figures') {
+    details = (
+      <>
+        <div className="contest-figures">
+          <div><span className="contest-pair-big">{contest.prize}</span><span className="small muted">winner’s prize</span></div>
+          <div><span className="contest-pair-big">{contest.shortlistPay} × {contest.shortlistSize}</span><span className="small muted">paid to the shortlist</span></div>
+          <div><span className="contest-pair-big">{contest.entries.length}</span><span className="small muted">{contest.entries.length === 1 ? 'entry' : 'entries'} so far</span></div>
+        </div>
+        <p className="small">Co-hosted and judged by {contest.coHost}. Concepts are due {contest.deadline}; the shortlist’s full proposals are due {contest.deadline2}.</p>
+      </>
+    );
+  } else {
+    details = (
+      <dl className="spec-list">
+        <div><dt>Prize</dt><dd>{contest.prize}</dd></div>
+        <div><dt>Shortlist</dt><dd>{contest.shortlistPay} to each of {contest.shortlistSize} architects</dd></div>
+        <div><dt>Co-host</dt><dd>{contest.coHost}</dd></div>
+        <div><dt>Round 1 concepts due</dt><dd>{contest.deadline}</dd></div>
+        <div><dt>Round 2 proposals due</dt><dd>{contest.deadline2}</dd></div>
+        <div><dt>Entries so far</dt><dd>{contest.entries.length}</dd></div>
+      </dl>
+    );
+  }
   return (
-    <section className="contest-card competition-card" data-screen-label="Contest" aria-labelledby={`contest-${contest.id}`}>
+    <section className={`contest-card competition-card competition-${v}`} data-screen-label="Contest" aria-labelledby={`contest-${contest.id}`}>
       <div className="stack">
         <div className="row"><Badge kind={contest.status === 'live' ? 'solid' : ''}>Contest: {contestStatus(contest).toLowerCase()}</Badge>{entered && <Badge>You entered</Badge>}</div>
-        <h2 id={`contest-${contest.id}`}><Link to={`/contest/${contest.id}`}>{contest.title}</Link></h2>
-        {contest.brief && <p className="prose">{contest.brief}</p>}
-        <dl className="spec-list">
-          <div><dt>Prize</dt><dd>{contest.prize}</dd></div>
-          <div><dt>Shortlist</dt><dd>{contest.shortlistPay} to each of {contest.shortlistSize} architects</dd></div>
-          <div><dt>Co-host</dt><dd>{contest.coHost}</dd></div>
-          <div><dt>Round 1 concepts due</dt><dd>{contest.deadline}</dd></div>
-          <div><dt>Round 2 proposals due</dt><dd>{contest.deadline2}</dd></div>
-          <div><dt>Entries so far</dt><dd>{contest.entries.length}</dd></div>
-        </dl>
+        {title}
+        {contest.brief && <p>{contest.brief}</p>}
+        {details}
         <div className="row">
           {contest.status === 'live' && contest.phase !== 2 && !entered && (
             <Button variant="primary" to={isArchitect ? `/contest/${contest.id}/enter` : '/architects'} title={isArchitect ? undefined : 'Architects enter contests: verify as an architect first'}>Submit an entry</Button>
@@ -484,6 +514,12 @@ export function ContestCard({ contest }) {
     </section>
   );
 }
+
+export const CONTEST_CARD_VARIANTS = {
+  list: { name: 'Label and value list', note: 'Round 40: every detail as a label with its value, in two columns.' },
+  pairs: { name: 'Who and when, above what it pays', note: 'Sam’s pairing: the co-host over entries so far, round 1’s deadline over the shortlist pay, round 2’s deadline over the winner’s prize. The money reads as big figures.' },
+  figures: { name: 'Big figures, then a sentence', note: 'The three numbers people compare (prize, shortlist pay, entries) as big figures; who judges and the deadlines as one plain sentence.' },
+};
 
 // Interstitial spaces can sit inside other interstitial spaces.
 function useRelated(space) {
@@ -689,26 +725,25 @@ function DesignateDesigner({ space, onClose }) {
 
 // Round 40: overall consensus on redesign need, once 10 or more people have answered.
 export const CONSENSUS_MIN = 10;
-function consensusOf(state, spaceId) {
-  const rated = state.comments.filter((c) => c.spaceId === spaceId && !c.archived && c.answers?.need !== undefined);
-  if (rated.length < CONSENSUS_MIN) return null;
-  const yes = rated.filter((c) => c.answers.need >= NEEDS_REDESIGN).length;
-  return { n: rated.length, yes, pct: Math.round((yes / rated.length) * 100) };
+// Round 44: the meter uses the same votes ÷ ratings as the cards, once 10+ people have rated it.
+function consensusOf(space) {
+  if ((space.ratings || 0) < CONSENSUS_MIN) return null;
+  return { n: space.ratings, yes: space.votes, pct: upgradePct(space) };
 }
 
 // Votes for an upgrade, plus the overall consensus once 10+ people have rated it.
 // `sample` lets the sandbox show the meter before a space reaches 10.
 export function Consensus({ space, sample }) {
-  const { state } = useDemo();
-  const consensus = sample || consensusOf(state, space.id);
+  const consensus = sample || consensusOf(space);
+  const pct = sample ? sample.pct : upgradePct(space);
   return (
     <div className="consensus">
-      <span className="vote-line"><span className="bold">{space.votes}</span> {space.votes === 1 ? 'vote' : 'votes'} for an upgrade</span>
+      <span className="vote-line">{pct === null ? 'No ratings yet' : <><span className="bold">{pct}%</span> want an upgrade</>}</span>
       {consensus && (
         <div className="consensus-meter">
           <span className="consensus-label">Overall consensus</span>
           <div className="meter" role="img" aria-label={`${consensus.pct}% say it needs an upgrade`}><span style={{ width: `${consensus.pct}%` }} /></div>
-          <span className="small">{consensus.pct}% of {consensus.n} people say it needs an upgrade</span>
+          <span className="small">Based on {consensus.n} people’s ratings</span>
         </div>
       )}
     </div>
@@ -723,7 +758,7 @@ export function ContestBox({ contest }) {
     <div className="contest-box">
       <div className="stack-sm grow">
         <span className="contest-box-kicker">Contest · {stage}</span>
-        <Link className="bold" to={`/contest/${contest.id}`}>{contest.title}</Link>
+        <Link className="bold plain-link" to={`/contest/${contest.id}`}>{contest.title}</Link>
         <span className="small muted">{contest.prize} prize · judged by {contest.coHost}</span>
       </div>
       {due && <span className="badge">{due}</span>}
@@ -827,7 +862,9 @@ export default function Space() {
   // Round 30: Archived only appears once the space has been updated (an earlier round exists).
   // Round 40: Contests only appears while a contest is running (closed ones are on the contest pages).
   const running = space ? activeContest(state, space.id) : null;
-  const tabs = TABS.filter((t) => (t.id !== 'archived' || (space?.archive || []).length > 0) && (t.id !== 'contests' || !!running));
+  // Round 44: Connected spaces only appears when the space has a parent, children or overlaps.
+  const nRelated = space ? (space.parentId && get.space(space.parentId) ? 1 : 0) + state.spaces.filter((x) => x.id !== space.id && !x.removed && (x.parentId === space.id || (space.overlaps || []).includes(x.id) || (x.overlaps || []).includes(space.id))).length : 0;
+  const tabs = TABS.filter((t) => (t.id !== 'archived' || (space?.archive || []).length > 0) && (t.id !== 'contests' || !!running) && (t.id !== 'related' || nRelated > 0));
   const asked = { diagram: 'library', model: 'library' }[params.get('tab')] || params.get('tab');   // old links
   const tab = tabs.some((t) => t.id === asked) ? asked : 'experience';
   const banner = loc.state?.banner;
@@ -878,7 +915,7 @@ export default function Space() {
         </div>
       )}
 
-      <Tabs idBase="space" tabs={tabs.map((t, i) => ({ ...t, label: <><span className="tab-num" aria-hidden="true">{String(i + 1).padStart(2, '0')} / </span>{`${t.label} (${counts[t.id]})`}</> }))} active={tab} onChange={(t) => setParams({ tab: t }, { replace: true })} />
+      <Tabs idBase="space" tabs={tabs.map((t, i) => ({ ...t, label: `${t.label} (${counts[t.id]})` }))} active={tab} onChange={(t) => setParams({ tab: t }, { replace: true })} />
       <TabPanel idBase="space" id={tab}>
         {tab === 'experience' && <Experience space={space} />}
         {tab === 'library' && <BaseLibrary space={space} />}

@@ -200,6 +200,24 @@ been added. Use it to click through long forms quickly in the demo.
   timeline), on the contest page and on the space page.
 - **Map pins** are plain: solid for approved spaces, dashed and hollow for
   pending ones. Space cards show votes, redesigns and photos.
+- **Round 44.** Sam's notes on the sandbox, map, About and review pages.
+  Approval is now the interstitial checklist (9 qualities in 3 groups plus
+  2 "Is it right for reSPACE?" checks); a reviewer's ticks decide the vote:
+  yes when "Sits between primary zones", "Not a primary destination" and
+  both checks hold, otherwise no with a public reason. Reviewers' notes
+  moved into the right panel. Upgrade support is a percentage everywhere
+  ("72% want an upgrade"): spaces now count ratings beside votes, and the
+  consensus meter uses the same number once 10+ people rated. Tabs aren't
+  numbered; Connected spaces only shows when there are some. Record and map
+  cards lost "View record"; record card badges sit on the photo. Banners
+  have "View … →" beside the title and a × to close. Chips and segments are
+  shorter (28px), radios line up with their label, the step label follows
+  the tab type, the location button is icon-only, contest titles aren't
+  underlined, experience answers are always shown, no Yours on redesign
+  cards, the wordmark has no border, the intro explains how interstitial
+  spaces differ from third spaces, and a competition card choice has three
+  layouts in the sandbox (list, pairs, figures). Three space card versions
+  were removed from the sandbox.
 - **Round 43.** The sandbox's All components catalogue opens with a Type
   system: the typefaces in use (with what each is used for), the size scale
   from the --text tokens, and 18 text styles (display, headings, figures,

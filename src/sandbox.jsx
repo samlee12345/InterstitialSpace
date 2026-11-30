@@ -20,7 +20,7 @@ import './styles/sandbox.css';
 import { DemoProvider, useDemo } from './state/DemoContext.jsx';
 import { SpaceCard, SPACE_CARD_VARIANTS, RedesignCard } from './components/domain.jsx';
 import { HowItWorks, MapCard } from './pages/Public.jsx';
-import { Consensus, ContestBox, ContestCard, MaterialLog, Observation, Synthesis } from './pages/Space.jsx';
+import { CONTEST_CARD_VARIANTS, Consensus, ContestBox, ContestCard, MaterialLog, Observation, Synthesis } from './pages/Space.jsx';
 import { LANDING_VARIANTS } from './pages/Public.jsx';
 import { Badge, Banner, Button, Choice, Empty, FileDrop, Icon, ImageBox, Input, Select, StatusBadges, Steps, TabPanel, Tabs, Tally } from './components/ui.jsx';
 import { NotesBridge, WinnerBanner } from './components/Shell.jsx';
@@ -68,6 +68,31 @@ function SandboxSpaceCards() {
               {samples.map((s) => <SpaceCard key={s.id} space={s} variant={id} headingLevel={4} />)}
             </div>
           </Frame>
+        </article>
+      ))}
+    </section>
+  );
+}
+
+function SandboxContestCards() {
+  const { state } = useDemo();
+  const live = state.contests.find((c) => c.status === 'live') || state.contests[0];
+  return (
+    <section className="stack-lg" data-screen-label="Competition card">
+      <div className="stack-sm">
+        <h2>Competition card</h2>
+        <p className="prose small">The running contest in a space’s Contests tab. Not every detail needs to be a label and a value: compare three ways to lay out the same facts.</p>
+      </div>
+      {Object.entries(CONTEST_CARD_VARIANTS).map(([id, v]) => (
+        <article key={id} className="sb-variant" data-screen-label={`Competition card: ${v.name}`}>
+          <div className="sb-variant-head">
+            <div className="stack-sm">
+              <h3>{v.name}</h3>
+              <p className="small muted prose">{v.note}</p>
+            </div>
+            <ChoiceBar group="contestCard" id={id} />
+          </div>
+          <Frame>{live && <ContestCard contest={live} variant={id} />}</Frame>
         </article>
       ))}
     </section>
@@ -123,7 +148,7 @@ function SandboxCatalogue() {
   const closed = state.contests.find((c) => c.status === 'closed' && c.winner);
   const posts = state.comments.filter((c) => c.spaceId === 's16' && !c.archived);
   const redesign = state.redesigns.find((r) => r.published);
-  const tabs = ['Experiences (4)', 'Base Library (1)', 'Redesigns (0)', 'Connected spaces (0)', 'Contests (1)'].map((label, i) => ({ id: ['experience', 'library', 'redesigns', 'related', 'contests'][i], label: <><span className="tab-num" aria-hidden="true">{String(i + 1).padStart(2, '0')} / </span>{label}</> }));
+  const tabs = ['Experiences (4)', 'Base Library (1)', 'Redesigns (0)', 'Contests (1)'].map((label, i) => ({ id: ['experience', 'library', 'redesigns', 'contests'][i], label }));
   return (
     <section className="stack-lg" data-screen-label="All components">
       <div className="stack-sm">
@@ -140,7 +165,7 @@ function SandboxCatalogue() {
           <Button>Upload redesign</Button>
           <Button variant="quiet">Dismiss</Button>
           <Button disabled>Upload redesign</Button>
-          <Button><Icon name="locate" />Use my location</Button>
+          <Button className="btn-icon" aria-label="Use my location" title="Use my location"><Icon name="locate" /></Button>
           <Button to="/contest/c1">View brief <span aria-hidden="true">→</span></Button>
         </div>
       </Item>
@@ -171,7 +196,7 @@ function SandboxCatalogue() {
           </div>
         </div>
       </Item>
-      <Item name="Tabs (New: numbered)" note="Space page tabs. Contests only appears while a contest is running.">
+      <Item name="Tabs" note="Space page tabs. Connected spaces only appears when there are connected spaces; Contests only while a contest is running; Archived only after an update.">
         <Tabs idBase="sb" tabs={tabs} active={tab} onChange={setTab} />
         <TabPanel idBase="sb" id={tab}><p className="small muted">Panel for {tab}.</p></TabPanel>
       </Item>
@@ -179,7 +204,7 @@ function SandboxCatalogue() {
         <Steps steps={['Photos', 'Area', 'Questionnaire', 'Review']} current={1} />
       </Item>
       <Item name="Confirmation banner" note="After posting, publishing or submitting.">
-        <Banner banner={{ title: 'Redesign published', text: 'It shows on this space and in your portfolio.', links: [['/portfolio', 'Open your portfolio']] }} onClose={() => {}} />
+        <Banner banner={{ title: 'Redesign published', text: 'It shows on this space and in your portfolio.', links: [['/portfolio', 'View portfolio']] }} onClose={() => {}} />
       </Item>
       <Item name="Winner banner (New)" note="Across the top of every page once a winner is announced, with View redesign. Dismissible.">
         {closed ? <WinnerBanner preview={closed} /> : <p className="small muted">No closed contest in the demo data.</p>}
@@ -214,10 +239,10 @@ function SandboxCatalogue() {
       <Item name="Synthesis cards (New)" note="Top of the Experiences tab; Redesign need is highlighted.">
         {jkk && <Synthesis space={jkk} posts={posts} />}
       </Item>
-      <Item name="Field observation (New)" note="One experience: who, when, the comment, their redesign need rating, photos. All answers fold away.">
+      <Item name="Field observation (New)" note="One experience: who, when, the comment, their redesign need rating, their other answers and photos.">
         <ul className="list observations">{posts.slice(0, 1).map((c) => <Observation key={c.id} c={c} space={jkk} />)}</ul>
       </Item>
-      <Item name="Competition card (New)" note="Contests tab, only while a contest runs.">
+      <Item name="Competition card (New)" note="Contests tab, only while a contest runs. Three layouts to compare are further down the page.">
         {live && <ContestCard contest={live} />}
       </Item>
       <Item name="Material log (New)" note="Base Library tab.">
@@ -265,6 +290,7 @@ function Sandbox() {
         <SandboxCatalogue />
         <hr className="rule" />
         <SandboxSpaceCards />
+        <SandboxContestCards />
         <hr className="rule" />
         <SandboxLanding />
       </main>

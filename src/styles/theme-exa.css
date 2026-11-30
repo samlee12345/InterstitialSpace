@@ -121,3 +121,6 @@
 @media (prefers-reduced-motion: reduce) {
   [data-theme="exa"] .btn { transition: none; }
 }
+
+/* Round 44: wizard step label follows the tabs */
+[data-theme="exa"] .progress-now { font-weight: var(--weight-medium); }

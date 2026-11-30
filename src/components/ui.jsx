@@ -83,18 +83,15 @@ export function Mine({ userId }) {
 // Confirmation banner shown at the top of a page after a submission.
 export function Banner({ banner, onClose }) {
   if (!banner) return null;
+  // Round 44: links sit inline with the title as "View … →"; a small × closes it.
   return (
     <div className="alert banner" role="status">
-      <div className="row between row-top">
+      <div className="banner-head">
         <h2>{banner.title}</h2>
-        <Button variant="quiet" onClick={onClose}>Dismiss</Button>
+        {banner.links?.map(([to, label]) => <Link key={to} to={to} className="banner-link">{label} <span aria-hidden="true">→</span></Link>)}
+        <button type="button" className="icon-btn banner-close" onClick={onClose} aria-label="Dismiss"><Icon name="close" /></button>
       </div>
       <p>{banner.text}</p>
-      {banner.links?.length > 0 && (
-        <div className="row">
-          {banner.links.map(([to, label]) => <Link key={to} to={to}>{label}</Link>)}
-        </div>
-      )}
     </div>
   );
 }
@@ -158,8 +155,9 @@ export function Choice({ name, value, checked, onChange, disabled, title, childr
     <label className="choice">
       <input type={type} name={name} value={value} checked={checked} onChange={onChange} disabled={disabled} />
       <span className="stack-sm">
-        <span className="bold">{title}</span>
-        {children && <span className="small muted">{children}</span>}
+        {title && <span className="bold">{title}</span>}
+        {/* Round 44: with no title, the text is the label (no empty line above it). */}
+        {children && <span className={title ? 'small muted' : undefined}>{children}</span>}
       </span>
     </label>
   );
@@ -252,8 +250,9 @@ export function TabPanel({ idBase = 'tabs', id, children }) {
 export function Steps({ steps, current }) {
   return (
     <div className="progress">
-      <p className="small">
-        <span className="muted">Step {current + 1} of {steps.length}:</span> <span className="bold">{steps[current]}</span>
+      {/* Round 44: the label is set like the space page tabs (it follows each theme's tab type). */}
+      <p className="progress-label">
+        <span className="progress-count">Step {current + 1} of {steps.length}:</span> <span className="progress-now">{steps[current]}</span>
       </p>
       <ol className="progress-bar" aria-label="Steps">
         {steps.map((s, i) => (

@@ -3,7 +3,7 @@ import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { useDemo } from '../state/DemoContext.jsx';
 import { Button, Choice, DemoOnly, Empty, FormActions, Icon, ImageBox, Input, Modal, Page, Select } from '../components/ui.jsx';
 import { gatheringOf } from '../lib/gathering.js';
-import { Contributions, MapBox, SpaceCard, activeContest, coverPhoto, distanceM, matchesSearch, parseLatLng, spaceDescription, typeLabel } from '../components/domain.jsx';
+import { Contributions, MapBox, SpaceCard, activeContest, coverPhoto, distanceM, matchesSearch, parseLatLng, spaceDescription, typeLabel, upgradeLabel } from '../components/domain.jsx';
 import { useChoices } from '../design/choices.js';
 
 const VISITOR_LIMIT = 10;
@@ -183,7 +183,7 @@ export function MapCard({ space }) {
     <Link to={`/space/${space.id}`} className="map-card" aria-label={`${space.name}: view record`}>
       <div className="map-card-img">
         <ImageBox label="Photo" src={photo?.src} alt={photo?.alt} />
-        <span className="record-votes">{space.votes} {space.votes === 1 ? 'vote' : 'votes'}</span>
+        <span className="record-votes">{upgradeLabel(space)}</span>
       </div>
       <div className="map-card-body">
         <h2 className="map-card-title">{space.name}</h2>
@@ -191,7 +191,6 @@ export function MapCard({ space }) {
         {desc.text && <p className="xs map-card-desc">{desc.text}</p>}
         <div className="map-card-foot">
           <span className="map-card-status">Status: {status}</span>
-          <span className="record-link">View record <span aria-hidden="true">→</span></span>
         </div>
       </div>
     </Link>
@@ -304,7 +303,7 @@ function MapLanding() {
         <label htmlFor="map-q" className="small bold">Search for a space</label>
         <input id="map-q" className="input input-search" type="search" value={q} onChange={(e) => { setQ(e.target.value); if (selectedId) setSelectedId(null); }} placeholder="Search location or lat, lon" autoComplete="off" />
       </form>
-      <div><Button onClick={locateMe}><Icon name="locate" />Use my location</Button></div>
+      <div><Button className="btn-icon" onClick={locateMe} aria-label="Use my location" title="Use my location"><Icon name="locate" /></Button></div>
       {below}
     </>
   );
@@ -350,7 +349,11 @@ function IntroOverlay() {
           <li><span className="bold">Architects</span> measure them and propose redesigns.</li>
           <li><span className="bold">Civic bodies and sponsors</span> fund the ones people vote for, through contests.</li>
         </ul>
-        <p className="small muted">This map shows every space documented so far in Jaipur.</p>
+        <div className="intro-compare">
+          <h3 className="h-sm">How is it different from a third space?</h3>
+          <p>A third space is somewhere people choose to go to be together, away from home (the first space) and work (the second): a café, a library, a barbershop. It is a destination, designed and run for that.</p>
+          <p>An interstitial space is not a destination. It is the threshold, edge or leftover space between other places, there to get people from one place to the next. Nobody planned it for staying, so what happens there (a tea stall, a chat on the steps) grows on its own. Some become third spaces in all but name; reSPACE finds them and helps them work better.</p>
+        </div>
       </div>
       <FormActions>
         <Button to="/about" onClick={close}>Learn more about us</Button>
@@ -636,7 +639,7 @@ export function About() {
         </section>
         <section className="stack-sm" aria-labelledby="about-who">
           <h2 id="about-who" className="h-sm">Who it’s for</h2>
-          <dl className="dl dl-wide">
+          <dl className="dl dl-who">
             <dt>Residents and visitors</dt><dd>Document a space, share your experience, vote for what should change. Free.</dd>
             <dt>Architects and students</dt><dd>Measure spaces, publish redesigns and enter contests. At 50 points they reach moderator level and approve new spaces. Verified by register or school.</dd>
             <dt>Civic bodies and sponsors</dt><dd>Find the spaces people care about, buy designs, and co-host contests.</dd>

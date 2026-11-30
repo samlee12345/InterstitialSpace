@@ -185,7 +185,6 @@ function Header() {
           </div>
         ) : (
           <div className="row">
-            {role === 'owner' && <span className="small muted">Private owner (no account)</span>}
             <NavLink to="/architects" className={({ isActive }) => `small ${isActive ? 'bold' : ''}`}>For architects</NavLink>
             <Button variant="primary" to="/login">Log in</Button>
           </div>

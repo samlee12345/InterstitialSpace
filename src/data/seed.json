@@ -93,7 +93,7 @@
     {
       "lifetime": 120,
       "id": "u-p1",
-      "name": "Heritage Trust (placeholder org)",
+      "name": "Heritage Trust",
       "role": "paid",
       "points": 120,
       "paid": true,
@@ -206,7 +206,8 @@
       "removed": false,
       "removal": null,
       "private": false,
-      "parentId": null
+      "parentId": null,
+      "ratings": 50
     },
     {
       "id": "s2",
@@ -367,7 +368,8 @@
       "designerExternal": {
         "name": "Original builders, haveli family (placeholder)",
         "link": ""
-      }
+      },
+      "ratings": 48
     },
     {
       "id": "s3",
@@ -470,7 +472,8 @@
       "removal": null,
       "private": false,
       "parentId": null,
-      "designer": "u-a3"
+      "designer": "u-a3",
+      "ratings": 65
     },
     {
       "id": "s4",
@@ -557,7 +560,8 @@
       "removed": false,
       "removal": null,
       "private": false,
-      "parentId": null
+      "parentId": null,
+      "ratings": 44
     },
     {
       "id": "s5",
@@ -654,7 +658,8 @@
       "removed": false,
       "removal": null,
       "private": false,
-      "parentId": null
+      "parentId": null,
+      "ratings": 29
     },
     {
       "id": "s6",
@@ -736,7 +741,8 @@
       "removed": false,
       "removal": null,
       "private": false,
-      "parentId": null
+      "parentId": null,
+      "ratings": 33
     },
     {
       "id": "s7",
@@ -813,7 +819,8 @@
       "removed": false,
       "removal": null,
       "private": false,
-      "parentId": null
+      "parentId": null,
+      "ratings": 14
     },
     {
       "id": "s8",
@@ -877,7 +884,8 @@
       "removed": false,
       "removal": null,
       "private": false,
-      "parentId": null
+      "parentId": null,
+      "ratings": 15
     },
     {
       "id": "s9",
@@ -926,7 +934,8 @@
       "removed": false,
       "removal": null,
       "private": false,
-      "parentId": null
+      "parentId": null,
+      "ratings": 8
     },
     {
       "id": "s10",
@@ -1015,7 +1024,8 @@
       "removed": false,
       "removal": null,
       "private": false,
-      "parentId": null
+      "parentId": null,
+      "ratings": 20
     },
     {
       "id": "s11",
@@ -1069,7 +1079,8 @@
       "removed": false,
       "removal": null,
       "private": true,
-      "parentId": null
+      "parentId": null,
+      "ratings": 5
     },
     {
       "id": "s12",
@@ -1166,7 +1177,8 @@
       "removed": false,
       "removal": null,
       "private": false,
-      "parentId": null
+      "parentId": null,
+      "ratings": 10
     },
     {
       "id": "s13",
@@ -1248,7 +1260,8 @@
       "removed": false,
       "removal": null,
       "private": false,
-      "parentId": "s4"
+      "parentId": "s4",
+      "ratings": 20
     },
     {
       "id": "s14",
@@ -1302,7 +1315,8 @@
       "removed": false,
       "removal": null,
       "private": false,
-      "parentId": null
+      "parentId": null,
+      "ratings": 9
     },
     {
       "id": "s15",
@@ -1361,7 +1375,8 @@
       "removed": false,
       "removal": null,
       "private": false,
-      "parentId": "s2"
+      "parentId": "s2",
+      "ratings": 7
     },
     {
       "id": "s16",
@@ -1537,7 +1552,8 @@
       "designerExternal": {
         "name": "Charles Correa (architect), for the Government of Rajasthan",
         "link": ""
-      }
+      },
+      "ratings": 25
     },
     {
       "id": "s17",
@@ -1588,7 +1604,8 @@
       "removed": false,
       "removal": null,
       "private": false,
-      "parentId": null
+      "parentId": null,
+      "ratings": 11
     }
   ],
   "redesigns": [
@@ -1783,7 +1800,7 @@
       "brief": "Residents voted this courtyard their top priority. Propose a low-cost redesign that keeps it open to the lane, adds shade and seating, and can be built in phases.",
       "prize": "$2,500",
       "deadline": "2026-12-20",
-      "coHost": "Heritage Trust (placeholder org)",
+      "coHost": "Heritage Trust",
       "coHostId": "u-p1",
       "eligibility": "Licensed architects and accredited architecture students",
       "criteria": [
@@ -1853,7 +1870,7 @@
       "brief": "Make the terrace safe and usable after dark without changing the stepwell itself.",
       "prize": "$1,800",
       "deadline": "2026-11-01",
-      "coHost": "Heritage Trust (placeholder org)",
+      "coHost": "Heritage Trust",
       "coHostId": "u-p1",
       "eligibility": "Licensed architects and accredited architecture students",
       "criteria": [

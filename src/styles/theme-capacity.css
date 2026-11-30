@@ -131,3 +131,6 @@
 
 /* Round 41: tighter pills on narrow windows so the nav stays on one line */
 @container site-header (max-width: 64rem) { [data-theme="capacity"] .nav a { padding-inline: var(--space-1); } }
+
+/* Round 44: wizard step label follows the tabs */
+[data-theme="capacity"] .progress-now { font-weight: var(--weight-medium); }

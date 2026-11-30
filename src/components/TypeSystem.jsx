@@ -18,7 +18,7 @@ const STYLES = [
   { id: 'kicker', name: 'Kicker', use: 'Type // city line on record cards', el: <p className="record-kicker">Steps // Jaipur</p> },
   { id: 'button', name: 'Button', use: 'All buttons', el: <span className="btn">Add your experience</span> },
   { id: 'badge', name: 'Badge', use: 'Status and type labels', el: <span className="badge">Pending</span> },
-  { id: 'tab', name: 'Tab', use: 'Space page tabs', el: <span className="tab"><span className="tab-num">01 / </span>Experiences (4)</span> },
+  { id: 'tab', name: 'Tab', use: 'Space page tabs', el: <span className="tab">Experiences (4)</span> },
   { id: 'input', name: 'Field text', use: 'Inputs, selects, textareas', el: <span className="input">Search for a space</span> },
   { id: 'brand', name: 'Wordmark', use: 'Header and footer name', el: <span className="brand">reSPACE</span> },
 ];

@@ -193,3 +193,7 @@
 [data-theme="monograph"] .material-log,
 [data-theme="monograph"] .steps-row li { border-color: var(--color-border); }
 [data-theme="monograph"] .avatar { font-family: var(--mono-font-code); font-weight: 600; }
+
+/* Round 44: wizard step label follows the tabs */
+[data-theme="monograph"] .progress-label { font-family: var(--mono-font-code); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; }
+[data-theme="monograph"] .progress-now { font-weight: 500; }

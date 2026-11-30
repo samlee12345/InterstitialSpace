@@ -223,7 +223,7 @@ tr:last-child td { border-bottom: 0; }
 .segmented-track { display: inline-flex; border: var(--border-thin) solid var(--color-border-strong); border-radius: var(--radius-md); background: var(--color-surface); padding: var(--border-thick); gap: var(--border-thick); }
 .segment { position: relative; display: flex; }
 .segment input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-.segment span:first-of-type { display: flex; align-items: center; gap: var(--space-1); min-height: calc(var(--height-control) - var(--space-2)); padding: 0 var(--space-3); border-radius: var(--radius-sm); font-size: var(--text-sm); font-weight: var(--weight-medium); white-space: nowrap; }
+.segment span:first-of-type { display: flex; align-items: center; gap: var(--space-1); min-height: calc(var(--height-chip) - var(--space-1)); padding: 0 var(--space-3); border-radius: var(--radius-sm); font-size: var(--text-sm); font-weight: var(--weight-medium); white-space: nowrap; }
 .segment input:checked + span { background: var(--color-action); color: var(--color-text-inverse); }
 .segment input:checked + span .muted { color: var(--color-text-inverse); }
 .segment input:focus-visible + span { outline: var(--border-thick) solid var(--color-border-strong); outline-offset: var(--border-thick); }
@@ -344,7 +344,7 @@ body.demo-open .nt-toolbar { left: calc(50% - var(--width-demo-drawer) / 2); max
 .chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .chip { position: relative; display: inline-flex; }
 .chip input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
-.chip span { display: inline-flex; align-items: center; min-height: var(--space-7); padding: 0 var(--space-3); font-size: var(--text-sm); border: var(--border-thin) solid var(--color-border-strong); border-radius: var(--radius-pill); background: var(--color-surface); }
+.chip span { display: inline-flex; align-items: center; min-height: var(--height-chip); padding: 0 var(--space-3); font-size: var(--text-sm); border: var(--border-thin) solid var(--color-border-strong); border-radius: var(--radius-pill); background: var(--color-surface); }
 .chip:hover input:not(:checked) + span { background: var(--color-sunken); }
 .chip input:checked + span { background: var(--color-action); color: var(--color-text-inverse); }
 .chip input:focus-visible + span { outline: var(--border-thick) solid var(--color-border-strong); outline-offset: var(--border-thick); }
@@ -858,3 +858,54 @@ body.demo-open .demo-tray { right: calc(var(--width-demo-drawer) + var(--space-3
 /* Round 42: progress toward moderator level (50 points) */
 .level-bar { height: var(--space-2); background: var(--color-surface-sunken, var(--color-surface)); border: var(--border-thin) solid var(--color-border-strong); border-radius: var(--radius-pill); overflow: hidden; }
 .level-bar > span { display: block; height: 100%; background: var(--color-action); }
+
+/* Round 44: record card badges on the photo, so the text block always starts at the same height */
+.record-badges { position: absolute; left: var(--space-2); top: var(--space-2); right: var(--space-2); display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.record-badges .badge:not(.badge-solid):not(.badge-accent) { background: var(--color-surface); }
+
+.banner-head { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--space-4); row-gap: var(--space-1); }
+.banner-head h2 { margin-right: var(--space-1); }
+.banner-link { font-size: var(--text-sm); font-weight: var(--weight-medium); white-space: nowrap; }
+.banner-close { margin-left: auto; align-self: center; }
+.icon-btn { display: inline-flex; align-items: center; justify-content: center; padding: var(--space-1); background: none; border: 0; border-radius: var(--radius-sm); color: inherit; cursor: pointer; }
+.icon-btn:hover { background: var(--color-surface); }
+
+/* Round 44: icon-only button (Use my location) */
+.btn-icon { padding: 0; width: var(--height-control); }
+/* Round 44: radios and checkboxes line up with the first line of their label */
+.choice input { flex: none; width: 1rem; height: 1rem; margin: 0; font: inherit; line-height: inherit; margin-top: calc((1lh - 1rem) / 2); }
+
+/* Round 44: wizard step label, set like the tabs */
+.progress-label { font-size: var(--text-sm); }
+.progress-count { color: var(--color-text-muted); }
+.progress-now { font-weight: var(--weight-bold); }
+.steps-row h3 { min-height: 2lh; } /* round 44: a two-line title doesn't push the text down */
+
+/* Round 44: titles that are links without the underline (underline on hover) */
+.plain-link { text-decoration: none; }
+.plain-link:hover { text-decoration: underline; }
+/* Round 44: competition card layouts */
+.contest-pairs, .contest-figures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+.contest-pairs > div, .contest-figures > div { display: flex; flex-direction: column; gap: var(--space-1); padding-top: var(--space-3); border-top: var(--border-thin) solid var(--color-border-strong); }
+.contest-pair-top { font-size: var(--text-sm); color: var(--color-text-muted); margin-bottom: var(--space-2); }
+.contest-pair-big { font-size: var(--text-xl); font-weight: var(--weight-bold); line-height: var(--leading-tight); }
+@media (max-width: 40rem) { .contest-pairs, .contest-figures { grid-template-columns: 1fr; } }
+
+/* Round 44: About › Who it's for: labels are long, so the label column is wider */
+.dl-who { grid-template-columns: minmax(12rem, 16rem) 1fr; }
+.intro-compare { display: flex; flex-direction: column; gap: var(--space-2); padding-top: var(--space-4); border-top: var(--border-thin) solid var(--color-border); }
+/* Round 44: review checklist: plain lines, small text, no boxes */
+.check-group { display: flex; flex-direction: column; gap: var(--space-1); }
+.check-group + .check-group { margin-top: var(--space-2); }
+.check-group-title { font-size: var(--text-xs); font-weight: var(--weight-bold); color: var(--color-text-muted); }
+.check-line { display: flex; gap: var(--space-2); align-items: flex-start; font-size: var(--text-sm); line-height: var(--leading-body); cursor: pointer; }
+.check-line input { flex: none; width: 1rem; height: 1rem; margin: 0; margin-top: calc((var(--text-sm) * var(--leading-body) - 1rem) / 2); }
+.req-tag { font-size: var(--text-xs); color: var(--color-text-muted); }
+.review-outcome { font-size: var(--text-sm); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); background: var(--color-sunken); }
+.review-outcome.is-yes { font-weight: var(--weight-bold); }
+.review-notes { padding-top: var(--space-4); border-top: var(--border-thin) solid var(--color-border); }
+/* Round 44: the wordmark has no border */
+.brand { border: 0; padding-inline: 0; }
+/* Round 44: a photo beside each overlapping space in the list */
+.overlap-thumb { flex: none; width: 2.5rem; }
+.overlap-thumb .imgbox span { display: none; }

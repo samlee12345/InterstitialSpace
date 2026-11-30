@@ -81,7 +81,7 @@ function jkkResidents(s, spaceId) {
     seq: s.seq + comments.length,
     users,
     comments: [...s.comments, ...comments],
-    spaces: mapById(s.spaces, spaceId, (x) => ({ ...x, votes: x.votes + yes })),
+    spaces: mapById(s.spaces, spaceId, (x) => ({ ...x, votes: x.votes + yes, ratings: (x.ratings || 0) + comments.length })),
   };
 }
 
@@ -118,7 +118,9 @@ function reducer(s, a) {
         ...s,
         seq: s.seq + fresh2.length + 1,
         comments: [...s.comments, ...fresh2.map((x, i) => ({ id: `cm-${s.seq + i}`, spaceId: a.spaceId, ...x, photoIds: photosOf(x).map((p) => p.id), date: today() }))],
-        spaces: mapById(s.spaces, a.spaceId, (x) => ({ ...x, votes: x.votes + votes, photos: [...x.photos, ...fresh2.flatMap(photosOf).filter((p) => !x.photos.some((q) => q.id === p.id))] })),
+        // Round 44: everyone who rated the need counts toward the upgrade percentage; a few extra
+        // residents rated it below 6.
+        spaces: mapById(s.spaces, a.spaceId, (x) => ({ ...x, votes: x.votes + votes, ratings: (x.ratings || 0) + fresh2.length + JKK_EXTRA_VOTES + 5, photos: [...x.photos, ...fresh2.flatMap(photosOf).filter((p) => !x.photos.some((q) => q.id === p.id))] })),
       };
       // Round 32: with the new photos the AI builds the Base Library: the real spatial
       // diagram and a 3D model.
@@ -442,7 +444,10 @@ function reducer(s, a) {
       // Votes to redesign come from experiences: rating the need 6 or more counts as one vote.
       const isVote = (ans) => (ans?.need ?? -1) >= 6;
       const delta = (isVote(a.answers) ? 1 : 0) - (isVote(prev?.answers) ? 1 : 0);
-      if (delta) s = { ...s, spaces: mapById(s.spaces, a.spaceId, (x) => ({ ...x, votes: Math.max(0, x.votes + delta) })) };
+      // Round 44: ratings = people who rated the need; votes ÷ ratings is the upgrade percentage.
+      const rated = (ans) => ans?.need !== undefined && ans?.need !== null;
+      const rDelta = (rated(a.answers) ? 1 : 0) - (rated(prev?.answers) ? 1 : 0);
+      if (delta || rDelta) s = { ...s, spaces: mapById(s.spaces, a.spaceId, (x) => ({ ...x, votes: Math.max(0, x.votes + delta), ratings: Math.max(0, (x.ratings || 0) + rDelta) })) };
       if (prev) {
         const n = {
           ...s,
@@ -466,7 +471,7 @@ function reducer(s, a) {
       return n;
     }
     case 'VOTE_SPACE': {
-      const n = { ...s, spaces: mapById(s.spaces, a.spaceId, (x) => ({ ...x, votes: x.votes + 1 })) };
+      const n = { ...s, spaces: mapById(s.spaces, a.spaceId, (x) => ({ ...x, votes: x.votes + 1, ratings: (x.ratings || 0) + 1 })) };
       return awardToast(n, a.userId, interactPoints(a.onSite), a.onSite ? 'vote (on site)' : 'vote (off site, half points)');
     }
     case 'CREATE_SPACE': {
@@ -476,7 +481,7 @@ function reducer(s, a) {
         // "The new space is inside this one" → parent. Only one parent.
         parentId: Object.entries(a.relations || {}).find(([, r]) => r === 'parent')?.[0] || null,
         overlaps: Object.entries(a.relations || {}).filter(([, r]) => r === 'overlap').map(([id]) => id),
-        status: 'pending', uploadedBy: a.userId, votes: 0,
+        status: 'pending', uploadedBy: a.userId, votes: 0, ratings: 0,
         photos: Array.from({ length: a.photos }, (_, i) => ({ id: `${a.id}-ph${i + 1}`, credit: a.userId, onSite: a.full, ...(a.photoMeta?.[i] || {}) })),
         questionnaire: a.questionnaire, properties: a.properties, diagrams: [], archive: [], removed: false, removal: null, private: false,
         pendingPoints: uploadPoints({ photos: a.photos, scans: a.scans, fields: a.fields || 0, full: a.full }),
@@ -563,8 +568,8 @@ function reducer(s, a) {
         comments,
         redesigns: s.redesigns.map((r) => (r.spaceId === from.id ? { ...r, spaceId: into.id } : r)),
         spaces: s.spaces.map((x) => {
-          if (x.id === from.id) return { ...x, status: 'rejected', movedTo: into.id, photos: [], diagrams: [], votes: 0, rejections: [...(x.rejections || []), { by: a.userId, reason: a.reason }] };
-          if (x.id === into.id) return { ...x, photos: [...x.photos, ...from.photos], diagrams: [...x.diagrams, ...from.diagrams], votes: x.votes + from.votes };
+          if (x.id === from.id) return { ...x, status: 'rejected', movedTo: into.id, photos: [], diagrams: [], votes: 0, ratings: 0, rejections: [...(x.rejections || []), { by: a.userId, reason: a.reason }] };
+          if (x.id === into.id) return { ...x, photos: [...x.photos, ...from.photos], diagrams: [...x.diagrams, ...from.diagrams], votes: x.votes + from.votes, ratings: (x.ratings || 0) + (from.ratings || 0) };
           return x;
         }),
       };
@@ -609,10 +614,10 @@ function reducer(s, a) {
       let n = { ...s, updateReports: s.updateReports.map((x) => (x.id === a.id ? { ...x, status: a.ok ? 'confirmed' : 'rejected' } : x)) };
       if (a.ok) {
         // Everything contributed so far moves to Archived; the space starts a new round.
-        const round = { date: today(), reason: r.text, votes: sp.votes, photos: sp.photos, diagrams: sp.diagrams };
+        const round = { date: today(), reason: r.text, votes: sp.votes, ratings: sp.ratings, photos: sp.photos, diagrams: sp.diagrams };
         n = {
           ...n,
-          spaces: mapById(n.spaces, sp.id, (x) => ({ ...x, votes: 0, photos: [], diagrams: [], archive: [round, ...(x.archive || [])], updatedAt: today() })),
+          spaces: mapById(n.spaces, sp.id, (x) => ({ ...x, votes: 0, ratings: 0, photos: [], diagrams: [], archive: [round, ...(x.archive || [])], updatedAt: today() })),
           comments: n.comments.map((c) => (c.spaceId === sp.id && !c.archived ? { ...c, archived: round.date } : c)),
           redesigns: n.redesigns.map((x) => (x.spaceId === sp.id && !x.archived ? { ...x, archived: round.date } : x)),
           models: n.models.map((m) => (m.spaceId === sp.id && !m.archived ? { ...m, archived: round.date } : m)),

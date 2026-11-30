@@ -11,12 +11,17 @@ import { JKK_WIKI, isJkk } from '../demo/jkk.js';
 export const SPACE_CARD_VARIANTS = {
   record: { name: 'Record card', note: 'From the Monograph mockup (round 40): photo with the vote count on it, type and city, name, a short description, then counts and View record.' },
   label: { name: 'Type on the photo', note: 'Type sits on the photo as a label, so the text below is just the name and two counts. Scans fast in a grid.' },
-  footer: { name: 'Counts in a footer', note: 'Type is a plain line under the name; votes and photos get their own footer with larger numbers. Best when counts matter most.' },
-  votes: { name: 'Votes lead', note: 'Vote count sits beside the name as the card’s anchor, like a ranked list. Makes it obvious which spaces people care about.' },
-  row: { name: 'Compact row', note: 'Small photo on the left, text on the right. Fits twice as many spaces in the list beside the map.' },
 };
 
 export const typeLabel = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+
+// Round 44: upgrade support as a share of everyone who rated the need (votes ÷ ratings).
+// Cards and the space header use the same wording.
+export const upgradePct = (space) => (space.ratings ? Math.round((space.votes / space.ratings) * 100) : null);
+export const upgradeLabel = (space) => {
+  const pct = upgradePct(space);
+  return pct === null ? 'No ratings yet' : `${pct}% want an upgrade`;
+};
 
 // Who may enter contests: three versions to compare (Demo bar, Contest details).
 export const ELIGIBILITY = {
@@ -63,7 +68,8 @@ export function SpaceCard({ space, faded, active, onHover, headingLevel = 3, var
   const { spaceCard } = useChoices();
   const { state } = useDemo();
   const nRedesigns = state.redesigns.filter((r) => r.spaceId === space.id && r.published && !r.takenDown && !r.archived).length;
-  const v = SPACE_CARD_VARIANTS[variant] ? variant : spaceCard;
+  // 'row' isn't a card choice any more (round 44) but still lists connected spaces and contributions.
+  const v = variant === 'row' || SPACE_CARD_VARIANTS[variant] ? variant : spaceCard;
   const H = `h${headingLevel}`;
   const votes = <Stat icon="vote" n={space.votes} label={space.votes === 1 ? 'vote' : 'votes'} />;
   const photos = <Stat icon="photo" n={space.photos.length} label={space.photos.length === 1 ? 'photo' : 'photos'} />;
@@ -72,47 +78,14 @@ export function SpaceCard({ space, faded, active, onHover, headingLevel = 3, var
   const hasBadges = space.status !== 'approved' || space.removal === 'review' || !!activeContest(state, space.id);
 
   let body;
-  if (v === 'footer') {
-    body = (
-      <>
-        <ImageBox label="Photo" src={coverPhoto(space)?.src} alt={coverPhoto(space)?.alt} />
-        {hasBadges && <div className="row">{badges}</div>}
-        <div className="stack-sm">
-          <H className="card-title">{space.name}</H>
-          <span className="small muted">{typeLabel(space.type)}</span>
-        </div>
-        <dl className="card-foot">
-          <div><dt>Votes</dt><dd>{space.votes}</dd></div>
-          <div><dt>Redesigns</dt><dd>{nRedesigns}</dd></div>
-          <div><dt>Photos</dt><dd>{space.photos.length}</dd></div>
-        </dl>
-      </>
-    );
-  } else if (v === 'votes') {
-    body = (
-      <>
-        <ImageBox label="Photo" src={coverPhoto(space)?.src} alt={coverPhoto(space)?.alt} />
-        <div className="vote-lead">
-          <span className="vote-box" aria-label={`${space.votes} votes`}>
-            <Icon name="vote" />
-            <span className="bold">{space.votes}</span>
-          </span>
-          <div className="stack-sm grow">
-            <H className="card-title">{space.name}</H>
-            <span className="small muted">{typeLabel(space.type)}, {nRedesigns} {nRedesigns === 1 ? 'redesign' : 'redesigns'}, {space.photos.length} photos</span>
-            {hasBadges && <div className="row">{badges}</div>}
-          </div>
-        </div>
-      </>
-    );
-  } else if (v === 'row') {
+  if (v === 'row') {
     body = (
       <div className="card-row">
         <div className="card-row-img"><ImageBox label="Photo" shape="square" src={coverPhoto(space)?.src} alt={coverPhoto(space)?.alt} /></div>
         <div className="stack-sm grow">
           <H className="card-title">{space.name}</H>
           <div className="row"><Badge>{typeLabel(space.type)}</Badge>{badges}</div>
-          <div className="row small stats">{votes}{redesigns}{photos}</div>
+          <div className="row small stats">{redesigns}{photos}</div>
         </div>
       </div>
     );
@@ -122,16 +95,16 @@ export function SpaceCard({ space, faded, active, onHover, headingLevel = 3, var
       <>
         <div className="record-img">
           <ImageBox label="Photo" src={coverPhoto(space)?.src} alt={coverPhoto(space)?.alt} />
-          <span className="record-votes">{space.votes} {space.votes === 1 ? 'vote' : 'votes'} for an upgrade</span>
+          <span className="record-votes">{upgradeLabel(space)}</span>
+          {/* Round 44: badges sit on the photo, so they never push the name down. */}
+          {hasBadges && <div className="record-badges">{badges}</div>}
         </div>
         <div className="record-body">
-          {hasBadges && <div className="row">{badges}</div>}
           <span className="record-kicker">{typeLabel(space.type)} // {space.city || 'Jaipur'}</span>
           <H className="card-title">{space.name}</H>
           {desc.text && <p className="small record-desc">{desc.text}{desc.source && <span className="muted"> From Wikipedia.</span>}</p>}
           <div className="record-foot">
             <span className="row small stats">{redesigns}{photos}</span>
-            <span className="record-link">View record <span aria-hidden="true">→</span></span>
           </div>
         </div>
       </>
@@ -257,7 +230,6 @@ export function RedesignCard({ redesign, blurred }) {
   const body = (
     <>
       <ImageBox label="Redesign preview" />
-      <div className="row"><Mine userId={a.id} /></div>
       <h3>{redesign.title}</h3>
       <p className="small muted">by {a.name}</p>
       <div className="row between">

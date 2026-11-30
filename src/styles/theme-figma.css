@@ -106,3 +106,7 @@
 [data-theme="figma"] .imgbox span { font-family: var(--fig-font-mono); text-transform: uppercase; letter-spacing: 0.05em; border-color: transparent; border-radius: var(--radius-sm); }
 
 [data-theme="figma"] .map-real .leaflet-tile-pane { filter: grayscale(1) contrast(0.95) brightness(1.08); }
+
+/* Round 44: wizard step label follows the tabs */
+[data-theme="figma"] .progress-label { font-family: var(--fig-font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; }
+[data-theme="figma"] .progress-now { font-weight: var(--weight-regular); }

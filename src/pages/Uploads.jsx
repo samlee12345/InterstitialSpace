@@ -114,14 +114,14 @@ function RedesignForm({ space, contestId: fromRoute }) {
       const entry = { id: `e-${Date.now()}`, submittedAt: new Date().toISOString().slice(0, 10), architectId: user.id, title, statement: f.description.trim(), files: f.files, fromRedesign: from === 'new' ? null : from, collaborators: f.collaborators, ...details };
       dispatch({ type: 'SUBMIT_ENTRY', contestId: contest.id, entry });
       celebrate();
-      return nav(`/space/${space.id}`, { replace: true, state: { banner: { title: 'Contest entry submitted', text: `“${title}” is entered in “${contest.title}”. The co-host judges after ${contest.deadline}; you’ll get a notification with the result.`, links: [[`/contest/${contest.id}`, 'Contest details'], ['/portfolio', 'Open your portfolio']] } } });
+      return nav(`/space/${space.id}`, { replace: true, state: { banner: { title: 'Contest entry submitted', text: `“${title}” is entered in “${contest.title}”. The co-host judges after ${contest.deadline}; you’ll get a notification with the result.`, links: [[`/contest/${contest.id}`, 'View contest'], ['/portfolio', 'View portfolio']] } } });
     }
     if (!f.rights.length) { setErr({ ...err, rights: 'Offer at least one permission type.' }); return; }
     celebrate();
     dispatch({ type: 'PUBLISH_REDESIGN', id: `r-${Date.now()}`, spaceId: space.id, userId: user.id, title, description: f.description.trim(), files: f.files, details, collaborators: f.collaborators, rights: f.rights });
     return nav(`/space/${space.id}?tab=redesigns`, {
       replace: true,
-      state: { banner: { title: 'Redesign published', text: `“${title}” is live on this space, marked “Yours”. You earned ${POINTS.redesign} points. It also appears in your portfolio and the architect ranking.`, links: [['/portfolio', 'Open your portfolio'], ['/ranking', 'See the ranking']] } },
+      state: { banner: { title: 'Redesign published', text: `“${title}” is live on this space. You earned ${POINTS.redesign} points. It also appears in your portfolio and the architect ranking.`, links: [['/portfolio', 'View portfolio'], ['/ranking', 'View ranking']] } },
     });
   };
 
@@ -305,7 +305,7 @@ function DiagramForm({ space }) {
     dispatch({ type: 'UPLOAD_DIAGRAM', spaceId: space.id, userId: user.id, files, notes, collaborators, modelId: `m-${Date.now()}`, ...real });
     nav(`/space/${space.id}?tab=diagram`, {
       replace: true,
-      state: { banner: { title: 'Spatial diagram added to the Base Library', text: `Your diagram is on this space, marked “Yours”. You earned ${POINTS.diagram} points. The platform keeps the download fee for spatial diagrams. The space’s 3D model will be regenerated with it.`, links: [['/portfolio', 'Open your portfolio']] } },
+      state: { banner: { title: 'Spatial diagram added to the Base Library', text: `Your diagram is on this space, marked “Yours”. You earned ${POINTS.diagram} points. The platform keeps the download fee for spatial diagrams. The space’s 3D model will be regenerated with it.`, links: [['/portfolio', 'View portfolio']] } },
     });
   };
 

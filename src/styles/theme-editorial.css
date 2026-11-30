@@ -121,7 +121,7 @@
 [data-theme="editorial"] .header-link:hover, [data-theme="editorial"] .header-link[aria-expanded="true"] { background: var(--color-sunken); }
 [data-theme="editorial"] .nav a:hover { background: var(--color-sunken); }
 [data-theme="editorial"] .nav a.active, [data-theme="editorial"] .nav a[aria-current="page"] { background: var(--color-action); color: var(--color-text-inverse); }
-[data-theme="editorial"] .brand { border-radius: var(--radius-pill); padding: var(--space-1) var(--space-3); }
+[data-theme="editorial"] .brand { padding: 0; }
 
 /* Signature element: soft gradient image placeholders (decorative only) */
 [data-theme="editorial"] .imgbox {
@@ -147,3 +147,6 @@
 
 /* Round 41: tighter pills on narrow windows so the nav stays on one line */
 @container site-header (max-width: 64rem) { [data-theme="editorial"] .nav a { padding-inline: var(--space-1); } [data-theme="editorial"] .header-in { column-gap: var(--space-2); } [data-theme="editorial"] .header-in > .row { gap: var(--space-1); } [data-theme="editorial"] .header-link, [data-theme="editorial"] .nav a { font-size: 0.8125rem; } }
+
+/* Round 44: wizard step label follows the tabs */
+[data-theme="editorial"] .progress-now { font-weight: var(--weight-regular); }
