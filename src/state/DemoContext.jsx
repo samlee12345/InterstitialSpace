@@ -27,6 +27,7 @@ const fresh = (role = 'architect') => ({
   signupPrompt: null,
   signupDismissed: false,
   failNextPayment: false,
+  winCelebrations: [], // round 38: winners who still get confetti on their home page
   layout: 'tabs', // space page sections are tabs (decided in round 10)
   introSeen: false, // visitors see "What is an interstitial space?" once per visit
   architectKind: 'licensed', // demo control: the signed-in architect is 'licensed' or a 'student'
@@ -359,9 +360,12 @@ function reducer(s, a) {
         ...s,
         contests: mapById(s.contests, a.contestId, (x) => ({ ...x, review: { ...(x.review || {}), [a.entryId]: { ...(x.review?.[a.entryId] || {}), ...a.patch } } })),
       };
-    case 'PICK_WINNER':
+    case 'PICK_WINNER': {
+      const won = s.contests.find((x) => x.id === a.contestId)?.entries.find((e) => e.id === a.entryId);
+      const wins = won ? [...(s.winCelebrations || []).filter((w) => w.contestId !== a.contestId), { userId: won.architectId, contestId: a.contestId }] : (s.winCelebrations || []);
       return toast({
         ...s,
+        winCelebrations: wins,
         contests: mapById(s.contests, a.contestId, (x) => ({
           ...x,
           status: 'closed',
@@ -372,6 +376,13 @@ function reducer(s, a) {
           ],
         })),
       }, 'Winner picked — prize released from escrow');
+    }
+    case 'WIN_SEEN': {
+      const mine = (s.winCelebrations || []).filter((w) => w.userId === a.userId);
+      if (!mine.length) return s;
+      const titles = mine.map((w) => s.contests.find((x) => x.id === w.contestId)?.title).filter(Boolean);
+      return toast({ ...s, winCelebrations: (s.winCelebrations || []).filter((w) => w.userId !== a.userId) }, `You won “${titles.join('”, “')}”`);
+    }
 
     // ── Earnings and notifications ─────────────────────────
     case 'REQUEST_PAYOUT': {

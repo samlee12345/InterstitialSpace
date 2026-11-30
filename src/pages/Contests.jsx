@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { celebrate } from '../components/Confetti.jsx';
 import { useDemo } from '../state/DemoContext.jsx';
 import { Badge, Button, Choice, Empty, FileDrop, FormActions, ImageBox, Input, Modal, Page, RoleGate, Select } from '../components/ui.jsx';
 import { ContestCard, ContestMoney, ContestPlans, ContestRounds, Crumbs, ELIGIBILITY, SpacePicker, UserLink, contestStatus, contestWinner, coverPhoto } from '../components/domain.jsx';
@@ -227,6 +228,7 @@ export function ContestRequest() {
     setErr('');
     const request = { spaceId: f.spaceId, brief: f.brief.trim(), budget: money(budget), prize: money(prize), shortlistSize: n, shortlistPay: money(pay), deadline: f.deadline, deadline2: f.deadline2, criteria: f.criteria.trim(), isPrivate: f.isPrivate === 'yes' };
     dispatch({ type: 'REQUEST_CONTEST', userId: user.id, request });
+    celebrate();
     setSent(request);
     window.scrollTo(0, 0);
     return null;
@@ -458,7 +460,7 @@ export function ContestJudge() {
           <p>{c.entries.find((x) => x.id === winner)?.title} by {get.user(c.entries.find((x) => x.id === winner)?.architectId)?.name} wins the {c.prize} prize. This can’t be undone.</p>
           <FormActions>
             <Button onClick={() => setConfirm(false)}>Keep judging</Button>
-            <Button variant="primary" onClick={() => { dispatch({ type: 'PICK_WINNER', contestId: c.id, entryId: winner }); setConfirm(false); window.scrollTo(0, 0); }}>Announce winner</Button>
+            <Button variant="primary" onClick={() => { dispatch({ type: 'PICK_WINNER', contestId: c.id, entryId: winner }); celebrate(); setConfirm(false); window.scrollTo(0, 0); }}>Announce winner</Button>
           </FormActions>
         </Modal>
       )}

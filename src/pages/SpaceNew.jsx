@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { celebrate } from '../components/Confetti.jsx';
 import { useDemo } from '../state/DemoContext.jsx';
 import { JKK_FIELDS, JKK_PHOTO, JKK_POINT, JKK_SHAPE } from '../demo/jkk.js';
 import { Badge, Button, FormActions, Icon, ImageBox, Input, Modal, Page, RoleGate, Select, Steps } from '../components/ui.jsx';
@@ -472,6 +473,7 @@ export default function SpaceNew() {
     if (!photos.length) { setErr('Add at least one photo before you submit.'); return undefined; }
     if (merge) {
       dispatch({ type: 'MERGE_PHOTOS', spaceId: merge.id, photos: photos.length, userId: user.id, full: true, text: f.mergeText.trim() });
+      celebrate();
       return nav(`/space/${merge.id}`, { state: { banner: { title: 'Experience added', text: `You said this is the same space, so your comment and ${photos.length} photo${photos.length === 1 ? '' : 's'} were added here, marked “Yours”.` } } });
     }
     const id = `s-${Date.now()}`;
@@ -482,6 +484,7 @@ export default function SpaceNew() {
       questionnaire: { feelings: f.feelings, transition: f.transition || 'Not given', materiality: f.materiality.length ? f.materiality.join(', ') : 'Not given', sensory: f.sensory || 'Not given' },
       properties: { activity: f.activity || 'Not given', materials: f.materiality.length ? f.materiality.join(', ') : 'Not given', setting: f.materials || 'Not given', climate: 'Not given', authorship: 'Not given' },
     });
+    celebrate();
     return nav(`/space/${id}`, { state: { banner: { title: 'Space submitted', text: 'It shows as Pending until moderators confirm it qualifies. Your points arrive then.' } } });
   };
 

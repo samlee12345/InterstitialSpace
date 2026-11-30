@@ -7,6 +7,7 @@ import { activateNotes, addReply, allDiscussions, notesActive, notesCounts, reve
 import { ALL_PAGES, PAGE_GROUPS, pageFor } from '../demo/pages.js';
 import { THEMES, setChoice, useChoices } from '../design/choices.js';
 import { Walkthrough } from '../demo/Walkthrough.jsx';
+import { ConfettiLayer } from './Confetti.jsx';
 
 const link = ({ isActive }) => (isActive ? 'active' : '');
 
@@ -691,6 +692,7 @@ export default function Shell() {
       <Footer />
       <SignupPrompt />
       <Toasts />
+      <ConfettiLayer />
       <div className="demo-tray" role="region" aria-label="Demo only">
         <span className="demo-tray-label">Demo only</span>
         <div id="demo-tray-items" className="demo-tray-items" />

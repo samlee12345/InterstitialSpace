@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
+import { celebrate } from '../components/Confetti.jsx';
 import { useDemo } from '../state/DemoContext.jsx';
 import { Badge, Button, Choice, Empty, FormActions, ImageBox, Input, Page, RoleGate, Select, StatusBadges, Tally } from '../components/ui.jsx';
 import { overlapping } from '../lib/geo.js';
@@ -152,6 +153,7 @@ export function UpdateReview() {
   const decide = (ok) => {
     if (ok && contest && isBuild === null) return setErr('Say whether this is the build of the winning design.');
     dispatch({ type: 'RESOLVE_UPDATE', id: r.id, ok, contestId: ok && contest && isBuild ? contest.id : null });
+    if (ok && contest && isBuild) celebrate();   // round 38: the winning design is built
     return nav(ok ? `/space/${r.spaceId}` : '/moderation');
   };
   return (

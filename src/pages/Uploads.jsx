@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
+import { celebrate } from '../components/Confetti.jsx';
 import { useDemo } from '../state/DemoContext.jsx';
 import { JKK_DIAGRAM, JKK_DIAGRAM_FILE, isJkk } from '../demo/jkk.js';
 import { Button, Choice, Empty, FileDrop, FormActions, ImageBox, Input, Page, RoleGate, Select, Steps } from '../components/ui.jsx';
@@ -111,8 +112,10 @@ function RedesignForm({ space, contestId: fromRoute }) {
     if (isEntry) {
       const entry = { id: `e-${Date.now()}`, submittedAt: new Date().toISOString().slice(0, 10), architectId: user.id, title, statement: f.description.trim(), files: f.files, fromRedesign: from === 'new' ? null : from, collaborators: f.collaborators, ...details };
       dispatch({ type: 'SUBMIT_ENTRY', contestId: contest.id, entry });
+      celebrate();
       return nav(`/space/${space.id}`, { replace: true, state: { banner: { title: 'Contest entry submitted', text: `“${title}” is entered in “${contest.title}”. The co-host judges after ${contest.deadline}; you’ll get a notification with the result.`, links: [[`/contest/${contest.id}`, 'Contest details'], ['/portfolio', 'Open your portfolio']] } } });
     }
+    celebrate();
     dispatch({ type: 'PUBLISH_REDESIGN', id: `r-${Date.now()}`, spaceId: space.id, userId: user.id, title, description: f.description.trim(), files: f.files, details, collaborators: f.collaborators });
     return nav(`/space/${space.id}?tab=redesigns`, {
       replace: true,
@@ -398,6 +401,7 @@ function ConceptEntry({ contest, space }) {
     setErr('');
     const entry = { id: `e-${Date.now()}`, submittedAt: new Date().toISOString().slice(0, 10), architectId: user.id, title: f.title.trim(), statement: f.statement.trim(), files: f.files, collaborators: f.collaborators };
     dispatch({ type: 'SUBMIT_ENTRY', contestId: contest.id, entry, fee });
+    celebrate();
     return nav(`/contest/${contest.id}`, { replace: true });
   };
   return (
@@ -447,6 +451,7 @@ function ProposalEntry({ contest, space, entry }) {
   const submit = () => {
     if (!files.length) return setErr('Add your drawings.');
     dispatch({ type: 'SUBMIT_PROPOSAL', contestId: contest.id, entryId: entry.id, proposal: { files, text: text.trim(), date: new Date().toISOString().slice(0, 10) } });
+    celebrate();
     return nav(`/contest/${contest.id}`, { replace: true });
   };
   return (

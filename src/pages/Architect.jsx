@@ -5,7 +5,7 @@ import { Badge, Button, Empty, FileDrop, ImageBox, Input, Modal, Page, RoleGate,
 import { Contributions, RedesignCard, contributionCounts, typeLabel } from '../components/domain.jsx';
 import { POINTS, fmtPoints, surplusShare } from '../lib/points.js';
 
-function EditModal({ redesign, onClose }) {
+export function EditModal({ redesign, onClose }) {
   const { dispatch } = useDemo();
   const [f, setF] = useState({ title: redesign.title, description: redesign.description, files: redesign.files });
   const [err, setErr] = useState('');

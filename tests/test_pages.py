@@ -83,13 +83,17 @@ def run():
         pg.get_by_role("button", name="Continue").click()
         expect(pg.get_by_role("heading", name="Price and payout")).to_be_visible()
         pg.screenshot(path="/home/claude/r8_price.png", full_page=True)
+        c0 = pg.evaluate("window.__confetti || 0")
         pg.get_by_role("button", name="Publish").click()
         expect(pg.get_by_role("heading", name="Redesign published")).to_be_visible()
+        assert pg.evaluate("window.__confetti || 0") == c0 + 1   # round 38: confetti
         expect(pg.locator(".toast", has_text="+5 points")).to_be_visible()
         expect(pg.locator("a.card", has_text="Tea seller's niche").locator(".badge", has_text="Yours")).to_be_visible()
-        expect(pg.get_by_text("You published a redesign for this space this week")).to_be_visible()
+        # round 38: once you've published one here, the button edits it
         expect(pg.get_by_role("link", name="Upload redesign")).to_have_count(0)
-        pg.goto(BASE + "/space/s2?tab=redesigns")   # other spaces stay open the same week
+        expect(pg.locator(".tabpanel").get_by_role("button", name="Edit redesign")).to_be_visible()
+        expect(pg.locator(".space-head").get_by_role("button", name="Edit redesign")).to_be_visible()
+        pg.goto(BASE + "/space/s4?tab=redesigns")   # other spaces stay open the same week
         expect(pg.locator(".tabpanel").get_by_role("link", name="Upload redesign")).to_be_visible()
         pg.go_back()
         pg.screenshot(path="/home/claude/shot_space_banner.png", full_page=True)
@@ -97,7 +101,7 @@ def run():
         expect(pg.get_by_role("heading", name="Upload a redesign")).to_have_count(0)   # Back does not reopen the form
         pg.go_forward()
         panel(True); pg.get_by_role("button", name="Skip ahead one week").click(); panel(False)
-        expect(pg.locator(".tabpanel").get_by_role("link", name="Upload redesign")).to_be_visible()
+        expect(pg.locator(".tabpanel").get_by_role("button", name="Edit redesign")).to_be_visible()
         nav("Portfolio")
         expect(pg.get_by_text("Tea seller's niche with a bench")).to_be_visible()
         expect(pg.get_by_role("link", name="View public page")).to_have_count(0)
@@ -369,8 +373,10 @@ def run():
         pg.get_by_label("Name of the space").fill("Steps beside the tea stall")
         pg.get_by_label("How did it feel to be there?").fill("Busy, friendly")
         pg.get_by_role("button", name="Review").click()
+        c0 = pg.evaluate("window.__confetti || 0")
         pg.get_by_role("button", name="Submit space").click()
         expect(pg.get_by_role("heading", name="Space submitted")).to_be_visible()
+        assert pg.evaluate("window.__confetti || 0") == c0 + 1   # round 38: confetti
         expect(pg.locator(".space-head h1")).to_have_text("Steps beside the tea stall")
         expect(pg.locator(".space-head")).to_contain_text("Part of Gateway threshold, Jaipur Darwaza (east side)")
         expect(pg.get_by_text("Pending approval:")).to_be_visible()
@@ -411,9 +417,11 @@ def run():
         dlg.locator(".chip", has_text="Unsafe").click()
         dlg.locator(".chip", has_text="Underutilized").click()
         pg.screenshot(path="/home/claude/r10_redesign_step.png")
+        c0 = pg.evaluate("window.__confetti || 0")
         dlg.get_by_role("button", name="Post experience").click()
         expect(pg.get_by_role("dialog")).to_have_count(0)
         expect(pg.get_by_role("heading", name="Experience posted")).to_be_visible()
+        assert pg.evaluate("window.__confetti || 0") == c0 + 1   # round 38: confetti on the first post
         expect(pg.locator(".toast", has_text=re.compile(r"\+0\.125 (ghost )?points"))).to_be_visible()
         expect(pg.locator(".vote-line")).to_contain_text("5 votes for an upgrade")            # 8/10 counts as a vote
         exp = pg.locator("li.experience", has_text="I pass here daily.")
@@ -541,8 +549,10 @@ def run():
         expect(pg.get_by_text("A private space needs its owner")).to_be_visible()
         expect(pg.locator(".demo-btn-inline .demo-btn-tag")).to_have_text("Demo")   # demo shortcut, styled apart
         pg.get_by_role("button", name=re.compile("Add sample file")).click()
+        c0 = pg.evaluate("window.__confetti || 0")
         pg.get_by_role("button", name="Send request").click()
         expect(pg.get_by_role("heading", name="Request sent")).to_be_visible()
+        assert pg.evaluate("window.__confetti || 0") == c0 + 1   # round 38: confetti
         expect(pg.get_by_text("$4,000, held in escrow")).to_be_visible()
         expect(pg.get_by_text("5 architects, paid $300 each")).to_be_visible()
         expect(pg.locator("dd", has_text="$2,500")).to_be_visible()                       # prize = 4,000 - 5 x 300
@@ -572,8 +582,10 @@ def run():
         pg.locator(".score-row").first.locator("input").nth(3).check()
         pg.get_by_text("Pick this proposal as the winner").click()
         pg.get_by_role("button", name="Announce winner").click()
+        c0 = pg.evaluate("window.__confetti || 0")
         pg.get_by_role("dialog").get_by_role("button", name="Announce winner").click()
         expect(pg.get_by_role("heading", name="Winner announced: Edge and rail")).to_be_visible()
+        assert pg.evaluate("window.__confetti || 0") == c0 + 1   # round 38: confetti
         pg.goto(BASE + "/contest/c2")
         expect(pg.get_by_role("heading", name="Winner")).to_be_visible()
         pg.goto(BASE + "/membership")
@@ -1226,7 +1238,7 @@ def run():
         dd.get_by_label("Their name or studio").fill("Studio Sangath")
         dd.get_by_role("button", name="Send for confirmation").click()
         pg.get_by_role("dialog").get_by_role("button", name="Done").click()
-        pg.goto(BASE + "/space/s3?tab=redesigns")
+        pg.goto(BASE + "/space/s5?tab=redesigns")
         pg.locator(".tabpanel").get_by_role("link", name="Upload redesign").click()
         pg.get_by_role("button", name="Add collaborator").click()
         cd = pg.get_by_role("dialog", name="Invite collaborators")
@@ -1731,8 +1743,10 @@ def run():
         pg.get_by_role("button", name="Confirm update and archive").click()
         expect(pg.get_by_role("alert")).to_contain_text("Say whether this is the build")   # the moderator must answer
         pg.get_by_role("radio", name="Yes, it’s that build").check()
+        c0 = pg.evaluate("window.__confetti || 0")
         pg.get_by_role("button", name="Confirm update and archive").click()
-        pg.goto(BASE + f"/space/{sid}")
+        expect(pg).to_have_url(re.compile(r"#/space/"))
+        assert pg.evaluate("window.__confetti || 0") == c0 + 1   # round 38: confetti for the build
         expect(pg.locator(".space-head .badge", has_text="Redesigned")).to_be_visible()
         expect(pg.get_by_text(re.compile("built from “Jaali canopy"))).to_be_visible()
         expect(pg.locator(".vote-line")).to_contain_text("0")
@@ -1836,9 +1850,9 @@ def run():
 
         # round 32: Upload redesign in the space header; a picture in the overlap popover
         role("Architect")
-        pg.goto(BASE + "/space/s3")
+        pg.goto(BASE + "/space/s6")
         pg.locator(".space-head").get_by_role("link", name="Upload redesign").click()
-        expect(pg).to_have_url(re.compile("#/space/s3/upload-redesign"))
+        expect(pg).to_have_url(re.compile("#/space/s6/upload-redesign"))
         role("Community member")
         pg.goto(BASE + "/space/s3")
         pg.locator(".space-head").get_by_role("link", name="Upload redesign").click()
@@ -1893,6 +1907,43 @@ def run():
         assert pg.evaluate("document.documentElement.dataset.theme") is None
         pg.locator(".demo-drawer").get_by_role("button", name="Close", exact=True).click()
         step("Capacity (cobalt) and Figma first, Editorial and Exa below a divider; all switch on and revert")
+
+        # round 38: winner gets confetti on their home page once; Edit redesign; reduced motion
+        open_wt()
+        wt = pg.locator(".demo-drawer")
+        wt.get_by_role("button", name=re.compile("^(Start the walkthrough|Start again)$")).first.click()
+        wt.locator(".wt-step").nth(9).locator(".wt-jump").click()        # winner picked (Architect A)
+        wt.get_by_role("tab", name="Pages").click()
+        c0 = pg.evaluate("window.__confetti || 0")
+        role("Architect")                                               # signing in lands on the home page
+        pg.goto(BASE + "/browse"); pg.goto(BASE + "/")
+        expect(pg.locator(".toast", has_text="You won")).to_be_visible()
+        assert pg.evaluate("window.__confetti || 0") == c0 + 1
+        pg.goto(BASE + "/browse"); pg.goto(BASE + "/")
+        pg.wait_for_timeout(300)
+        assert pg.evaluate("window.__confetti || 0") == c0 + 1   # only once
+        role("Moderator")                                               # Architect B didn't win
+        pg.goto(BASE + "/browse"); pg.goto(BASE + "/")
+        pg.wait_for_timeout(300)
+        assert pg.evaluate("window.__confetti || 0") == c0 + 1
+        open_wt()
+        wt.get_by_role("button", name="Start again").click()
+        wt.get_by_role("tab", name="Pages").click()
+        role("Architect")
+        pg.goto(BASE + "/space/s2")
+        pg.locator(".space-head").get_by_role("button", name="Edit redesign").click()
+        expect(pg.get_by_role("dialog", name="Edit redesign")).to_be_visible()
+        expect(pg.get_by_role("dialog").get_by_label("Title")).not_to_have_value("")
+        pg.get_by_role("dialog").get_by_role("button", name="Cancel").click()
+        pg.emulate_media(reduced_motion="reduce")
+        pg.evaluate("window.dispatchEvent(new CustomEvent('respace:confetti'))")
+        pg.wait_for_timeout(300)
+        expect(pg.locator(".confetti-layer")).to_be_hidden()            # nothing plays
+        pg.emulate_media(reduced_motion="no-preference")
+        pg.evaluate("window.dispatchEvent(new CustomEvent('respace:confetti'))")
+        expect(pg.locator(".confetti-layer svg")).to_have_count(1)
+        expect(pg.locator(".confetti-layer")).to_be_hidden(timeout=6000)   # clears itself
+        step("Confetti: winner's home page once, Edit redesign opens the editor, none with reduced motion")
 
         # every route loads for every role without errors
         routes = ["/", "/browse", "/space/s1", "/space/s1?tab=library", "/space/s1?tab=diagram", "/space/new", "/item/r1", "/item/m1", "/checkout?item=r4&rights=licence",

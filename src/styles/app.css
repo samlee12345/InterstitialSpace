@@ -750,3 +750,8 @@ body.demo-open .demo-tray { right: calc(var(--width-demo-drawer) + var(--space-3
 .file-chip { display: inline-block; margin: 0 var(--space-1) var(--space-1) 0; padding: 0 var(--space-2); border: var(--border-thin) solid var(--color-border); border-radius: var(--radius-sm); font-size: var(--text-sm); }
 .map-popover-photo { display: block; width: 100%; }
 .map-popover-photo .imgbox { width: 100%; aspect-ratio: 4 / 3; height: auto; }
+
+/* Round 38: confetti burst over the page; clicks pass through */
+.confetti-layer { position: fixed; inset: 0; z-index: calc(var(--z-modal) + 5); pointer-events: none; }
+.confetti-layer[hidden] { display: none; }
+.confetti-layer svg { width: 100% !important; height: 100% !important; }

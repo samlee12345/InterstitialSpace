@@ -200,6 +200,17 @@ been added. Use it to click through long forms quickly in the demo.
   timeline), on the contest page and on the space page.
 - **Map pins** are plain: solid for approved spaces, dashed and hollow for
   pending ones. Space cards show votes, redesigns and photos.
+- **Round 38.** Confetti (src/components/Confetti.jsx, the Lottie file in
+  src/assets/confetti.json, played with lottie-web's light player, loaded only
+  the first time it plays) after: posting your first experience on a space,
+  publishing a redesign, submitting a new space (or adding to an existing one
+  from the same flow), a contest entry, a round 2 proposal, a contest request,
+  reporting an update, a moderator confirming the build of a winning design,
+  and announcing a winner. The winning architect also gets it, with a "You
+  won" toast, the next time they land on the home page. Not for approval
+  votes. Nothing plays with reduced motion. Once you've published a redesign
+  for a space, its Upload redesign buttons become Edit redesign, which opens
+  the editor.
 - **Round 37.** Demo controls › Theme lists Grayscale, Capacity and Figma
   first, then a divider, then Editorial and Exa. Capacity's accent is now
   cobalt blue (#0047ab) instead of orange: primary buttons are cobalt with

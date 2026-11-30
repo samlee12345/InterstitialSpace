@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { USE_OPTIONS, gatheringOf, gatheringSummary } from '../lib/gathering.js';
+import { EditModal } from './Architect.jsx';
+import { celebrate } from '../components/Confetti.jsx';
 import { useDemo } from '../state/DemoContext.jsx';
 import { Badge, Banner, Button, Choice, Empty, FileDrop, FormActions, Icon, ImageBox, Input, Mine, Modal, Opt, Page, Select, StatusBadges, Steps, TabPanel, Tabs } from '../components/ui.jsx';
 import { ContestBadge, ContestPlans, GatheringBadge, activeContest, coverPhoto, RedesignCard, SpaceCard, UserLink, contestStatus, contestWinner, typeLabel } from '../components/domain.jsx';
@@ -136,11 +138,12 @@ function Redesigns({ space }) {
     .filter((r) => r.spaceId === space.id && r.published && !r.takenDown && !r.archived)
     .sort((a, b) => rankOf(a.architectId) - rankOf(b.architectId));
   const limit = isArchitect ? uploadLimit(user.id, space.id) : null;
+  const mine = isArchitect ? myRedesign(state, user.id, space.id) : null;
   return (
     <section className="stack" data-screen-label="Redesigns" aria-labelledby="redesigns-heading">
       <SectionHead id="redesigns-heading" title={`Redesigns (${list.length})`} note="Proposals by architects, paid per download. Architects ranked higher appear first.">
-        {(!isArchitect || limit.allowed) && <UploadRedesign space={space} primary />}
-        {isArchitect && !limit.allowed && <span className="small muted">You published a redesign for this space this week. You can add another here on {limit.next.toLocaleDateString()}; other spaces are open now.</span>}
+        {(!isArchitect || limit.allowed || mine) && <UploadRedesign space={space} primary />}
+        {isArchitect && !limit.allowed && !mine && <span className="small muted">You published a redesign for this space this week. You can add another here on {limit.next.toLocaleDateString()}; other spaces are open now.</span>}
       </SectionHead>
       {list.length === 0 && (
         <Empty title="No redesigns yet">
@@ -240,6 +243,7 @@ function ExperienceWizard({ space, mine, onClose, onPosted, initialPhotos = 0 })
     if (answers.need === undefined) return setErr('Choose a number from 0 to 10.');
     if (needsYes && !(answers.why || []).length) return setErr('Say why it needs a redesign: pick at least one.');
     dispatch({ type: 'ADD_EXPERIENCE', spaceId: space.id, userId: user.id, text: text.trim(), photos, drawings, onSite, answers: needsYes ? answers : { ...answers, why: [] } });
+    if (!mine) celebrate();   // round 38: first post only, not updates
     onPosted(photos, !!mine);
     return onClose();
   };
@@ -496,6 +500,7 @@ function ReportUpdate({ space, onClose }) {
     setErr(e);
     if (Object.keys(e).length) return;
     dispatch({ type: 'REPORT_UPDATE', spaceId: space.id, userId: user.id, text: text.trim(), photos });
+    celebrate();
     setSent(true);
   };
   if (sent) {
@@ -529,8 +534,23 @@ function ReportUpdate({ space, onClose }) {
 // Round 32: upload a redesign from the header, whatever tab you're on. Architects go
 // straight to the upload; anyone else is sent to architect verification. (Spatial
 // diagrams and 3D models are made by the AI for the Base Library, not uploaded.)
+// Round 38: once you've published a redesign for this space, the button edits it instead.
+const myRedesign = (state, userId, spaceId) => state.redesigns
+  .filter((r) => r.architectId === userId && r.spaceId === spaceId && !r.takenDown && !r.archived)
+  .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))[0];
+
 function UploadRedesign({ space, primary }) {
-  const { isArchitect, user, uploadLimit } = useDemo();
+  const { state, isArchitect, user, uploadLimit } = useDemo();
+  const [editing, setEditing] = useState(false);
+  const mine = isArchitect ? myRedesign(state, user.id, space.id) : null;
+  if (mine) {
+    return (
+      <>
+        <Button variant={primary ? 'primary' : 'default'} onClick={() => setEditing(true)}>Edit redesign</Button>
+        {editing && <EditModal redesign={mine} onClose={() => setEditing(false)} />}
+      </>
+    );
+  }
   const limit = isArchitect ? uploadLimit(user.id, space.id) : null;
   if (limit && !limit.allowed) return <Button disabled title={`You published a redesign for this space this week. Next one here on ${limit.next.toLocaleDateString()}.`}>Upload redesign</Button>;
   return <Button variant={primary ? 'primary' : 'default'} to={isArchitect ? `/space/${space.id}/upload-redesign` : '/architects'} title={isArchitect ? undefined : 'Architects upload redesigns: verify as an architect first'}>Upload redesign</Button>;
