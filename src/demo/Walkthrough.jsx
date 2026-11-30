@@ -102,7 +102,7 @@ export function Walkthrough({ close }) {
   const TIPS = {
     document: 'From the map: search “Jawahar” (nothing there yet), then “Add this place”. Photos: “Demo · Use the Jawahar Kala Kendra photo”. Questionnaire: “Demo · Fill with Jawahar Kala Kendra details”.',
     approve: 'Header › Approvals, then Review on the amphitheatre’s row.',
-    grow: 'Open the amphitheatre (search “Jawahar” on the map), then Add your experience; you can attach a drawing to it. With the other members’ photos the AI draws the spatial diagram and 3D model in the Base Library tab.',
+    grow: 'Open the amphitheatre (search “Jawahar” on the map), then Add your experience; you can attach a spatial diagram or 3D model to it for extra points. With the other members’ photos the AI draws the spatial diagram and 3D model in the Base Library tab.',
     request: 'Account menu › Host a contest. Pick the amphitheatre, then fill the form or use Fill fields.',
     team: 'Account menu › Contributions › Hosted contests shows the request under team review.',
     enter: 'Contests › Redesign the Amphitheatre… › Submit an entry.',

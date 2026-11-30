@@ -150,7 +150,7 @@ export function Points() {
           <p>Monthly. Cancel any time. Points you earn from today count toward your year-end surplus share.</p>
           <Choice name="up" checked={method === 'card'} onChange={() => setMethod('card')} title={`${cfg.priceLabel} a month by card`} />
           <DemoOnly><p className="demo-note">No payment is taken.</p></DemoOnly>
-          <p className="small muted">Points can’t pay for the upgrade. Once you’re a paid member, you can renew with points.</p>
+          <p className="small muted">The paid tier is paid in money only. Points can’t pay for it or renew it.</p>
           <div className="row">
             <Button
               variant="primary"

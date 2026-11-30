@@ -1,17 +1,19 @@
+import { RIGHTS, offeredRights } from '../lib/rights.js';
 import { useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { useDemo } from '../state/DemoContext.jsx';
-import { Badge, Button, Empty, FileDrop, ImageBox, Input, Modal, Page, RoleGate, Select, TabPanel, Tabs } from '../components/ui.jsx';
+import { Badge, Button, Choice, Empty, FileDrop, ImageBox, Input, Modal, Page, RoleGate, Select, TabPanel, Tabs } from '../components/ui.jsx';
 import { Contributions, RedesignCard, contributionCounts, typeLabel } from '../components/domain.jsx';
 import { POINTS, fmtPoints, surplusShare } from '../lib/points.js';
 
 export function EditModal({ redesign, onClose }) {
-  const { dispatch } = useDemo();
-  const [f, setF] = useState({ title: redesign.title, description: redesign.description, files: redesign.files });
+  const { dispatch, cfg } = useDemo();
+  const [f, setF] = useState({ title: redesign.title, description: redesign.description, files: redesign.files, rights: offeredRights(redesign).map((r) => r.id) });
   const [err, setErr] = useState('');
   const save = () => {
     if (!f.title.trim() || !f.description.trim() || f.files.length === 0) return setErr('Title, description and at least one file are needed.');
-    dispatch({ type: 'EDIT_REDESIGN', id: redesign.id, patch: { title: f.title.trim(), description: f.description.trim(), files: f.files } });
+    if (!f.rights.length) return setErr('Offer at least one permission type.');
+    dispatch({ type: 'EDIT_REDESIGN', id: redesign.id, patch: { title: f.title.trim(), description: f.description.trim(), files: f.files, rights: f.rights } });
     return onClose();
   };
   return (
@@ -19,7 +21,13 @@ export function EditModal({ redesign, onClose }) {
       <Input label="Title" value={f.title} onChange={(e) => setF({ ...f, title: e.target.value })} />
       <Input label="Description" textarea value={f.description} onChange={(e) => setF({ ...f, description: e.target.value })} />
       <FileDrop label="Files" files={f.files} onChange={(files) => setF({ ...f, files })} samples={['drawings-revised.pdf']} />
-      <p className="small muted">Saving creates version {redesign.version + 1}. The price stays the same. People who already bought it can update to the new version.</p>
+      <fieldset className="stack-sm plain">
+        <legend className="small bold">Permission types offered</legend>
+        {RIGHTS.map((r) => (
+          <Choice key={r.id} type="checkbox" checked={f.rights.includes(r.id)} onChange={(e) => setF({ ...f, rights: e.target.checked ? RIGHTS.map((x) => x.id).filter((id) => id === r.id || f.rights.includes(id)) : f.rights.filter((id) => id !== r.id) })} title={`${r.title} — ${r.price(cfg)}`} />
+        ))}
+      </fieldset>
+      <p className="small muted">Saving creates version {redesign.version + 1}. Prices are fixed per permission type. People who already bought it can update to the new version.</p>
       {err && <span className="error" role="alert">{err}</span>}
       <div className="row">
         <Button variant="primary" onClick={save}>Save changes</Button>

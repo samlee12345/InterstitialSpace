@@ -6,6 +6,7 @@ import { JKK_DIAGRAM, JKK_DIAGRAM_FILE, isJkk } from '../demo/jkk.js';
 import { Button, Choice, Empty, FileDrop, FormActions, ImageBox, Input, Page, RoleGate, Select, Steps } from '../components/ui.jsx';
 import { Collaborators, Crumbs, ELIGIBILITY } from '../components/domain.jsx';
 import { useChoices } from '../design/choices.js';
+import { RIGHTS } from '../lib/rights.js';
 import { POINTS } from '../lib/points.js';
 
 function Guard({ children }) {
@@ -41,19 +42,20 @@ const Req = () => (<><span className="req" aria-hidden="true"> *</span><span cla
 
 // One flow for both: a redesign for the Redesign Library, or an entry to a live contest (?contest=id).
 function RedesignForm({ space, contestId: fromRoute }) {
-  const { state, dispatch, user, cfg, uploadLimit, get } = useDemo();
+  const { state, dispatch, user, cfg, get } = useDemo();
   const nav = useNavigate();
   const contestId = fromRoute || new URLSearchParams(useLocation().search).get('contest');
   const contest = contestId ? get.contest(contestId) : null;
   // Contest entries have their own two-round flow now; the redesign form only publishes redesigns.
   const isEntry = false;
   const [step, setStep] = useState(0);
-  const [f, setF] = useState({ title: '', description: '', files: [], units: '', agency: true, attest: false, collaborators: [] });
+  const [f, setF] = useState({ title: '', description: '', files: [], units: '', agency: true, attest: false, collaborators: [], rights: ['licence', 'full'] });
   const [err, setErr] = useState({});
   const [from, setFrom] = useState('new'); // contest entries: 'new' or the id of one of your redesigns
-  const limit = uploadLimit(user.id, space.id);
+  // One redesign per architect per version of a space; a confirmed update archives it.
+  const existing = state.redesigns.find((r) => r.spaceId === space.id && r.architectId === user.id && !r.takenDown && !r.archived);
   const mine = state.redesigns.filter((r) => r.spaceId === space.id && r.architectId === user.id && r.published && !r.takenDown && !r.archived);
-  const steps = isEntry ? ['Files and description', 'Details and terms', 'Prize'] : ['Files and description', 'Details and terms', 'Price and payout'];
+  const steps = isEntry ? ['Files and description', 'Details and terms', 'Prize'] : ['Files and description', 'Details and terms', 'Permissions and price'];
   const crumbs = isEntry
     ? [['/contests', 'Contests'], [`/contest/${contest.id}`, contest.title], [null, 'Submit an entry']]
     : [['/browse', 'Browse spaces'], [`/space/${space.id}`, space.name], [null, 'Upload redesign']];
@@ -72,14 +74,13 @@ function RedesignForm({ space, contestId: fromRoute }) {
   if (isEntry && contest.entries.some((e) => e.architectId === user.id)) {
     return <Page narrow><Empty title="You’ve already entered this contest"><div><Button to={`/contest/${contest.id}`}>Back to the contest</Button></div></Empty></Page>;
   }
-  if (!isEntry && !limit.allowed) {
+  if (!isEntry && existing) {
     return (
       <Page narrow>
         <Crumbs items={crumbs} />
-        <Empty title="One redesign per space each week">
-          <p>You published a redesign for this space this week, so points reflect considered work. You can add another here on {limit.next.toLocaleDateString()}.</p>
-          <p>You can upload to other spaces now, and edit the redesigns you have published.</p>
-          <div className="row"><Button to="/browse">Browse spaces</Button><Button to={`/space/${space.id}`}>Back to the space</Button></div>
+        <Empty title="You already have a redesign for this space">
+          <p>Each architect has one redesign per space. Edit “{existing.title}” from the space page. If an update to the space is confirmed, redesigns are archived and you can upload a new one.</p>
+          <div className="row"><Button variant="primary" to={`/space/${space.id}?tab=redesigns`}>Back to the space</Button><Button to="/portfolio">Portfolio</Button></div>
         </Empty>
       </Page>
     );
@@ -115,8 +116,9 @@ function RedesignForm({ space, contestId: fromRoute }) {
       celebrate();
       return nav(`/space/${space.id}`, { replace: true, state: { banner: { title: 'Contest entry submitted', text: `“${title}” is entered in “${contest.title}”. The co-host judges after ${contest.deadline}; you’ll get a notification with the result.`, links: [[`/contest/${contest.id}`, 'Contest details'], ['/portfolio', 'Open your portfolio']] } } });
     }
+    if (!f.rights.length) { setErr({ ...err, rights: 'Offer at least one permission type.' }); return; }
     celebrate();
-    dispatch({ type: 'PUBLISH_REDESIGN', id: `r-${Date.now()}`, spaceId: space.id, userId: user.id, title, description: f.description.trim(), files: f.files, details, collaborators: f.collaborators });
+    dispatch({ type: 'PUBLISH_REDESIGN', id: `r-${Date.now()}`, spaceId: space.id, userId: user.id, title, description: f.description.trim(), files: f.files, details, collaborators: f.collaborators, rights: f.rights });
     return nav(`/space/${space.id}?tab=redesigns`, {
       replace: true,
       state: { banner: { title: 'Redesign published', text: `“${title}” is live on this space, marked “Yours”. You earned ${POINTS.redesign} points. It also appears in your portfolio and the architect ranking.`, links: [['/portfolio', 'Open your portfolio'], ['/ranking', 'See the ranking']] } },
@@ -238,10 +240,17 @@ function RedesignForm({ space, contestId: fromRoute }) {
           ) : (
             <>
               <section className="card stack" aria-labelledby="price-h">
-                <h2 id="price-h" className="h-sm">Price and payout</h2>
+                <h2 id="price-h" className="h-sm">Permissions and price</h2>
+                <fieldset className="stack-sm plain">
+                  <legend className="small bold">Which permission types do you offer?</legend>
+                  <p className="small muted">Each type has one fixed price, set by the platform. Buyers choose among the types you offer.</p>
+                  {RIGHTS.map((r) => (
+                    <Choice key={r.id} type="checkbox" checked={f.rights.includes(r.id)} onChange={(e) => upd({ rights: e.target.checked ? RIGHTS.map((x) => x.id).filter((id) => id === r.id || f.rights.includes(id)) : f.rights.filter((id) => id !== r.id) })} title={`${r.title} — ${r.price(cfg)}`}>{r.text}</Choice>
+                  ))}
+                  {err.rights && <span className="error" role="alert">{err.rights}</span>}
+                </fieldset>
                 <dl className="dl">
-                  <dt>Listing price</dt><dd><span className="bold">{cfg.priceLabel}</span>, the same for every redesign, set by the platform</dd>
-                  <dt>Your earnings</dt><dd>80% of each download ({cfg.priceLabel} × 80%). The platform keeps 20%.</dd>
+                  <dt>Your earnings</dt><dd>80% of each sale. The platform keeps 20%.</dd>
                   <dt>Contribution reward</dt><dd>+{POINTS.redesign} points to your profile and architect ranking when you publish</dd>
                 </dl>
               </section>

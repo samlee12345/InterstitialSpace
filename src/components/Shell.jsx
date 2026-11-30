@@ -2,21 +2,22 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { ROLES, useDemo } from '../state/DemoContext.jsx';
 import { Badge, Button, Icon, Modal, Toasts } from './ui.jsx';
-import { fmtPoints } from '../lib/points.js';
 import { activateNotes, addReply, allDiscussions, notesActive, notesCounts, revealNote, setNotesPage, startNotesTool } from '../review/notes-tool.js';
 import { ALL_PAGES, PAGE_GROUPS, pageFor } from '../demo/pages.js';
 import { THEMES, setChoice, useChoices } from '../design/choices.js';
 import { Walkthrough } from '../demo/Walkthrough.jsx';
 import { ConfettiLayer } from './Confetti.jsx';
+import { MODERATOR_POINTS, REVIEW_QUOTA, lifetimePoints, fmtPoints } from '../lib/points.js';
 
 const link = ({ isActive }) => (isActive ? 'active' : '');
 
-function roleLinks({ isMember, isArchitect, isModerator, isPaid }) {
+function roleLinks({ isMember, isArchitect, isModerator, canApprove, isPaid }) {
   if (!isMember) return [];
   const l = [];
   if (isArchitect) l.push(['/portfolio', 'Portfolio'], ['/earnings', 'Earnings']);
   l.push(['/contributions', 'Contributions'], ['/purchases', 'My purchases'], ['/points', 'Points & membership']);
-  if (isModerator) l.push(['/moderation', 'Waiting for review'], ['/flags', 'Flag queue']);
+  if (canApprove) l.push(['/moderation', 'Waiting for review']);
+  if (isModerator) l.push(['/flags', 'Flag queue']);
   if (isPaid) l.push(['/contest/request', 'Host a contest']);
   l.push(['/profile', 'Profile']);
   return l;
@@ -152,7 +153,7 @@ export function WinnerBanner({ preview }) {
 }
 
 function Header() {
-  const { isMember, isArchitect, user, role } = useDemo();
+  const { isMember, isArchitect, canApprove, user, role } = useDemo();
   return (
     <header className="header">
       <div className="header-in">
@@ -167,10 +168,16 @@ function Header() {
         </nav>
         {isMember ? (
           <div className="row">
-            {isArchitect && (
-              <Link to="/moderation" className="header-link approvals-chip" title="Approve 10 spaces every 6 months to keep your architect status">
-                Approvals <span className="approvals-count">{Math.min(user.reviewsThisYear || 0, 10)}/10</span>
-                <span className="visually-hidden"> in the last 6 months</span>
+            {canApprove && (
+              <Link to="/moderation" className="header-link approvals-chip" title={`Review ${REVIEW_QUOTA} spaces a year to keep your moderator status`}>
+                Approvals <span className="approvals-count">{Math.min(user.reviewsThisYear || 0, REVIEW_QUOTA)}/{REVIEW_QUOTA}</span>
+                <span className="visually-hidden"> reviews this year</span>
+              </Link>
+            )}
+            {isArchitect && !canApprove && (
+              <Link to="/moderation" className="header-link approvals-chip mod-chip" title={`Architects reach moderator level at ${MODERATOR_POINTS} points`}>
+                Moderator <span className="approvals-count">{fmtPoints(Math.min(lifetimePoints(user), MODERATOR_POINTS))}/{MODERATOR_POINTS}</span>
+                <span className="visually-hidden"> points</span>
               </Link>
             )}
             <NotificationsMenu />
@@ -600,7 +607,6 @@ function DemoPanel() {
             <input type="checkbox" checked={state.failNextPayment} onChange={(e) => dispatch({ type: 'SET_FAIL', on: e.target.checked })} />
             Make the next payment fail
           </label>
-          <Button onClick={() => dispatch({ type: 'SKIP_WEEK' })}>Skip ahead one week</Button>
           <NotesButton />
           <a className="btn" href={`${import.meta.env.BASE_URL}sandbox.html`}>Open component sandbox</a>
           <Button onClick={() => { dispatch({ type: 'RESET' }); nav('/'); }}>Reset demo data</Button>

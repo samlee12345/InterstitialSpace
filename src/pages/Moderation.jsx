@@ -4,28 +4,48 @@ import { celebrate } from '../components/Confetti.jsx';
 import { useDemo } from '../state/DemoContext.jsx';
 import { Badge, Button, Choice, Empty, FormActions, ImageBox, Input, Page, RoleGate, Select, StatusBadges, Tally } from '../components/ui.jsx';
 import { overlapping } from '../lib/geo.js';
-import { POINTS } from '../lib/points.js';
+import { POINTS, MODERATOR_POINTS, REVIEW_QUOTA, lifetimePoints, fmtPoints } from '../lib/points.js';
 import { AreaMap, Crumbs, UserLink } from '../components/domain.jsx';
 
+// Architects below moderator level see how far they are from it; everyone else sees who can approve.
 function Gate() {
+  const { user, isArchitect } = useDemo();
+  if (isArchitect) {
+    const have = lifetimePoints(user);
+    return (
+      <Page narrow tag="simulated">
+        <RoleGate title="Moderators approve new spaces">
+          Architects reach moderator level at {MODERATOR_POINTS} points. Then you can review new spaces and confirm they are interstitial spaces.
+        </RoleGate>
+        <aside className="card mod-progress">
+          <h3>{fmtPoints(have)} of {MODERATOR_POINTS} points to moderator level</h3>
+          <div className="level-bar" role="progressbar" aria-label="Points to moderator level" aria-valuemin={0} aria-valuemax={MODERATOR_POINTS} aria-valuenow={Math.min(have, MODERATOR_POINTS)}>
+            <span style={{ width: `${Math.min(100, (have / MODERATOR_POINTS) * 100)}%` }} />
+          </div>
+          <p className="small">{fmtPoints(Math.max(0, MODERATOR_POINTS - have))} points to go.</p>
+          <p className="small muted">Earn points by publishing redesigns, adding experiences and documenting spaces. <Link to="/points">How points work</Link></p>
+        </aside>
+      </Page>
+    );
+  }
   return (
     <Page narrow tag="simulated">
-      <RoleGate title="Architects only">Architects approve new spaces: each confirms that an upload is an interstitial space.</RoleGate>
+      <RoleGate title="Moderators only">Architects with {MODERATOR_POINTS} or more points approve new spaces: each confirms that an upload is an interstitial space.</RoleGate>
     </Page>
   );
 }
 
-const QUOTA = 10; // approvals per architect every 6 months
+const QUOTA = REVIEW_QUOTA; // reviews per moderator each year
 
 function StatusCard() {
-  const { user, isModerator } = useDemo();
+  const { user } = useDemo();
   const done = Math.min(user.reviewsThisYear || 0, QUOTA);
   return (
     <aside className="card">
-      <div className="row"><Badge kind="solid">{isModerator ? 'Moderator' : 'Architect'}</Badge></div>
-      <h3>{done} of {QUOTA} approvals in the last 6 months</h3>
+      <div className="row"><Badge kind="solid">Moderator</Badge></div>
+      <h3>{done} of {QUOTA} reviews this year</h3>
       <Tally yes={done} no={0} total={QUOTA} />
-      <p className="small muted">Review {QUOTA} spaces every 6 months to keep your architect status. Each review earns {POINTS.review} points.</p>
+      <p className="small muted">Review {QUOTA} spaces a year to keep your moderator status. Each review earns {POINTS.review} points.</p>
     </aside>
   );
 }
@@ -192,9 +212,9 @@ export function UpdateReview() {
 }
 
 export function Moderation() {
-  const { state, user, isModerator, isArchitect, get, dispatch } = useDemo();
+  const { state, user, isModerator, canApprove, get, dispatch } = useDemo();
   const [city, setCity] = useState('all');
-  if (!isModerator && !isArchitect) return <Gate />;
+  if (!canApprove) return <Gate />;
   // Every pending space is listed as soon as it is created; no diagram needed.
   const pending = state.spaces.filter((s) => !s.removed && s.status === 'pending');
   const cities = [...new Set(pending.map((s) => s.city || 'Jaipur'))].sort();
@@ -210,7 +230,7 @@ export function Moderation() {
       <div className="split">
         <div className="stack">
           <h1>Waiting for review</h1>
-          <p className="prose muted">New spaces wait here until architects confirm they are interstitial spaces: pick any, nothing is assigned, and three yes votes approve one. {isModerator ? 'Reported updates and designer credits are here too; one moderator decides those.' : ''}</p>
+          <p className="prose muted">New spaces wait here until moderators confirm they are interstitial spaces: pick any, nothing is assigned, and three yes votes approve one. {isModerator ? 'Reported updates and designer credits are here too; one moderator decides those.' : ''}</p>
           <Select label="City" value={city} onChange={(e) => setCity(e.target.value)} options={[{ value: 'all', label: 'All cities' }, ...cities.map((c) => ({ value: c, label: c }))]} />
           <div className="table-wrap">
             <table>
@@ -265,9 +285,9 @@ export function Moderation() {
 
 export function ModerationReview() {
   const { id } = useParams();
-  const { state, dispatch, user, isModerator, isArchitect, get, visibleSpaces } = useDemo();
+  const { state, dispatch, user, isModerator, canApprove, get, visibleSpaces } = useDemo();
   const [note, setNote] = useState('');
-  if (!isModerator && !isArchitect) return <Gate />;
+  if (!canApprove) return <Gate />;
   const space = get.space(id);
   if (!space) return <Page narrow><Empty title="Nothing to review"><p>This space doesn’t exist.</p></Empty></Page>;
   const m = reviewRow(state, id);

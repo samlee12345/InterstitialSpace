@@ -4,6 +4,7 @@ import { useDemo } from '../state/DemoContext.jsx';
 import { Badge, Button, Choice, Empty, ImageBox, Input, Mine, Modal, Page, PointsBadge, RoleGate, Select, DemoOnly } from '../components/ui.jsx';
 import { Crumbs } from '../components/domain.jsx';
 import { fmtPoints } from '../lib/points.js';
+import { offeredRights, rightById } from '../lib/rights.js';
 
 // A listing is a redesign, the space's 3D model, or one of its spatial diagrams.
 export const KIND_LABEL = { redesign: 'Redesign', model: '3D model', diagram: 'Spatial diagram' };
@@ -30,9 +31,8 @@ function useItem(id) {
   return null;
 }
 
-const LICENCE = { title: 'Use + adapt licence', text: 'Use the files and adapt them for your own project. You cannot redistribute them.' };
-const FULL = { title: 'Full design rights (agencies)', text: 'The right to build this design and adapt it for construction, at a set price. The architect keeps copyright and must be credited.' };
-const rightsTitle = (r) => (r === 'full' ? FULL.title : LICENCE.title);
+const LICENCE = rightById('licence');
+const rightsTitle = (r) => rightById(r).title;
 
 function download(name) {
   const blob = new Blob([`Placeholder file for the class demo: ${name}\nNo real drawings are included in the prototype.\n`], { type: 'text/plain' });
@@ -47,13 +47,15 @@ export function Item() {
   const { id } = useParams();
   const found = useItem(id);
   const { state, dispatch, user, isMember, cfg, here, get } = useDemo();
-  const [rights, setRights] = useState('licence');
+  const [picked, setRights] = useState(null);
   const [report, setReport] = useState(false);
   const [reason, setReason] = useState('');
   const [connect, setConnect] = useState(false);
 
   if (!found) return <Page narrow><Empty title="Listing not found"><div><Button to="/browse">Browse spaces</Button></div></Empty></Page>;
   const { kind, item, space, seller } = found;
+  const offered = kind === 'redesign' ? offeredRights(item) : [];
+  const rights = picked && offered.some((r) => r.id === picked) ? picked : offered[0]?.id || 'licence';
   const mine = seller && user?.id === seller.id;
   const owned = user && state.purchases.find((p) => p.userId === user.id && p.itemId === item.id);
   const hidden = item.takenDown || (kind === 'redesign' && !item.published);
@@ -127,7 +129,7 @@ export function Item() {
           ) : mine ? (
             <>
               <h2 className="h-sm">This is your listing</h2>
-              <p className="small muted">{kind === 'redesign' ? `Buyers pay ${cfg.priceLabel}. You receive 80%.` : `Buyers pay ${cfg.priceLabel}. The platform keeps the fee; you stay credited on every download.`}</p>
+              <p className="small muted">{kind === 'redesign' ? `Buyers pay ${offered.map((r) => `${r.price(cfg)} (${r.title.toLowerCase()})`).join(' or ')}. You receive 80%.` : `Buyers pay ${cfg.priceLabel}. The platform keeps the fee; you stay credited on every download.`}</p>
               <Button variant="primary" to="/portfolio">Edit or unpublish in portfolio</Button>
             </>
           ) : owned ? (
@@ -139,14 +141,19 @@ export function Item() {
           ) : (
             <>
               <span className="small muted">Price</span>
-              <span className="display">{rights === 'full' ? cfg.fullRightsLabel : cfg.priceLabel}</span>
+              <span className="display">{kind === 'redesign' ? rightById(rights).price(cfg) : cfg.priceLabel}</span>
               {(kind === 'model' || kind === 'diagram') && <p className="small">or {cfg.modelPointsCost} points. You have {fmtPoints(user.points)}.</p>}
               {kind === 'redesign' ? (
-                <fieldset className="stack-sm plain">
-                  <legend className="small bold">Choose rights</legend>
-                  <Choice name="rights" value="licence" checked={rights === 'licence'} onChange={() => setRights('licence')} title={`${LICENCE.title} — ${cfg.priceLabel}`}>{LICENCE.text}</Choice>
-                  <Choice name="rights" value="full" checked={rights === 'full'} onChange={() => setRights('full')} title={`${FULL.title} — ${cfg.fullRightsLabel}`}>{FULL.text}</Choice>
-                </fieldset>
+                offered.length > 1 ? (
+                  <fieldset className="stack-sm plain">
+                    <legend className="small bold">Choose a permission type</legend>
+                    {offered.map((r) => (
+                      <Choice key={r.id} name="rights" value={r.id} checked={rights === r.id} onChange={() => setRights(r.id)} title={`${r.title} — ${r.price(cfg)}`}>{r.text}</Choice>
+                    ))}
+                  </fieldset>
+                ) : (
+                  <p className="small"><span className="bold">{rightById(rights).title}.</span> {rightById(rights).text} <span className="muted">The architect offers only this permission type.</span></p>
+                )
               ) : (
                 <p className="small"><span className="bold">{LICENCE.title}.</span> {LICENCE.text}</p>
               )}
@@ -188,9 +195,9 @@ export function Checkout() {
   if (!user) return <Page narrow tag="clickable"><RoleGate title="Sign in to check out">Visitors cannot buy.</RoleGate></Page>;
   if (!found) return <Page narrow><Empty title="Nothing to check out"><div><Button to="/browse">Browse spaces</Button></div></Empty></Page>;
   const { kind, item, space, seller } = found;
-  const rights = kind === 'redesign' && params.get('rights') === 'full' ? 'full' : 'licence';
+  const rights = kind === 'redesign' && params.get('rights') === 'full' && offeredRights(item).some((r) => r.id === 'full') ? 'full' : (kind === 'redesign' ? offeredRights(item)[0].id : 'licence');
   const connect = kind === 'redesign' && params.get('connect') === '1';
-  const price = rights === 'full' ? cfg.fullRightsLabel : cfg.priceLabel;
+  const price = rightById(rights).price(cfg);
   const enough = user.points >= cfg.modelPointsCost;
   const free = kind === 'model' && user.paid && user.freeModelsLeft > 0;
   const amount = method === 'points' ? `${cfg.modelPointsCost} points` : method === 'free' ? 'Free (paid tier)' : price;

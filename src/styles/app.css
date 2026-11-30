@@ -854,3 +854,7 @@ body.demo-open .demo-tray { right: calc(var(--width-demo-drawer) + var(--space-3
 .winner-banner-link:hover { color: inherit; }
 .winner-banner-close { display: inline-flex; padding: var(--space-1); background: none; border: 0; color: inherit; cursor: pointer; }
 .winner-banner :focus-visible { outline-color: var(--color-text-inverse); }
+
+/* Round 42: progress toward moderator level (50 points) */
+.level-bar { height: var(--space-2); background: var(--color-surface-sunken, var(--color-surface)); border: var(--border-thin) solid var(--color-border-strong); border-radius: var(--radius-pill); overflow: hidden; }
+.level-bar > span { display: block; height: 100%; background: var(--color-action); }

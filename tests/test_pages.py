@@ -81,7 +81,7 @@ def run():
         pg.get_by_role("checkbox", name="I have read and agree to these terms").check()
         pg.screenshot(path="/home/claude/r10_details.png", full_page=True)
         pg.get_by_role("button", name="Continue").click()
-        expect(pg.get_by_role("heading", name="Price and payout")).to_be_visible()
+        expect(pg.get_by_role("heading", name="Permissions and price")).to_be_visible()
         pg.screenshot(path="/home/claude/r8_price.png", full_page=True)
         c0 = pg.evaluate("window.__confetti || 0")
         pg.get_by_role("button", name="Publish").click()
@@ -100,7 +100,6 @@ def run():
         pg.go_back()
         expect(pg.get_by_role("heading", name="Upload a redesign")).to_have_count(0)   # Back does not reopen the form
         pg.go_forward()
-        panel(True); pg.get_by_role("button", name="Skip ahead one week").click(); panel(False)
         expect(pg.locator(".tabpanel").get_by_role("button", name="Edit redesign")).to_be_visible()
         nav("Portfolio")
         expect(pg.get_by_text("Tea seller's niche with a bench")).to_be_visible()
@@ -1083,12 +1082,25 @@ def run():
         step("visitor intro overlay once, About us, browse location filter with matching types")
 
         # round 10: architect approvals chip, profile links, report an update, create-space points and Other type
-        role("Architect")
+        role("Moderator")                                                     # round 42: 10 reviews a year
         chip = pg.locator(".approvals-chip")
-        expect(chip).to_contain_text("3/10")
+        expect(chip).to_contain_text("6/10")
+        assert "a year" in chip.get_attribute("title")
         chip.click()
         expect(pg.get_by_role("heading", name="Waiting for review")).to_be_visible()
-        expect(pg.get_by_text("3 of 10 approvals in the last 6 months")).to_be_visible()
+        expect(pg.get_by_text("6 of 10 reviews this year")).to_be_visible()
+        role("Architect")                                                     # round 42: 38 points, below moderator level
+        chip = pg.locator(".approvals-chip")
+        expect(chip).to_contain_text("Moderator 38/50")
+        chip.click()
+        expect(pg.get_by_role("heading", name="Moderators approve new spaces")).to_be_visible()
+        expect(pg.get_by_text("38 of 50 points to moderator level")).to_be_visible()
+        expect(pg.locator("table")).to_have_count(0)
+        pg.goto(BASE + "/moderation/s9")
+        expect(pg.get_by_role("heading", name="Moderators approve new spaces")).to_be_visible()
+        pg.goto(BASE + "/space/s9")
+        expect(pg.locator(".pending-note").get_by_role("button", name="Moderate")).to_have_count(0)
+        expect(pg.locator(".pending-note")).to_contain_text("moderators are checking")
         nav("Profile")
         pg.get_by_label("LinkedIn").fill("linkedin.com/in/arch-a")
         pg.get_by_label("City").fill("Jaipur")
@@ -1143,6 +1155,7 @@ def run():
         dd.get_by_role("button", name="Send for confirmation").click()
         pg.get_by_role("dialog", name="Designer sent for confirmation").get_by_role("button", name="Done").click()
         expect(pg.locator(".experience time").first).to_have_text(re.compile(r"(ago|today|yesterday)"))
+        role("Moderator")
         pg.goto(BASE + "/space/s9")                                   # pending, created by someone else
         expect(pg.locator(".space-head .pending-note")).to_be_visible()
         pn = pg.locator(".pending-note").bounding_box()
@@ -1626,7 +1639,7 @@ def run():
         dlg.locator("label.scale-step", has_text=re.compile(r"^7$")).click()
         dlg.locator("label.chip", has_text="Underutilized").click()
         dlg.get_by_role("button", name=re.compile("Post experience")).click()
-        expect(pg.locator(".experience", has_text="Measured the steps")).to_contain_text("sketch-plan.pdf")
+        expect(pg.locator(".experience", has_text="Measured the steps")).to_contain_text("spatial-diagram.pdf")
         nxt.get_by_role("button", name=re.compile("Other members add their experiences")).click()
         expect(pg).to_have_url(re.compile(f"#/space/{sid}\\?tab=experience"))
         expect(pg.get_by_role("tab", name=re.compile("^Experiences"))).to_have_attribute("aria-selected", "true")
@@ -1978,7 +1991,7 @@ def run():
         assert tab.evaluate("e => getComputedStyle(e).textTransform") == "uppercase"
         assert "grayscale" not in pg.locator(".imgbox img").first.evaluate("e => getComputedStyle(e).filter")   # round 40: photos in colour
         assert pg.locator(".header").bounding_box()["height"] < 80
-        pg.goto(BASE + "/moderation")
+        role("Moderator"); pg.goto(BASE + "/moderation")   # round 42: only moderator-level architects see the list
         tally = pg.locator(".tally").first.bounding_box(); card = pg.locator(".tally").first.locator("xpath=..").bounding_box()
         assert tally["x"] + tally["width"] <= card["x"] + card["width"] + 1   # the 10-box meter fits its card
         pg.goto(BASE + "/")
@@ -2084,6 +2097,70 @@ def run():
         expect(pg.locator(".winner-banner")).to_have_count(0)   # no winner yet, no banner
         pg.set_viewport_size({"width": 1280, "height": 900})
         step("reSPACE; nav and tab spacing; 10+ residents rate the walkthrough space on approval, so consensus shows")
+
+        # round 42: moderator level, one redesign per space version, permission types, paid tier, diagram points
+        role("Architect")
+        pg.goto(BASE + "/space/s4?tab=redesigns")
+        pg.locator(".tabpanel").get_by_role("link", name="Upload redesign").click()
+        pg.get_by_label("Title").fill("Shade sail over the steps")
+        pg.get_by_label("Description").fill("A tensile shade sail on two posts so the steps stay usable at noon.")
+        pg.get_by_role("button", name=re.compile("Add sample file")).last.click()
+        pg.get_by_role("button", name="Continue").click()
+        pg.locator(".chip", has_text="Metric").click()
+        pg.get_by_role("checkbox", name="I have read and agree to these terms").check()
+        pg.get_by_role("button", name="Continue").click()
+        expect(pg.get_by_role("heading", name="Permissions and price")).to_be_visible()
+        lic = pg.get_by_role("checkbox", name=re.compile("^Use \+ adapt licence"))
+        full = pg.get_by_role("checkbox", name=re.compile("^Full design rights"))
+        expect(lic).to_be_checked(); expect(full).to_be_checked()
+        expect(full).to_have_accessible_name(re.compile(r"\$X,XXX"))        # each type has its fixed price
+        lic.uncheck(); full.uncheck()
+        pg.get_by_role("button", name="Publish").click()
+        expect(pg.get_by_text("Offer at least one permission type.")).to_be_visible()
+        lic.check()
+        pg.get_by_role("button", name="Publish").click()
+        expect(pg.get_by_role("heading", name="Redesign published")).to_be_visible()
+        pg.goto(BASE + "/space/s4/upload-redesign")                          # one redesign per space version
+        expect(pg.get_by_role("heading", name="You already have a redesign for this space")).to_be_visible()
+        pg.goto(BASE + "/space/s4?tab=redesigns")
+        expect(pg.locator(".tabpanel").get_by_role("button", name="Edit redesign")).to_be_visible()
+        role("Community member")
+        pg.goto(BASE + "/space/s4?tab=redesigns")
+        pg.locator(".tabpanel a", has_text="Shade sail over the steps").first.click()
+        expect(pg.get_by_text("The architect offers only this permission type.")).to_be_visible()
+        expect(pg.get_by_role("radio", name=re.compile("^Full design rights"))).to_have_count(0)
+        expect(pg.locator("aside .display")).to_have_text("$XX")
+        pg.goto(BASE + "/item/r1")                                             # older redesigns offer both
+        expect(pg.get_by_role("radio", name=re.compile("^Full design rights"))).to_have_count(1)
+        pg.goto(BASE + "/points?upgrade=1")
+        expect(pg.get_by_text("The paid tier is paid in money only.")).to_be_visible()
+        expect(pg.get_by_text("renew with points")).to_have_count(0)
+        role("Paid account / co-host")                                         # hasn't posted on s7 yet
+        pg.goto(BASE + "/space/s7")
+        pg.locator(".space-head").get_by_role("button", name="Add your experience").click()
+        dlg = pg.get_by_role("dialog", name="Add your experience")
+        dlg.get_by_role("button", name="I’m not there: continue").click()
+        dlg.get_by_role("button", name="Continue").click()
+        dlg.get_by_label("Comments").fill("The steps are a shortcut to the market.")
+        expect(dlg.get_by_text("Spatial diagram or 3D model (optional)")).to_be_visible()
+        expect(dlg.get_by_text("Drawings (optional)")).to_have_count(0)
+        expect(dlg.get_by_text("earns +2 extra points")).to_be_visible()
+        dlg.get_by_role("button", name=re.compile("Add sample file")).first.click()
+        dlg.get_by_role("button", name="Continue").click()
+        dlg.locator(".chip", has_text="Busy").click()
+        dlg.locator(".chip", has_text="Too hot").click()
+        dlg.locator(".chip", has_text="Some difficulty").click()
+        dlg.get_by_role("button", name="Continue").click()
+        dlg.get_by_role("radio", name="Shade", exact=True).check(force=True)
+        dlg.get_by_role("button", name="Continue").click()
+        dlg.locator(".scale-step", has_text="3").click()
+        dlg.get_by_role("button", name="Post experience").click()
+        expect(dlg).to_have_count(0)
+        expect(pg.locator("li.observation dt", has_text="Spatial diagram or 3D model").first).to_be_attached()
+        pg.goto(BASE + "/points")
+        hist = pg.locator("li", has_text="Spatial diagram or 3D model: ")
+        expect(hist).to_contain_text("+2")                                       # extra points, always full
+        step("round 42: moderator level, one redesign per version, permission types, money-only paid tier, diagram points")
 
         # every route loads for every role without errors
         routes = ["/", "/browse", "/space/s1", "/space/s1?tab=library", "/space/s1?tab=diagram", "/space/new", "/item/r1", "/item/m1", "/checkout?item=r4&rights=licence",

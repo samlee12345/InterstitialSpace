@@ -1,7 +1,7 @@
 import { createContext, useContext, useMemo, useReducer } from 'react';
 import { useLocation } from 'react-router-dom';
 import seed from '../data/seed.json';
-import { POINTS, interactPoints, uploadPoints, fmtPoints } from '../lib/points.js';
+import { POINTS, interactPoints, uploadPoints, fmtPoints, MODERATOR_POINTS, lifetimePoints } from '../lib/points.js';
 import { JKK_COMMUNITY, JKK_CONTEST, JKK_DIAGRAM, JKK_ENTRIES, JKK_EXPERIENCE_PHOTOS, JKK_EXTRA_VOTES, JKK_FIELDS, JKK_NAME, JKK_PHOTO, JKK_POINT, JKK_RESIDENTS, JKK_SHAPE, isJkk } from '../demo/jkk.js';
 
 const plusDays = (d) => new Date(Date.now() + d * 86400000).toISOString().slice(0, 10);
@@ -254,7 +254,7 @@ function reducer(s, a) {
 
     // ── Architect: redesigns ───────────────────────────────
     case 'PUBLISH_REDESIGN': {
-      const r = { id: a.id, spaceId: a.spaceId, architectId: a.userId, title: a.title, description: a.description, files: a.files, details: a.details || null, collaborators: a.collaborators || [], version: 1, published: true, takenDown: false, sales: 0, createdAt: Date.now() + s.weekSkip * WEEK };
+      const r = { id: a.id, spaceId: a.spaceId, architectId: a.userId, title: a.title, description: a.description, files: a.files, details: a.details || null, collaborators: a.collaborators || [], rights: a.rights || ['licence', 'full'], version: 1, published: true, takenDown: false, sales: 0, createdAt: Date.now() + s.weekSkip * WEEK };
       let n = { ...s, redesigns: [r, ...s.redesigns] };
       n = awardToast(n, a.userId, POINTS.redesign, 'redesign published');
       n = notifyCollaborators(n, a.collaborators, a.userId, `the redesign “${a.title}”`, `/item/${a.id}`);
@@ -450,6 +450,8 @@ function reducer(s, a) {
           comments: s.comments.map((c) => (c === prev ? { ...c, text: a.text, onSite: a.onSite, photoIds: [...(c.photoIds || []), ...ids], drawings: [...(c.drawings || []), ...(a.drawings || [])], answers: a.answers || c.answers, updatedAt: today() } : c)),
           spaces: mapById(s.spaces, a.spaceId, (x) => ({ ...x, photos: [...x.photos, ...ids.map((id) => ({ id, credit: a.userId, onSite: a.onSite }))] })),
         };
+        // Extra points the first time a spatial diagram or 3D model is attached (always full).
+        if (!(prev.drawings || []).length && (a.drawings || []).length) return awardToast(n, a.userId, POINTS.diagram, `Spatial diagram or 3D model: ${sp.name}`);
         return toast(n, 'Experience updated');
       }
       let n = {
@@ -460,6 +462,7 @@ function reducer(s, a) {
       n = awardToast(n, a.userId, interactPoints(a.onSite), a.onSite ? 'experience posted (on site)' : 'experience posted (off site, half points)');
       // Photo points are only paid once a space has qualified.
       if (a.photos > 0 && sp.status === 'approved') n = award(n, a.userId, uploadPoints({ photos: a.photos, full: a.onSite }), `Photos added: ${sp.name}`);
+      if ((a.drawings || []).length) n = award(n, a.userId, POINTS.diagram, `Spatial diagram or 3D model: ${sp.name}`);
       return n;
     }
     case 'VOTE_SPACE': {
@@ -709,15 +712,11 @@ export function DemoProvider({ children }) {
       role: state.role,
       here, // current in-app address, for returning after sign-up
       layout: state.layout,
-      // One redesign per space per architect per week; other spaces stay open.
-      uploadLimit: (userId, spaceId) => {
-        const now = Date.now() + state.weekSkip * WEEK;
-        const last = Math.max(0, ...state.redesigns.filter((r) => r.architectId === userId && r.spaceId === spaceId).map((r) => r.createdAt || 0));
-        return { allowed: now >= last + WEEK, next: new Date(last + WEEK) };
-      },
       isMember: !!user,
       isArchitect,
       isModerator: state.role === 'moderator',
+      // Only moderator-level architects (50+ lifetime points) approve new spaces.
+      canApprove: isArchitect && lifetimePoints(user) >= MODERATOR_POINTS,
       isPaid: !!user?.paid,
       cfg: state.config,
       rankOf: (id) => architects.findIndex((u) => u.id === id) + 1,

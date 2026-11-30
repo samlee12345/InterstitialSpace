@@ -172,7 +172,7 @@ function SandboxCatalogue() {
           <div className="stack">
             <Input label="Comments" textarea placeholder="How does it feel to be here?" />
             <div className="row"><Choice name="sb-c" value="a" checked onChange={() => {}}>I’m here</Choice><Choice name="sb-c" value="b" onChange={() => {}}>I’m not there</Choice></div>
-            <FileDrop label="Drawings (optional)" files={files} onChange={setFiles} samples={['sketch-plan.pdf', 'section.dwg']} />
+            <FileDrop label="Spatial diagram or 3D model (optional)" files={files} onChange={setFiles} samples={['spatial-diagram.pdf', 'model.3dm']} />
           </div>
         </div>
       </Item>

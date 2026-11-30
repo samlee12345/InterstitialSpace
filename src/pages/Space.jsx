@@ -155,19 +155,18 @@ function Archived({ space }) {
   );
 }
 
+const DIAGRAM_FILES = ['.pdf', '.dwg', '.dxf', '.png', '.jpg', '.svg', '.3dm', '.obj', '.skp', '.glb'];
+
 // ── Redesigns ───────────────────────────────────────────────
 function Redesigns({ space }) {
-  const { state, isMember, isArchitect, dispatch, rankOf, user, uploadLimit, here } = useDemo();
+  const { state, isMember, isArchitect, dispatch, rankOf, user, here } = useDemo();
   const list = state.redesigns
     .filter((r) => r.spaceId === space.id && r.published && !r.takenDown && !r.archived)
     .sort((a, b) => rankOf(a.architectId) - rankOf(b.architectId));
-  const limit = isArchitect ? uploadLimit(user.id, space.id) : null;
-  const mine = isArchitect ? myRedesign(state, user.id, space.id) : null;
   return (
     <section className="stack" data-screen-label="Redesigns" aria-labelledby="redesigns-heading">
       <SectionHead id="redesigns-heading" title={`Redesigns (${list.length})`} note="Proposals by architects, paid per download. Architects ranked higher appear first.">
-        {(!isArchitect || limit.allowed || mine) && <UploadRedesign space={space} primary />}
-        {isArchitect && !limit.allowed && !mine && <span className="small muted">You published a redesign for this space this week. You can add another here on {limit.next.toLocaleDateString()}; other spaces are open now.</span>}
+        <UploadRedesign space={space} primary />
       </SectionHead>
       {list.length === 0 && (
         <Empty title="No redesigns yet">
@@ -303,9 +302,9 @@ function ExperienceWizard({ space, mine, onClose, onPosted, initialPhotos = 0 })
             </div>
             <span className="xs muted">Tip: include a person in the frame. It helps the AI judge scale for the spatial diagram.</span>
           </div>
-          {/* Round 32: drawings travel with an experience; the Base Library itself is AI-made. */}
-          <FileDrop label="Drawings (optional)" files={drawings} onChange={setDrawings} accept={['.pdf', '.dwg', '.dxf', '.png', '.jpg']} samples={['sketch-plan.pdf', 'section.dwg']} />
-          <span className="xs muted">Sketches, plans or sections of the space. The AI uses them for the Base Library diagrams.</span>
+          {/* Nov 30: only spatial diagrams and 3D models go with an experience, and they earn extra points. */}
+          <FileDrop label="Spatial diagram or 3D model (optional)" files={drawings} onChange={setDrawings} accept={DIAGRAM_FILES} samples={['spatial-diagram.pdf', 'model.3dm']} />
+          <span className="xs muted">A spatial diagram (plan, section or axonometric) or a 3D model of the space earns +{POINTS.diagram} extra points. The AI uses it for the Base Library. You can’t sell it.</span>
           <FormActions><Button onClick={() => setStep(0)}>Back</Button><Button variant="primary" onClick={toStep(2, () => (text.trim() ? '' : 'Say something about the space first.'))}>Continue</Button></FormActions>
         </div>
       )}
@@ -410,7 +409,7 @@ export function Observation({ c, space }) {
               const shown = Array.isArray(v) ? v.join(', ') : v;
               return shown ? <div key={eq.id}><dt>{ANSWER_LABEL[eq.id]}</dt><dd>{shown}</dd></div> : null;
             })}
-            {c.drawings?.length > 0 && <div><dt>Drawings</dt><dd>{c.drawings.map((f) => <span key={f} className="file-chip">{f}</span>)}</dd></div>}
+            {c.drawings?.length > 0 && <div><dt>Spatial diagram or 3D model</dt><dd>{c.drawings.map((f) => <span key={f} className="file-chip">{f}</span>)}</dd></div>}
           </dl>
         </details>
       </div>
@@ -608,13 +607,14 @@ function ReportUpdate({ space, onClose }) {
 // Round 32: upload a redesign from the header, whatever tab you're on. Architects go
 // straight to the upload; anyone else is sent to architect verification. (Spatial
 // diagrams and 3D models are made by the AI for the Base Library, not uploaded.)
-// Round 38: once you've published a redesign for this space, the button edits it instead.
+// One redesign per architect per version of a space (Nov 30): once you have one here, the
+// button edits it. A confirmed update archives it and the button is Upload again.
 const myRedesign = (state, userId, spaceId) => state.redesigns
   .filter((r) => r.architectId === userId && r.spaceId === spaceId && !r.takenDown && !r.archived)
   .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))[0];
 
 function UploadRedesign({ space, primary }) {
-  const { state, isArchitect, user, uploadLimit } = useDemo();
+  const { state, isArchitect, user } = useDemo();
   const [editing, setEditing] = useState(false);
   const mine = isArchitect ? myRedesign(state, user.id, space.id) : null;
   if (mine) {
@@ -625,8 +625,6 @@ function UploadRedesign({ space, primary }) {
       </>
     );
   }
-  const limit = isArchitect ? uploadLimit(user.id, space.id) : null;
-  if (limit && !limit.allowed) return <Button disabled title={`You published a redesign for this space this week. Next one here on ${limit.next.toLocaleDateString()}.`}>Upload redesign</Button>;
   return <Button variant={primary ? 'primary' : 'default'} to={isArchitect ? `/space/${space.id}/upload-redesign` : '/architects'} title={isArchitect ? undefined : 'Architects upload redesigns: verify as an architect first'}>Upload redesign</Button>;
 }
 
@@ -738,13 +736,13 @@ export function ContestBox({ contest }) {
 // Round 40: details, then the actions right under the location, then the contest
 // box, votes and consensus; the photo card credits who provided the photo.
 function Header({ space, onReport, onDesignate, onModerate, onAddExperience, hasMine }) {
-  const { get, user, isArchitect, isModerator, state } = useDemo();
+  const { get, user, isArchitect, isModerator, canApprove, state } = useDemo();
   const live = activeContest(state, space.id);
   const { spaceHeader } = useChoices();
   const layout = ['strip', 'compact'].includes(spaceHeader) ? spaceHeader : 'portrait';
   const designer = space.designer && get.user(space.designer);
   const ext = space.designerExternal;
-  const canModerate = (isArchitect || isModerator) && space.status === 'pending' && space.uploadedBy !== user?.id;
+  const canModerate = canApprove && space.status === 'pending' && space.uploadedBy !== user?.id;
   const creditId = photoCredit(space);
   const text = (
     <div className="space-head-text stack">
@@ -771,7 +769,7 @@ function Header({ space, onReport, onDesignate, onModerate, onAddExperience, has
       )}
       {space.status === 'pending' && (
         <div className="note row between pending-note">
-          <span>Pending approval: architects are checking that this is an interstitial space, its location and area are right, and it isn’t already on the platform.</span>
+          <span>Pending approval: moderators are checking that this is an interstitial space, its location and area are right, and it isn’t already on the platform.</span>
           {canModerate && <Button onClick={onModerate}>Moderate</Button>}
         </div>
       )}

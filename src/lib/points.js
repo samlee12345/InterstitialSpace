@@ -4,11 +4,17 @@ export const POINTS = {
   interactOffSite: 0.125, // off site, or location declined
   photo: 0.5, // per photo, after qualification
   scan: 1, // per scan, after qualification
-  diagram: 2, // spatial diagram, always full
+  diagram: 2, // spatial diagram or 3D model attached to an experience, always full
   redesign: 5, // redesign upload, always full
   review: 2, // approval review
   field: 0.25, // each optional detail filled in when documenting a space
 };
+
+// Architects reach moderator level at this many lifetime points; only they approve new spaces.
+export const MODERATOR_POINTS = 50;
+// Moderators review this many spaces a year to keep the status.
+export const REVIEW_QUOTA = 10;
+export const lifetimePoints = (u) => u?.lifetime ?? u?.points ?? 0;
 
 export const interactPoints = (onSite) => (onSite ? POINTS.interactOnSite : POINTS.interactOffSite);
 

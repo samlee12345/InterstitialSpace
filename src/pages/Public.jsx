@@ -532,7 +532,7 @@ const TERMS = [
   ['documenting', 'Documenting spaces', [
     ['What you can document', 'Spaces you can see from public ground. Your photos need location data so the space can be placed on the map.'],
     ['Licence', 'Photos, scans, questionnaire answers and experiences are shared under a Creative Commons licence and stay open. You keep ownership of what you upload.'],
-    ['Approval', 'A new space shows as Pending until architects confirm it qualifies against the published criteria. Points for it arrive then.'],
+    ['Approval', 'A new space shows as Pending until moderators (architects with 50+ points) confirm it qualifies against the published criteria. Points for it arrive then.'],
     ['Experiences and votes', 'Each person has one experience per space and can update it. Rating a space’s need for redesign 6 or more out of 10 counts as one vote for an upgrade.'],
     ['When a space changes', 'If a space is rebuilt or changes on the ground, a moderator confirms the update. Everything contributed before it moves to the space’s Archived tab, where it stays visible and credited, and votes start again.'],
     ['Private owners', 'An owner can request removal of a space on their property with proof of ownership. The team reviews each request.'],
@@ -638,7 +638,7 @@ export function About() {
           <h2 id="about-who" className="h-sm">Who it’s for</h2>
           <dl className="dl dl-wide">
             <dt>Residents and visitors</dt><dd>Document a space, share your experience, vote for what should change. Free.</dd>
-            <dt>Architects and students</dt><dd>Measure spaces, approve new ones, publish redesigns and enter contests. Verified by register or school.</dd>
+            <dt>Architects and students</dt><dd>Measure spaces, publish redesigns and enter contests. At 50 points they reach moderator level and approve new spaces. Verified by register or school.</dd>
             <dt>Civic bodies and sponsors</dt><dd>Find the spaces people care about, buy designs, and co-host contests.</dd>
             <dt>Property owners</dt><dd>Ask for a space on your property to be removed, no account needed.</dd>
           </dl>

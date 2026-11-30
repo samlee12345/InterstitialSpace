@@ -200,6 +200,18 @@ been added. Use it to click through long forms quickly in the demo.
   timeline), on the contest page and on the space page.
 - **Map pins** are plain: solid for approved spaces, dashed and hollow for
   pending ones. Space cards show votes, redesigns and photos.
+- **Round 42.** Sam's answers to the Nov 30 decision conflicts. Only
+  moderator-level architects (50+ lifetime points) approve new spaces:
+  Architect A (38) sees "Moderator 38/50" in the header and a progress
+  page instead of the review list and Moderate button; the Moderator role
+  (62) keeps both. The quota is 10 reviews a year. One redesign per
+  architect per space version: the weekly limit and "Skip ahead one week"
+  are gone; a second upload shows "You already have a redesign for this
+  space" until an update archives it. On upload the architect picks which
+  permission types to offer (use + adapt licence $XX, full design rights
+  $X,XXX, each a fixed platform price), editable later; buyers choose
+  among those offered. The paid tier is money only. The experience field
+  is now "Spatial diagram or 3D model" and earns +2 points.
 - **Round 41.** The name is reSPACE everywhere (header, footer, page titles,
   sandbox). More room between nav links (1.5rem) and between tabs (2rem in
   the underline themes); the header narrows the gaps by its own width (a
