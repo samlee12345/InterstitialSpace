@@ -24,23 +24,6 @@ export function StateInput({ label, hint, error, valid, locked, ...p }) {
   );
 }
 
-// Search with a trailing action button inside the field.
-export function SearchAction({ label, action = 'Find', hint, onSubmit, ...p }) {
-  const id = useId();
-  const [q, setQ] = useState('');
-  return (
-    <form className="field" role="search" onSubmit={(e) => { e.preventDefault(); onSubmit?.(q); }}>
-      <label htmlFor={id}>{label}</label>
-      <span className="input input-affix search-action">
-        <Icon name="search" />
-        <input id={id} type="search" value={q} onChange={(e) => setQ(e.target.value)} {...p} />
-        <button type="submit" className="search-action-btn">{action}</button>
-      </span>
-      {hint && <span className="small muted">{hint}</span>}
-    </form>
-  );
-}
-
 // Number input with − and + buttons; arrow keys work in the field too.
 export function NumberStepper({ label, value, onChange, step = 1, min = 0, max = Infinity, unit, hint, decimals = 0 }) {
   const id = useId();

@@ -909,3 +909,6 @@ body.demo-open .demo-tray { right: calc(var(--width-demo-drawer) + var(--space-3
 /* Round 44: a photo beside each overlapping space in the list */
 .overlap-thumb { flex: none; width: 2.5rem; }
 .overlap-thumb .imgbox span { display: none; }
+
+/* Round 46: space reference numbers */
+.space-ref { font-family: var(--font-label); font-size: 0.875em; letter-spacing: 0.02em; }

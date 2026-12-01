@@ -5,7 +5,7 @@ import { EditModal } from './Architect.jsx';
 import { celebrate } from '../components/Confetti.jsx';
 import { useDemo } from '../state/DemoContext.jsx';
 import { Badge, Banner, Button, Choice, Empty, FileDrop, FormActions, Icon, ImageBox, Input, Mine, Modal, Opt, Page, Select, StatusBadges, Steps, TabPanel, Tabs } from '../components/ui.jsx';
-import { ContestBadge, ContestPlans, GatheringBadge, activeContest, coverPhoto, photoCredit, RedesignCard, SpaceCard, UserLink, contestStatus, contestWinner, typeLabel, upgradePct } from '../components/domain.jsx';
+import { ContestBadge, ContestPlans, GatheringBadge, activeContest, coverPhoto, photoCredit, RedesignCard, SpaceCard, UserLink, contestStatus, contestWinner, typeLabel, upgradePct, spaceRef } from '../components/domain.jsx';
 import { Dropdown } from '../components/Shell.jsx';
 import { ReviewForm } from './Moderation.jsx';
 import { timeAgo } from '../lib/time.js';
@@ -786,7 +786,7 @@ function Header({ space, onReport, onDesignate, onModerate, onAddExperience, has
         <h1>{space.name}</h1>
         {space.parentId && get.space(space.parentId) && <p className="small">Part of <Link to={`/space/${space.parentId}`}>{get.space(space.parentId).name}</Link></p>}
         <p className="small muted">
-          {space.city || 'Jaipur'}, {space.country || 'India'}. {space.lat.toFixed(4)}, {space.lng.toFixed(4)}. Documented by <UserLink id={space.uploadedBy} you={false} />.
+          <span className="space-ref">{spaceRef(space)}</span> · {space.city || 'Jaipur'}, {space.country || 'India'}. {space.lat.toFixed(4)}, {space.lng.toFixed(4)}. Documented by <UserLink id={space.uploadedBy} you={false} />.
           {space.updatedAt && ` Updated ${space.updatedAt}.`}
         </p>
         {designer && <p className="small">Designed by <Link to={`/architect/${designer.id}`}>{designer.name}</Link></p>}

@@ -391,7 +391,7 @@ export function Profile() {
       <section className="danger-zone" aria-labelledby="del-h">
         <h2 id="del-h" className="h-sm">Delete account</h2>
         <p className="small">Your account, your {fmtPoints(user.points)} points and your co-op vote are removed. Points can’t be recovered or paid out. Purchases can’t be downloaded again afterwards.</p>
-        <div><Button onClick={() => setDel(true)}>Delete account</Button></div>
+        <div><Button variant="danger" onClick={() => setDel(true)}>Delete account</Button></div>
       </section>
       {del && (
         <Modal title="Delete your account?" onClose={() => setDel(false)}>
@@ -400,7 +400,7 @@ export function Profile() {
           <DemoOnly><p className="demo-note">Nothing is deleted in the demo.</p></DemoOnly>
           <FormActions>
             <Button onClick={() => setDel(false)}>Cancel</Button>
-            <Button variant="primary" disabled={confirmText !== 'DELETE'} onClick={() => { setDel(false); dispatch({ type: 'TOAST', text: 'Account deletion requested' }); }}>Delete account</Button>
+            <Button variant="danger" disabled={confirmText !== 'DELETE'} onClick={() => { setDel(false); dispatch({ type: 'TOAST', text: 'Account deletion requested' }); }}>Delete account</Button>
           </FormActions>
         </Modal>
       )}

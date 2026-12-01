@@ -476,7 +476,7 @@ function reducer(s, a) {
     }
     case 'CREATE_SPACE': {
       const sp = {
-        id: a.id, name: a.name, type: a.spaceType,
+        id: a.id, ref: `SP-${String(200 + s.seq).padStart(4, '0')}`, name: a.name, type: a.spaceType,
         lat: a.lat ?? 26.9255 + (s.seq % 5) * 0.002, lng: a.lng ?? 75.8205 + (s.seq % 7) * 0.002, city: 'Jaipur', country: 'India', addedAt: today(), areaM: a.areaM || null, area: a.area || null,
         // "The new space is inside this one" → parent. Only one parent.
         parentId: Object.entries(a.relations || {}).find(([, r]) => r === 'parent')?.[0] || null,

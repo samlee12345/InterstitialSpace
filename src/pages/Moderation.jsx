@@ -5,7 +5,7 @@ import { useDemo } from '../state/DemoContext.jsx';
 import { Badge, Button, Choice, Empty, FormActions, ImageBox, Input, Page, RoleGate, Select, StatusBadges, Tally } from '../components/ui.jsx';
 import { overlapping } from '../lib/geo.js';
 import { POINTS, MODERATOR_POINTS, REVIEW_QUOTA, lifetimePoints, fmtPoints } from '../lib/points.js';
-import { AreaMap, Crumbs, UserLink } from '../components/domain.jsx';
+import { AreaMap, Crumbs, UserLink, spaceRef } from '../components/domain.jsx';
 
 // Architects below moderator level see how far they are from it; everyone else sees who can approve.
 function Gate() {
@@ -125,7 +125,7 @@ export function ReviewForm({ space, onDone }) {
       <div className="stack-sm">
         <Tally yes={t.yes} no={t.no} />
         <p className="small muted">3 yes votes approve it; 3 no votes decline it. You can change your vote at any time.</p>
-        {space.status !== 'pending' && <p className="bold">{space.status === 'approved' ? 'Approved: 3 yes votes reached.' : space.movedTo ? 'Declined and moved to an existing space.' : 'Declined: 3 no votes reached.'}</p>}
+        {space.status !== 'pending' && <p className="bold">{space.status === 'approved' ? `Approved: ${t.yes} of ${t.yes + t.no} reviewers said yes.` : space.movedTo ? 'Declined and moved to an existing space.' : `Declined: ${t.no} of ${t.yes + t.no} reviewers said no.`}</p>}
       </div>
       {!editing ? (
         <div className="stack-sm">
@@ -165,7 +165,7 @@ export function ReviewForm({ space, onDone }) {
           {err && <span className="error" role="alert">{err}</span>}
           <FormActions>
             {mine && <Button onClick={() => setEditing(false)}>Cancel</Button>}
-            {!yes && moveTo && isModerator && <Button onClick={moveNow}>Decline and move contributions</Button>}
+            {!yes && moveTo && isModerator && <Button variant="danger" onClick={moveNow}>Decline and move contributions</Button>}
             <Button variant="primary" onClick={submit}>{yes ? 'Submit vote: approve' : 'Submit vote: decline'}</Button>
           </FormActions>
         </>
@@ -289,7 +289,7 @@ export function Moderation() {
                   const own = m.space.uploadedBy === user.id;
                   return (
                     <tr key={m.spaceId}>
-                      <td><span className="bold">{m.space.name}</span><br /><span className="small muted">Added {m.space.addedAt}</span></td>
+                      <td><span className="bold">{m.space.name}</span><br /><span className="small muted"><span className="space-ref">{spaceRef(m.space)}</span> · added {m.space.addedAt}</span></td>
                       <td><Badge>New space</Badge></td>
                       <td><UserLink id={m.space.uploadedBy} you={false} /></td>
                       <td><Tally yes={t.yes} no={t.no} /></td>
@@ -329,6 +329,7 @@ export function ModerationReview() {
           <header className="stack-sm">
             <div className="row"><StatusBadges space={space} />{space.status === 'approved' && <Badge kind="solid">Approved</Badge>}</div>
             <h1>{space.name}</h1>
+            <p className="small muted"><span className="space-ref">{spaceRef(space)}</span> · approve this space for the register?</p>
             <p className="small muted">Created by <UserLink id={space.uploadedBy} you={false} /> on {space.addedAt}. <Link to={`/space/${space.id}`}>View public page</Link></p>
           </header>
 
@@ -416,7 +417,7 @@ export function Flags() {
                   <div className="halves"><ImageBox label="Listing file" /><ImageBox label="Measured diagram" /></div>
                   <p className="small">Compare the listing with the space’s measured diagram, then decide.</p>
                   <div className="row">
-                    <Button variant="primary" onClick={() => dispatch({ type: 'FLAG_RESOLVE', id: f.id, takeDown: true })}>Report is correct: take down</Button>
+                    <Button variant="danger" onClick={() => dispatch({ type: 'FLAG_RESOLVE', id: f.id, takeDown: true })}>Report is correct: take down</Button>
                     <Button onClick={() => dispatch({ type: 'FLAG_RESOLVE', id: f.id, takeDown: false })}>Report is wrong: keep listing</Button>
                   </div>
                 </div>

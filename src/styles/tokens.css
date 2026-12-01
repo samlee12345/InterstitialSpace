@@ -108,6 +108,7 @@
   --width-modal-wide: 40rem;
   --height-map: 26rem;
   --height-control: 2.75rem;
+  --font-label: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; /* round 46: tabs and buttons (Stitch) */
   --height-chip: 1.75rem; /* filter chips and segmented options: shorter than controls, taller than badges */
   --size-pin: 1.75rem;
   --size-pin-dot: 1rem;

@@ -15,6 +15,14 @@ export const SPACE_CARD_VARIANTS = {
 
 export const typeLabel = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 
+// Round 46: every space has a short reference, "SP-0102", used in headers, review and messages.
+export const spaceRef = (space) => {
+  if (!space) return '';
+  if (space.ref) return space.ref;
+  const m = /^s(\d+)$/.exec(space.id);
+  return m ? `SP-${String(100 + Number(m[1])).padStart(4, '0')}` : `SP-${String(space.id).replace(/\D/g, '').slice(-4).padStart(4, '0')}`;
+};
+
 // Round 44: upgrade support as a share of everyone who rated the need (votes ÷ ratings).
 // Cards and the space header use the same wording.
 export const upgradePct = (space) => (space.ratings ? Math.round((space.votes / space.ratings) * 100) : null);
@@ -249,7 +257,7 @@ export function ContestBadge({ space }) {
   const { state } = useDemo();
   const c = activeContest(state, space.id);
   if (!c) return null;
-  return <Badge kind="accent">{c.status === 'live' && c.phase === 1 ? 'Contest open' : 'Contest under way'}</Badge>;
+  return <Badge kind="accent" dot>{c.status === 'live' && c.phase === 1 ? 'Contest open' : 'Contest under way'}</Badge>;
 }
 
 export const contestStatus = (c) => {

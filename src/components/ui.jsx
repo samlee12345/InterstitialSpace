@@ -98,15 +98,14 @@ export function Mine({ userId }) {
 // Confirmation banner shown at the top of a page after a submission.
 export function Banner({ banner, onClose }) {
   if (!banner) return null;
-  // Round 44: links sit inline with the title as "View … →"; a small × closes it.
+  // Round 46: the Stitch success alert (icon tile, bold title, text, "View … →", ×). Decision C11.
+  const title = /[.!?]$/.test(banner.title) ? banner.title : `${banner.title}.`;
   return (
-    <div className="alert banner" role="status">
-      <div className="banner-head">
-        <h2>{banner.title}</h2>
-        {banner.links?.map(([to, label]) => <Link key={to} to={to} className="banner-link">{label} <span aria-hidden="true">→</span></Link>)}
-        <button type="button" className="icon-btn banner-close" onClick={onClose} aria-label="Dismiss"><Icon name="close" /></button>
-      </div>
-      <p>{banner.text}</p>
+    <div className="notice notice-success banner" role="status">
+      <span className="notice-icon"><Icon name="check" /></span>
+      <p className="notice-text"><span className="notice-title">{title}</span> {banner.text}</p>
+      {banner.links?.map(([to, label]) => <Link key={to} to={to} className="notice-link banner-link">{label} <span aria-hidden="true">→</span></Link>)}
+      <button type="button" className="icon-btn banner-close" onClick={onClose} aria-label="Dismiss"><Icon name="close" /></button>
     </div>
   );
 }
@@ -115,7 +114,7 @@ export function StatusBadges({ space }) {
   return (
     <>
       {space.redesigned && <Badge kind="solid">Redesigned</Badge>}
-      {space.status === 'pending' && <Badge kind="dashed">Pending</Badge>}
+      {space.status === 'pending' && <Badge kind="dashed" dot>Pending</Badge>}
       {space.status === 'rejected' && <Badge kind="dashed">Did not qualify</Badge>}
       {space.removal === 'review' && <Badge kind="dashed">Removal under review</Badge>}
     </>

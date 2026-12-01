@@ -485,7 +485,8 @@ export default function SpaceNew() {
       properties: { activity: f.activity || 'Not given', materials: f.materiality.length ? f.materiality.join(', ') : 'Not given', setting: f.materials || 'Not given', climate: 'Not given', authorship: 'Not given' },
     });
     celebrate();
-    return nav(`/space/${id}`, { state: { banner: { title: 'Space submitted', text: 'It shows as Pending until moderators confirm it qualifies. Your points arrive then.' } } });
+    // Round 46 wording: precise, with the space's reference.
+    return nav(`/space/${id}`, { state: { banner: { title: 'Survey submitted', text: `${f.name.trim()} (SP-${String(200 + state.seq).padStart(4, '0')}) is waiting for review by moderators. It shows as Pending until 3 of them approve it; your points arrive then.` } } });
   };
 
   const pts = uploadPoints({ photos: photos.length, fields: detailsDone(f), full: true });

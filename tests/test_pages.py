@@ -88,7 +88,7 @@ def run():
         pg.screenshot(path="/home/claude/r8_price.png", full_page=True)
         c0 = pg.evaluate("window.__confetti || 0")
         pg.get_by_role("button", name="Publish").click()
-        expect(pg.get_by_role("heading", name="Redesign published")).to_be_visible()
+        expect(pg.locator(".banner .notice-title", has_text="Redesign published")).to_be_visible()
         assert pg.evaluate("window.__confetti || 0") == c0 + 1   # round 38: confetti
         expect(pg.locator(".toast", has_text="+5 points")).to_be_visible()
         expect(pg.locator("a.card", has_text="Tea seller's niche")).to_be_visible()
@@ -379,7 +379,8 @@ def run():
         pg.get_by_role("button", name="Review").click()
         c0 = pg.evaluate("window.__confetti || 0")
         pg.get_by_role("button", name="Submit space").click()
-        expect(pg.get_by_role("heading", name="Space submitted")).to_be_visible()
+        expect(pg.locator(".banner .notice-title", has_text="Survey submitted")).to_be_visible()     # round 46 wording
+        expect(pg.locator(".banner")).to_contain_text(re.compile(r"\(SP-\d{4}\) is waiting for review"))
         assert pg.evaluate("window.__confetti || 0") == c0 + 1   # round 38: confetti
         expect(pg.locator(".space-head h1")).to_have_text("Steps beside the tea stall")
         expect(pg.locator(".space-head")).to_contain_text("Part of Gateway threshold, Jaipur Darwaza (east side)")
@@ -424,7 +425,7 @@ def run():
         c0 = pg.evaluate("window.__confetti || 0")
         dlg.get_by_role("button", name="Post experience").click()
         expect(pg.get_by_role("dialog")).to_have_count(0)
-        expect(pg.get_by_role("heading", name="Experience posted")).to_be_visible()
+        expect(pg.locator(".banner .notice-title", has_text="Experience posted")).to_be_visible()
         assert pg.evaluate("window.__confetti || 0") == c0 + 1   # round 38: confetti on the first post
         expect(pg.locator(".toast", has_text=re.compile(r"\+0\.125 (ghost )?points"))).to_be_visible()
         expect(pg.locator(".vote-line")).to_contain_text("56% want an upgrade")            # 8/10 counts as a vote: 5 of 9
@@ -443,7 +444,7 @@ def run():
         dlg.get_by_role("button", name="Continue").click()
         dlg.get_by_role("button", name="Continue").click()
         dlg.get_by_role("button", name="Update experience").click()
-        expect(pg.get_by_role("heading", name="Experience updated")).to_be_visible()
+        expect(pg.locator(".banner .notice-title", has_text="Experience updated")).to_be_visible()
         expect(pg.locator(".experience", has_text="mostly at dusk")).to_have_count(1)
         expect(pg.locator(".experience", has_text="I pass here daily")).to_have_count(1)    # replaced, not added
         expect(pg.locator("li", has_text="mostly at dusk").locator(".exp-answers")).to_contain_text("How it feelsBusy")
@@ -485,7 +486,7 @@ def run():
         approve_ticks(aside)
         expect(aside.locator(".review-outcome")).to_contain_text("yes, it qualifies")
         aside.get_by_role("button", name="Submit vote: approve").click()
-        expect(aside.get_by_text("Approved: 3 yes votes reached.")).to_be_visible()
+        expect(aside.get_by_text(re.compile(r"^Approved: \d+ of \d+ reviewers said yes\.$"))).to_be_visible()
         # edit the vote: back to pending
         aside.get_by_role("button", name="Edit your vote").click()
         aside.locator("label.check-line", has_text="Not a primary destination").locator("input").uncheck()
@@ -493,7 +494,7 @@ def run():
         aside.get_by_role("button", name="Submit vote: decline").click()
         expect(pg.locator(".toast", has_text="Your vote was changed")).to_be_visible()
         expect(aside.get_by_text("You voted no")).to_be_visible()
-        expect(pg.get_by_text("Approved: 3 yes votes reached.")).to_have_count(0)
+        expect(pg.get_by_text(re.compile(r"^Approved: \d+ of \d+ reviewers said yes\.$"))).to_have_count(0)
         expect(pg.locator("li", has_text="On a second look")).to_be_visible()      # other reviewers see it
         pg.screenshot(path="/home/claude/r11_review.png", full_page=True)
         # overlapping spaces; decline and move contributions to the existing space
@@ -895,7 +896,7 @@ def run():
         pg.get_by_label("What is it like?").fill("Morning tea crowd, always.")
         pg.get_by_role("button", name="Review").click()
         pg.get_by_role("button", name="Add to this space").click()
-        expect(pg.get_by_role("heading", name="Experience added")).to_be_visible()
+        expect(pg.locator(".banner .notice-title", has_text="Experience added")).to_be_visible()
         expect(pg.locator(".space-head h1")).to_have_text("Chai stall steps outside Jaipur Darwaza")
         # version C: confirmation overlay after the map
         view("Create new space", "C: Confirm nearby")
@@ -1352,7 +1353,7 @@ def run():
         assert x.evaluate("e => getComputedStyle(e).color") != x.evaluate("e => getComputedStyle(e).backgroundColor")
         assert x.evaluate("e => getComputedStyle(e).backgroundColor") != "rgba(0, 0, 0, 0)", "Dismiss has a solid chip"
         pg.goto(BASE + "/space/s2")
-        tabs = pg.get_by_role("tablist").inner_text()
+        tabs = pg.get_by_role("tablist").text_content()   # round 46: tabs are capitalised by CSS
         for t in ["Experiences (", "Base Library (2)", "Redesigns (2)", "Connected spaces (1)", "Contests (1)", "Archived (1)"]:
             assert t in tabs, (t, tabs)
         assert "Spatial diagrams" not in tabs and "3D model" not in tabs, tabs   # round 32: one Base Library tab
@@ -1633,7 +1634,7 @@ def run():
         aside = pg.locator(".review-aside")
         approve_ticks(aside)
         aside.get_by_role("button", name="Submit vote: approve").click()
-        expect(aside.get_by_text("Approved: 3 yes votes reached.")).to_be_visible()
+        expect(aside.get_by_text(re.compile(r"^Approved: \d+ of \d+ reviewers said yes\.$"))).to_be_visible()
 
         # 3 experiences + votes; the AI builds the Base Library (round 32)
         expect(nxt).to_contain_text(re.compile("the AI builds the Base Library", re.I))
@@ -1860,8 +1861,8 @@ def run():
         pg.get_by_role("button", name="Review").click()
         pg.get_by_role("button", name="Submit space").click()
         banner = pg.locator(".banner")
-        expect(banner).to_contain_text("Space submitted")
-        assert banner.evaluate("b => getComputedStyle(b).backgroundColor") == "rgb(232, 239, 253)"
+        expect(banner).to_contain_text("Survey submitted")
+        expect(banner.locator(".notice-icon")).to_be_visible()                     # round 46: Stitch success alert, not the blue banner
         pg.screenshot(path="/home/claude/r25_banner.png")
         sid25 = re.search(r"#/space/([^?]+)", pg.url).group(1)
         role("Moderator")
@@ -2095,7 +2096,8 @@ def run():
         a0, a1 = links.nth(0).bounding_box(), links.nth(1).bounding_box()
         assert a1["x"] - (a0["x"] + a0["width"]) >= 20, (a0, a1)          # nav links 1.5rem apart
         t0, t1 = pg.locator(".tabs .tab").nth(0).bounding_box(), pg.locator(".tabs .tab").nth(1).bounding_box()
-        assert t1["x"] - (t0["x"] + t0["width"]) >= 8, (t0, t1)
+        assert t1["x"] - (t0["x"] + t0["width"]) >= 0, (t0, t1)                 # round 46: Stitch tabs sit side by side,
+        assert float(pg.locator(".tabs .tab").first.evaluate("e => parseFloat(getComputedStyle(e).paddingLeft)")) >= 16   # spaced by padding
         assert pg.locator(".header").bounding_box()["height"] < 80
         pg.set_viewport_size({"width": 960, "height": 800})
         pg.goto(BASE + "/")
@@ -2135,7 +2137,7 @@ def run():
         expect(pg.get_by_text("Offer at least one permission type.")).to_be_visible()
         lic.check()
         pg.get_by_role("button", name="Publish").click()
-        expect(pg.get_by_role("heading", name="Redesign published")).to_be_visible()
+        expect(pg.locator(".banner .notice-title", has_text="Redesign published")).to_be_visible()
         pg.goto(BASE + "/space/s4/upload-redesign")                          # one redesign per space version
         expect(pg.get_by_role("heading", name="You already have a redesign for this space")).to_be_visible()
         pg.goto(BASE + "/space/s4?tab=redesigns")
@@ -2185,7 +2187,7 @@ def run():
         expect(ts.locator(".type-scale li")).to_have_count(7)
         expect(ts.locator("tr[data-style='body'] td").nth(2)).to_contain_text("16px")     # body measured outside the table's small text
         expect(ts.locator("tr[data-style='h1'] td").nth(2)).to_contain_text("32px")
-        expect(ts.locator(".type-family")).to_have_count(1)                                 # grayscale: one system font
+        expect(ts.locator(".type-family")).to_have_count(2)                                 # grayscale: system font + JetBrains Mono for tabs and buttons (round 46)
         pg.locator(".sb-theme select").select_option("monograph")
         expect(ts.locator(".type-family")).to_have_count(3)
         expect(ts.locator(".type-family", has_text="JetBrains Mono")).to_contain_text("Tab")
@@ -2211,7 +2213,7 @@ def run():
         expect(tabs_item.locator(".tab-num")).to_have_count(0)
         expect(tabs_item.get_by_role("tab", name=re.compile("Connected spaces"))).to_have_count(0)
         ban = pg.locator(".sb-item", has=pg.locator("h3", has_text=re.compile("^Confirmation banner$")))
-        expect(ban.locator(".banner-head .banner-link")).to_have_text("View portfolio →")
+        expect(ban.locator(".banner .banner-link")).to_have_text("View portfolio →")
         expect(ban.get_by_role("button", name="Dismiss")).to_have_text("")          # × only
         expect(pg.locator(".sb-item .record-link")).to_have_count(0)
         expect(pg.locator(".sb-item .map-card")).not_to_contain_text("View record")
@@ -2283,13 +2285,39 @@ def run():
         expect(pag.get_by_role("button", name="2")).to_have_attribute("aria-current", "page")
         expect(pag).to_contain_text("Showing 13–24 of 216 spaces")
         expect(st.locator(".badge .badge-dot")).to_have_count(2)
-        cf = pg.locator("section[data-screen-label='Stitch conflicts']")
+        cf = pg.locator("section[data-screen-label='Stitch decisions']")
         expect(cf.locator("article.sb-item")).to_have_count(5)
-        for h in ["1. Tabs", "2. Button labels", "3. Field labels", "4. Confirmation banner", "5. Wording"]:
+        for h in ["1. Tabs: Stitch, without numbers", "2. Button labels: Stitch", "3. Field labels: kept ours", "4. Confirmation banner: Stitch", "5. Wording: in between, sentence case"]:
             expect(cf.get_by_role("heading", name=h)).to_be_visible()
         expect(cf.locator(".cmp-col")).to_have_count(10)
         pg.goto(BASE + "/")
         step("round 45: Stitch components in the sandbox (buttons, fields, switches, combobox, tags, uploads, alerts, dialogs, pagination) and 5 conflicts side by side")
+
+        # round 46: Sam's picks from the Stitch library
+        pg.goto(BASE.replace("#", "") + "sandbox.html")
+        st = pg.locator("section[data-screen-label='Stitch library']")
+        expect(st.get_by_role("search")).to_have_count(0)                                  # no search-with-a-button
+        btn = pg.locator(".sb-item .btn-primary").first
+        assert btn.evaluate("e => getComputedStyle(e).textTransform") == "uppercase"
+        assert "JetBrains Mono" in btn.evaluate("e => getComputedStyle(e).fontFamily")
+        pg.goto(BASE + "/space/s2")
+        tab = pg.locator(".tabs .tab").first
+        assert tab.evaluate("e => getComputedStyle(e).textTransform") == "uppercase"
+        expect(pg.locator(".tabs .tab-num")).to_have_count(0)
+        assert pg.locator(".tabs .tab[aria-selected=true]").evaluate("e => getComputedStyle(e).backgroundColor") != "rgba(0, 0, 0, 0)"   # filled selected tab
+        expect(pg.locator(".space-head .space-ref")).to_have_text("SP-0102")
+        expect(pg.locator(".space-head .badge", has_text="Contest open").locator(".badge-dot")).to_have_count(1)
+        role("Moderator")
+        pg.goto(BASE + "/moderation")
+        expect(pg.locator("table .space-ref").first).to_have_text(re.compile(r"^SP-\d{4}$"))
+        expect(pg.locator(".badge", has_text="Pending").locator(".badge-dot")).to_have_count(0)   # no pending badge in the table itself
+        pg.goto(BASE + "/space/s9")
+        expect(pg.locator(".space-head .badge", has_text="Pending").locator(".badge-dot")).to_have_count(1)
+        role("Community member")
+        pg.goto(BASE + "/profile")
+        expect(pg.get_by_role("button", name="Delete account")).to_have_class(re.compile("btn-danger"))
+        pg.goto(BASE + "/")
+        step("round 46: Stitch tabs (no numbers) and button labels everywhere, success alert as banner, danger buttons, dot badges, space references, wording")
 
         # every route loads for every role without errors
         routes = ["/", "/browse", "/space/s1", "/space/s1?tab=library", "/space/s1?tab=diagram", "/space/new", "/item/r1", "/item/m1", "/checkout?item=r4&rights=licence",

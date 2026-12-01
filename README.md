@@ -200,6 +200,19 @@ been added. Use it to click through long forms quickly in the demo.
   timeline), on the contest page and on the space page.
 - **Map pins** are plain: solid for approved spaces, dashed and hollow for
   pending ones. Space cards show votes, redesigns and photos.
+- **Round 46.** Sam's picks from the Stitch library (Dec 1). Tabs and buttons
+  in every theme use the Stitch type: JetBrains Mono capitals, tabs side by
+  side with a filled, underlined selected tab and no numbers. The
+  confirmation banner is the Stitch success alert (icon tile, bold title,
+  View … →, ×). Field labels stay as they were. Wording is "precise, with
+  references": sentence case, exact architecture words, and a short
+  reference per space (SP-0102) in the space header, the review list and
+  the review page; "Survey submitted. … (SP-0218) is waiting for review by
+  moderators"; "Approved: 3 of 3 reviewers said yes." Danger buttons on
+  Delete account, Report is correct: take down, and Decline and move; dot
+  badges on Pending and open contests. The search-with-a-button field was
+  dropped (search filters as you type). The sandbox's Decide section now
+  records the five decisions.
 - **Round 45.** Sam's Stitch component library ("Architectural Component
   Library & Interactive States") added to the sandbox as real components in
   plain reSPACE wording (src/components/library.jsx, styles/library.css):

@@ -25,7 +25,7 @@ import { CONTEST_CARD_VARIANTS, Consensus, ContestBox, ContestCard, MaterialLog,
 import { LANDING_VARIANTS } from './pages/Public.jsx';
 import { Badge, Banner, Button, Choice, Empty, FileDrop, FormActions, Icon, ImageBox, Input, Modal, Select, StatusBadges, Steps, TabPanel, Tabs, Tally } from './components/ui.jsx';
 import { NotesBridge, WinnerBanner } from './components/Shell.jsx';
-import { Alert, CheckLine, Combobox, CountedTextarea, FileQueue, NumberStepper, Pagination, SearchAction, StateInput, TagInput, Toggle, UploadProgress } from './components/library.jsx';
+import { Alert, CheckLine, Combobox, CountedTextarea, FileQueue, NumberStepper, Pagination, StateInput, TagInput, Toggle, UploadProgress } from './components/library.jsx';
 import { TypeSystem } from './components/TypeSystem.jsx';
 import { DEFAULTS, THEMES, resetChoices, setChoice, useChoices } from './design/choices.js';
 
@@ -129,7 +129,7 @@ function SandboxStitch() {
     <section className="stack-lg" data-screen-label="Stitch library">
       <div className="stack-sm">
         <h2>From the Stitch library (New)</h2>
-        <p className="prose small">Components and states from Sam’s Stitch file that the prototype didn’t have yet, built as real components in reSPACE’s own words. They follow the theme picked at the top; Monograph is closest to the Stitch look. Where Stitch disagrees with an earlier decision, the two versions are side by side in the next section.</p>
+        <p className="prose small">Components and states from Sam’s Stitch file, kept in the library (Dec 1). They follow the theme picked at the top. In the app so far: danger buttons for deleting an account, taking down a listing and declining-and-moving; dot badges on Pending and open contests; the success alert as the confirmation banner. Tabs and buttons everywhere use the Stitch type: mono capitals, no numbers.</p>
       </div>
       <Item name="Buttons: sizes, danger and loading (New)" note="Small, standard and large; a danger button for actions that remove something; a loading state that keeps the label and shows a spinner.">
         <div className="stack">
@@ -137,12 +137,11 @@ function SandboxStitch() {
           <div className="row"><Button variant="danger">Take down listing</Button><Button variant="danger" disabled>Take down listing</Button><Button variant="primary" loading>Submitting…</Button><Button loading>Exporting…</Button></div>
         </div>
       </Item>
-      <Item name="Field states (New)" note="Filled and checked, error with its message, locked; a search with its action inside the field; a number stepper; a textarea with a character count.">
+      <Item name="Field states (New)" note="Filled and checked, error with its message, locked; a number stepper; a textarea with a character count. (Search stays as it is: it filters as you type, with no button.)">
         <div className="sb-cols-3">
           <StateInput label="Space name" defaultValue="Jawahar Kala Kendra, south yard" valid hint="Matches a place on the map." />
           <StateInput label="Coordinates" defaultValue="26.9124, 75.8" error="Enter latitude and longitude, e.g. 26.9124, 75.8073." />
           <StateInput label="District" defaultValue="Walled City" locked hint="Set by the map; can’t be changed here." />
-          <SearchAction label="Search spaces" placeholder="Name, area or lat, lon" hint="Searches all 17 documented spaces." />
           <NumberStepper label="Surface area" unit="m²" value={area} onChange={setArea} step={0.5} decimals={2} hint="Measured from the drawn area." />
           <CountedTextarea label="Field notes" max={500} value={notes} onChange={setNotes} rows={3} />
         </div>
@@ -224,8 +223,8 @@ function Compare({ name, note, current, stitch }) {
     <article className="sb-item" data-screen-label={`Decide: ${name}`}>
       <div className="stack-xs"><h3>{name}</h3><p className="small muted prose">{note}</p></div>
       <div className="cmp-grid">
-        <div className="cmp-col"><span className="cmp-head">Now in the prototype</span>{current}</div>
-        <div className="cmp-col"><span className="cmp-head">Stitch library</span>{stitch}</div>
+        <div className="cmp-col"><span className="cmp-head">Now in the app</span>{current}</div>
+        <div className="cmp-col"><span className="cmp-head">Not used</span>{stitch}</div>
       </div>
     </article>
   );
@@ -234,26 +233,26 @@ function Compare({ name, note, current, stitch }) {
 function SandboxStitchConflicts() {
   const [tab, setTab] = React.useState('experience');
   return (
-    <section className="stack-lg" data-screen-label="Stitch conflicts">
+    <section className="stack-lg" data-screen-label="Stitch decisions">
       <div className="stack-sm">
-        <h2>Decide: Stitch library vs what we have</h2>
-        <p className="prose small">These parts of the Stitch file contradict something already decided. Pick a side for each; the other goes into the decisions log as replaced. The right-hand column is a sample in the Stitch style, not wired into the app. Compare them in the theme you’ll present in (the picker at the top).</p>
+        <h2>Stitch library: what Sam decided (Dec 1)</h2>
+        <p className="prose small">The five places where Stitch disagreed with what we had. Left: what’s in the app now.</p>
       </div>
-      <Compare name="1. Tabs" note="Today you asked to drop the tab numbers (round 44). Stitch numbers them, “[01] Cad elevation”, in mono capitals with a filled selected tab."
-        current={<><Tabs idBase="cmp-t" tabs={[{ id: 'experience', label: 'Experiences (4)' }, { id: 'library', label: 'Base Library (1)' }, { id: 'redesigns', label: 'Redesigns (0)' }]} active={tab} onChange={setTab} /></>}
-        stitch={<div className="alt-tabs alt-mono" role="presentation">{['[01] Experiences', '[02] Base Library', '[03] Redesigns'].map((t, i) => <span key={t} className={`alt-tab ${i === 0 ? 'is-on' : ''}`}>{t}</span>)}</div>} />
-      <Compare name="2. Button labels" note="Ours are sentence case in the body font. Stitch sets every button in mono capitals and numbers main actions, “[01] Sanction space”."
+      <Compare name="1. Tabs: Stitch, without numbers" note="Mono capitals, a filled selected tab with an underline, in every theme. No “[01]”."
+        current={<Tabs idBase="cmp-t" tabs={[{ id: 'experience', label: 'Experiences (4)' }, { id: 'library', label: 'Base Library (1)' }, { id: 'redesigns', label: 'Redesigns (0)' }]} active={tab} onChange={setTab} />}
+        stitch={<div className="alt-tabs" role="presentation">{['[01] Experiences', '[02] Base Library', '[03] Redesigns'].map((t, i) => <span key={t} className={`alt-tab ${i === 0 ? 'is-on' : ''}`}>{t}</span>)}</div>} />
+      <Compare name="2. Button labels: Stitch" note="Mono capitals on every button, in every theme. Main actions aren’t numbered."
         current={<div className="row"><Button variant="primary">Submit space</Button><Button>Export drawings (.dwg)</Button><Button variant="quiet">Cancel</Button></div>}
-        stitch={<div className="row"><Button variant="primary" className="alt-btn alt-mono">[01] Submit space</Button><Button className="alt-btn alt-mono">Export drawings (.dwg)</Button><Button variant="quiet" className="alt-btn alt-mono">Cancel</Button></div>} />
-      <Compare name="3. Field labels" note="In Grayscale and most themes our labels are sentence case above the field; Monograph already sets them in mono capitals. Stitch uses mono capitals in every case (10px, wide spacing) and adds a field number beside each, “CAD_FIELD_01”."
+        stitch={<div className="row"><Button variant="primary">[01] Submit space</Button><Button>Export drawings (.dwg)</Button><Button variant="quiet">Cancel</Button></div>} />
+      <Compare name="3. Field labels: kept ours" note="Sentence case above the field (Monograph keeps its mono capitals). No field numbers."
         current={<Input label="Name of the space" placeholder="e.g. Steps beside the tea stall" />}
         stitch={<div className="field"><span className="row between"><span className="alt-label">Space name</span><span className="alt-label">Field 01</span></span><input className="input" placeholder="e.g. Steps beside the tea stall" aria-label="Space name (Stitch sample)" /></div>} />
-      <Compare name="4. Confirmation banner" note="Ours is the light-blue banner (round 44: title, View … →, ×). Stitch has no colour except red for errors: a grey hairline box with an icon tile."
+      <Compare name="4. Confirmation banner: Stitch" note="The success alert replaces the light-blue banner: icon tile, bold title, text, “View … →”, ×."
         current={<Banner banner={{ title: 'Redesign published', text: 'It shows on this space and in your portfolio.', links: [['/portfolio', 'View portfolio']] }} onClose={() => {}} />}
-        stitch={<Alert kind="success" title="Redesign published." link={['/portfolio', 'View portfolio']} onClose={() => {}}>It shows on this space and in your portfolio.</Alert>} />
-      <Compare name="5. Wording" note="The Stitch file writes like a planning office: codes, capitals and jargon. reSPACE writes for residents in plain words. The new components above use plain words; this only decides labels and messages."
-        current={<div className="stack-sm small"><p><span className="bold">Space submitted.</span> Courtyard passage is waiting for review by moderators.</p><p>Approve this space?</p><p>3 yes votes approve it.</p></div>}
-        stitch={<div className="stack-sm small alt-mono"><p>CADASTRAL_NOTIFICATION: Survey docket #SVR-0184 registered for municipal review.</p><p>Approve architectural sanction?</p><p>Adjudication status: unanimous (8/8 votes)</p></div>} />
+        stitch={<div className="alert banner-old" role="presentation"><div className="banner-head"><h2>Redesign published</h2><span className="banner-link">View portfolio →</span></div><p>It shows on this space and in your portfolio.</p></div>} />
+      <Compare name="5. Wording: in between, sentence case" note="Plain sentences, precise architecture words where they’re exact (survey, plan, section, threshold), and short references on records (SP-0102). No codes, underscores or capitals in running text."
+        current={<div className="stack-sm small"><p><span className="bold">Survey submitted.</span> Courtyard passage (SP-0218) is waiting for review by moderators.</p><p>SP-0109 · approve this space for the register?</p><p>Approved: 3 of 3 reviewers said yes.</p></div>}
+        stitch={<div className="stack-sm small"><p className="muted">Before (plain): Space submitted. It shows as Pending until moderators confirm it qualifies.</p><p className="muted">Stitch (rejected): CADASTRAL_NOTIFICATION: Survey docket #SVR-0184 registered for municipal review.</p></div>} />
     </section>
   );
 }
