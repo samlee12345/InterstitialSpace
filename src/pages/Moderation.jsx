@@ -337,7 +337,7 @@ export function ModerationReview() {
             <div className="review-photos">
               {space.photos.slice(0, 4).map((p, i) => <ImageBox key={p.id} src={p.src} alt={p.alt} label={i === 3 && extra > 0 ? `+${extra} more` : `Photo ${i + 1}`} />)}
             </div>
-            <p className="small muted">{space.photos.length} photos. <Link to={`/space/${space.id}`}>See all on the space page</Link></p>
+            <p className="small muted">{space.photos.length} photos. <Link className="link-arrow" to={`/space/${space.id}`}>See all on the space page <span aria-hidden="true">→</span></Link></p>
           </section>
 
           <section className="card stack-sm" aria-labelledby="loc-h">

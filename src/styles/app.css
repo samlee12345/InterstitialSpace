@@ -912,3 +912,16 @@ body.demo-open .demo-tray { right: calc(var(--width-demo-drawer) + var(--space-3
 
 /* Round 46: space reference numbers */
 .space-ref { font-family: var(--font-label); font-size: 0.875em; letter-spacing: 0.02em; }
+
+/* Round 47 */
+.menu-progress { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-2) var(--space-3); margin: var(--space-2) 0; border: var(--border-thin) solid var(--color-border); border-radius: var(--radius-sm); text-decoration: none; color: inherit; }
+.menu-progress:hover { background: var(--color-sunken); }
+
+.search-row { display: flex; gap: var(--space-2); align-items: stretch; }
+.search-row .input-search { flex: 1; min-width: 0; }
+.search-row .btn-icon { flex: none; height: auto; min-height: var(--height-control); }
+.link-arrow { white-space: nowrap; }
+/* The co-op band: title, text and links centred on one line */
+.coop-band { align-items: center; }
+/* How it works: titles stay on one line, shrinking to fit the card */
+.steps-row h3 { white-space: nowrap; min-height: 0; overflow: hidden; text-overflow: ellipsis; }

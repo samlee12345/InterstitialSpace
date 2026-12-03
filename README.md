@@ -200,6 +200,16 @@ been added. Use it to click through long forms quickly in the demo.
   timeline), on the contest page and on the space page.
 - **Map pins** are plain: solid for approved spaces, dashed and hollow for
   pending ones. Space cards show votes, redesigns and photos.
+- **Round 47.** Sam's landing notes. The map was blank on the live site because
+  OpenStreetMap's tile server refused it; maps now load CARTO's light
+  basemap (OpenStreetMap data, credited) and fall back to OpenStreetMap's
+  tiles if CARTO fails. The "Moderator 38/50" header link moved into the
+  account menu as a progress block. The unread count is a small square.
+  Use my location sits beside the search field. How a space gets better
+  keeps each title on one line (all four shrink together only if needed).
+  The co-op band is centred vertically. Standalone links (See all spaces,
+  How the co-op decides, Terms of Use, See all in Browse, See all on the
+  space page) end with →.
 - **Round 46.** Sam's picks from the Stitch library (Dec 1). Tabs and buttons
   in every theme use the Stitch type: JetBrains Mono capitals, tabs side by
   side with a filled, underlined selected tab and no numbers. The

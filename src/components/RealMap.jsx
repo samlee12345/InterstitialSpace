@@ -1,4 +1,4 @@
-// A real map (round 21): Leaflet with OpenStreetMap tiles, shown in greyscale (CSS) to fit the prototype.
+// A real map (round 21): Leaflet with OpenStreetMap data (CARTO tiles since round 47), shown in greyscale (CSS) to fit the prototype.
 // It keeps the old placeholder map's props, so the landing page, Browse and the
 // contest space picker work unchanged. Pins are still our own buttons and links,
 // drawn over the map at each space's real coordinates, so they keep their names,
@@ -7,8 +7,27 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import L from 'leaflet';
 
-const TILES = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
-const ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors';
+// Round 47: OpenStreetMap's own tile server started refusing the live site, so the map was
+// blank. CARTO's light basemap (OpenStreetMap data, free with credit) is now first; if its
+// tiles fail, the map switches to OpenStreetMap's tiles.
+const OSM_CREDIT = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors';
+const TILE_SOURCES = [
+  { url: 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', subdomains: 'abcd', attribution: `${OSM_CREDIT} &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener noreferrer">CARTO</a>` },
+  { url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', subdomains: 'abc', attribution: OSM_CREDIT },
+];
+// Adds the first tile source; after a few failed tiles with none loaded, swaps to the next.
+function addTiles(m, extra = {}, i = 0) {
+  const src = TILE_SOURCES[i];
+  const layer = L.tileLayer(src.url, { attribution: src.attribution, subdomains: src.subdomains, maxZoom: 19, ...extra }).addTo(m);
+  let ok = 0;
+  let bad = 0;
+  layer.on('tileload', () => { ok += 1; });
+  layer.on('tileerror', () => {
+    bad += 1;
+    if (!ok && bad >= 3 && i + 1 < TILE_SOURCES.length) { m.removeLayer(layer); addTiles(m, extra, i + 1); }
+  });
+  return layer;
+}
 const FOCUS_ZOOM = 17; // a selected space: street level
 const NUDGE_PX = 20; // pins closer than this (including their larger tap area) are nudged apart
 
@@ -27,7 +46,7 @@ export function MapBox({ spaces, area, hiddenIds = [], activeId, selectedId, onH
   // Create the map once.
   useLayoutEffect(() => {
     const m = L.map(el.current, { zoomControl: false, scrollWheelZoom: false, attributionControl: true });
-    L.tileLayer(TILES, { attribution: ATTRIBUTION, maxZoom: 19 }).addTo(m);
+    addTiles(m);
     L.control.zoom({ position: 'bottomright' }).addTo(m);
     m.attributionControl.setPrefix(false);
     if (extent.length) m.fitBounds(boundsOf(extent), { padding: [40, 40] });
@@ -122,7 +141,7 @@ export function AreaBaseMap({ center, metresAcross }) {
       zoomControl: false, attributionControl: true, dragging: false, scrollWheelZoom: false, doubleClickZoom: false,
       boxZoom: false, keyboard: false, touchZoom: false, zoomSnap: 0, inertia: false,
     });
-    L.tileLayer(TILES, { attribution: ATTRIBUTION, maxZoom: 19, maxNativeZoom: 19 }).addTo(m);
+    addTiles(m, { maxNativeZoom: 19 });
     m.attributionControl.setPrefix(false);
     map.current = m;
     fit();

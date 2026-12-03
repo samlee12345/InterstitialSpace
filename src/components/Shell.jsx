@@ -56,7 +56,7 @@ function NotificationsMenu() {
   const mine = state.notifications.filter((n) => n.to === user.id);
   const unread = mine.filter((n) => !n.read).length;
   return (
-    <Dropdown label={<><Icon name="bell" /><span className="visually-hidden">Notifications</span>{unread > 0 && <span className="dot">{unread}<span className="visually-hidden"> unread</span></span>}</>}>
+    <Dropdown label={<><Icon name="bell" /><span className="visually-hidden">Notifications</span>{unread > 0 && <span className="dot count-badge">{unread}<span className="visually-hidden"> unread</span></span>}</>}>
       {mine.length === 0 && <p className="small muted">Nothing yet.</p>}
       <ul className="list small">
         {mine.slice(0, 5).map((n) => (
@@ -116,6 +116,14 @@ function AccountMenu() {
         {user.paid && <Badge>Paid</Badge>}
         <span className="xs muted">{user.role === 'architect' ? 'Architect account' : user.paid ? 'Paid account' : 'Community account'}</span>
       </div>
+      {/* Round 47: progress to moderator level lives here, not in the header. */}
+      {d.isArchitect && !d.canApprove && (
+        <Link to="/moderation" className="menu-progress">
+          <span className="row between"><span className="small bold">Moderator level</span><span className="xs muted">{fmtPoints(Math.min(lifetimePoints(user), MODERATOR_POINTS))} of {MODERATOR_POINTS} points</span></span>
+          <span className="level-bar" aria-hidden="true"><span style={{ width: `${Math.min(100, (lifetimePoints(user) / MODERATOR_POINTS) * 100)}%` }} /></span>
+          <span className="xs">See how to get there <span aria-hidden="true">→</span></span>
+        </Link>
+      )}
       <nav className="menu-links" aria-label="Your account">
         {roleLinks(d).map(([to, label]) => {
           // Contests waiting on your judgement show on Contributions.
@@ -172,12 +180,6 @@ function Header() {
               <Link to="/moderation" className="header-link approvals-chip" title={`Review ${REVIEW_QUOTA} spaces a year to keep your moderator status`}>
                 Approvals <span className="approvals-count">{Math.min(user.reviewsThisYear || 0, REVIEW_QUOTA)}/{REVIEW_QUOTA}</span>
                 <span className="visually-hidden"> reviews this year</span>
-              </Link>
-            )}
-            {isArchitect && !canApprove && (
-              <Link to="/moderation" className="header-link approvals-chip mod-chip" title={`Architects reach moderator level at ${MODERATOR_POINTS} points`}>
-                Moderator <span className="approvals-count">{fmtPoints(Math.min(lifetimePoints(user), MODERATOR_POINTS))}/{MODERATOR_POINTS}</span>
-                <span className="visually-hidden"> points</span>
               </Link>
             )}
             <NotificationsMenu />

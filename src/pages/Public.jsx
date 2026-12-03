@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { useDemo } from '../state/DemoContext.jsx';
 import { Button, Choice, DemoOnly, Empty, FormActions, Icon, ImageBox, Input, Modal, Page, Select } from '../components/ui.jsx';
@@ -17,10 +17,31 @@ export function HowItWorks() {
     ['Architects redesign it', 'Architects propose redesigns for documented spaces and sell them. They keep 80% of each sale and their copyright.'],
     ['Co-hosts fund the change', 'A local authority, NGO, owner or residents’ group funds a contest prize, judges the entries and buys the winning design.'],
   ];
+  // Round 47: each title stays on one line. If the widest doesn't fit its card, all four shrink
+  // together just enough (never below 12px); otherwise they keep the theme's size.
+  const list = useRef(null);
+  useLayoutEffect(() => {
+    const ol = list.current;
+    if (!ol) return undefined;
+    const fit = () => {
+      const hs = [...ol.querySelectorAll('h3')];
+      hs.forEach((h) => { h.style.fontSize = ''; });
+      const base = parseFloat(getComputedStyle(hs[0]).fontSize);
+      const k = Math.min(1, ...hs.map((h) => h.clientWidth / Math.max(1, h.scrollWidth)));
+      if (k < 1) hs.forEach((h) => { h.style.fontSize = `${Math.max(12, Math.floor(base * k * 10) / 10)}px`; });
+    };
+    fit();
+    document.fonts?.ready.then(fit);
+    const ro = new ResizeObserver(fit);
+    ro.observe(ol);
+    const mo = new MutationObserver(fit);
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    return () => { ro.disconnect(); mo.disconnect(); };
+  }, []);
   return (
     <section className="stack" aria-labelledby="how-heading">
       <h2 id="how-heading">How a space gets better</h2>
-      <ol className="steps-row">
+      <ol className="steps-row" ref={list}>
         {steps.map(([title, text], i) => (
           <li key={title}>
             <span className="step-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
@@ -79,7 +100,7 @@ function CoopBand() {
     <section className="coop-band" aria-labelledby="coop-heading">
       <h2 id="coop-heading">Owned by the people who use it</h2>
       <p className="small">Every account is a member of the co-op with one vote on how it runs. Any surplus at the end of the year goes back to members by the points they earned. If the platform ever closes, contributors keep their work.</p>
-      <div className="row small"><Link to="/co-op">How the co-op decides</Link><Link to="/terms">Terms of Use</Link></div>
+      <div className="row small"><Link className="link-arrow" to="/co-op">How the co-op decides <span aria-hidden="true">→</span></Link><Link className="link-arrow" to="/terms">Terms of Use <span aria-hidden="true">→</span></Link></div>
     </section>
   );
 }
@@ -96,7 +117,7 @@ function RecentlyDocumented() {
     <section className="stack" aria-labelledby="recent-heading">
       <div className="row between">
         <h2 id="recent-heading">Recently documented</h2>
-        <Link to="/browse">See all spaces</Link>
+        <Link className="link-arrow" to="/browse">See all spaces <span aria-hidden="true">→</span></Link>
       </div>
       <div className="grid grid-3">{visibleSpaces.slice(0, 3).map((s) => <SpaceCard key={s.id} space={s} />)}</div>
     </section>
@@ -283,7 +304,7 @@ function MapLanding() {
                 );
               })}
             </ul>
-            {results.length > 5 && <Link className="small" to="/browse">See all {results.length} in Browse</Link>}
+            {results.length > 5 && <Link className="small link-arrow" to="/browse">See all {results.length} in Browse <span aria-hidden="true">→</span></Link>}
             <span className="small">Not the one you’re looking for? <button type="button" className="link-btn" onClick={() => addPlace('')}>Document a new space</button></span>
           </>
         ) : (
@@ -301,9 +322,12 @@ function MapLanding() {
       <p className="small">A map of everyday in-between spaces in Jaipur, documented by the people who use them. Architects propose redesigns, and the platform is a co-op owned by its members.</p>
       <form onSubmit={(e) => { e.preventDefault(); if (results.length === 1) select(results[0]); }}>
         <label htmlFor="map-q" className="small bold">Search for a space</label>
-        <input id="map-q" className="input input-search" type="search" value={q} onChange={(e) => { setQ(e.target.value); if (selectedId) setSelectedId(null); }} placeholder="Search location or lat, lon" autoComplete="off" />
+        {/* Round 47: Use my location sits on the same line as the search field. */}
+        <div className="search-row">
+          <input id="map-q" className="input input-search" type="search" value={q} onChange={(e) => { setQ(e.target.value); if (selectedId) setSelectedId(null); }} placeholder="Search location or lat, lon" autoComplete="off" />
+          <Button className="btn-icon" onClick={locateMe} aria-label="Use my location" title="Use my location"><Icon name="locate" /></Button>
+        </div>
       </form>
-      <div><Button className="btn-icon" onClick={locateMe} aria-label="Use my location" title="Use my location"><Icon name="locate" /></Button></div>
       {below}
     </>
   );

@@ -12,6 +12,7 @@ def run():
         # Map tiles come from OpenStreetMap; serve a blank tile so tests run offline and stay deterministic.
         blank_png = bytes.fromhex("89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000d4944415478da63f8ffff3f0005fe02fea7d6a4c50000000049454e44ae426082")
         pg.route("**/tile.openstreetmap.org/**", lambda route: route.fulfill(status=200, content_type="image/png", body=blank_png))
+        pg.route("**/*.basemaps.cartocdn.com/**", lambda route: route.fulfill(status=200, content_type="image/png", body=blank_png))   # round 47: CARTO tiles
         pg.on("pageerror", lambda e: errors.append(f"pageerror: {e} @ {pg.url} :: {(e.stack or '')[:300]}"))
         pg.on("console", lambda m: errors.append(f"console: {m.text}") if m.type == "error" else None)
         pg.set_default_timeout(6000)
@@ -1106,9 +1107,11 @@ def run():
         expect(pg.get_by_role("heading", name="Waiting for review")).to_be_visible()
         expect(pg.get_by_text("6 of 10 reviews this year")).to_be_visible()
         role("Architect")                                                     # round 42: 38 points, below moderator level
-        chip = pg.locator(".approvals-chip")
-        expect(chip).to_contain_text("Moderator 38/50")
-        chip.click()
+        expect(pg.locator(".approvals-chip")).to_have_count(0)               # round 47: progress moved into the account menu
+        pg.get_by_role("button", name=re.compile("^Architect A")).click()
+        prog = pg.locator(".menu-progress")
+        expect(prog).to_contain_text("38 of 50 points")
+        prog.click()
         expect(pg.get_by_role("heading", name="Moderators approve new spaces")).to_be_visible()
         expect(pg.get_by_text("38 of 50 points to moderator level")).to_be_visible()
         expect(pg.locator("table")).to_have_count(0)
@@ -1528,7 +1531,7 @@ def run():
         assert len(boxes) >= 8 and len({(round(b["x"]), round(b["y"])) for b in boxes}) == len(boxes), boxes
         expect(pg.locator(".header .brand")).to_have_text("reSPACE")
         assert "reSPACE" in pg.title()
-        for loc in [pg.locator(".header .approvals-chip"), pg.locator(".header .menu-wrap > button").first, pg.locator(".header .menu-wrap > button").last]:
+        for loc in [pg.locator(".header .menu-wrap > button").first, pg.locator(".header .menu-wrap > button").last]:
             cls = loc.get_attribute("class")
             assert "header-link" in cls and "btn" not in cls.split(), cls
             assert loc.evaluate("e => getComputedStyle(e).borderTopWidth") == "0px"
@@ -2318,6 +2321,22 @@ def run():
         expect(pg.get_by_role("button", name="Delete account")).to_have_class(re.compile("btn-danger"))
         pg.goto(BASE + "/")
         step("round 46: Stitch tabs (no numbers) and button labels everywhere, success alert as banner, danger buttons, dot badges, space references, wording")
+
+        # round 47: Sam's landing notes
+        role("Architect")
+        pg.goto(BASE + "/")
+        expect(pg.locator(".approvals-chip")).to_have_count(0)
+        cnt = pg.locator(".count-badge")
+        expect(cnt).to_be_visible()
+        assert cnt.evaluate("e => parseFloat(getComputedStyle(e).borderTopLeftRadius)") <= 2       # small square
+        q, loc = pg.locator("#map-q").bounding_box(), pg.get_by_role("button", name="Use my location").bounding_box()
+        assert abs(q["y"] - loc["y"]) < 2 and loc["x"] > q["x"] + q["width"], (q, loc)          # same line, to the right
+        for h in pg.locator(".steps-row h3").all():
+            assert h.evaluate("e => e.scrollWidth <= e.clientWidth + 1 && e.getClientRects().length === 1"), h.text_content()
+        assert pg.locator(".coop-band").evaluate("e => getComputedStyle(e).alignItems") == "center"
+        expect(pg.get_by_role("link", name="See all spaces")).to_contain_text("→")
+        expect(pg.locator(".leaflet-tile-pane").first).to_be_attached()                          # map tiles layer present
+        step("round 47: moderator progress in the account menu, square unread count, locate beside search, one-line step titles, co-op centred, arrow links, CARTO map tiles")
 
         # every route loads for every role without errors
         routes = ["/", "/browse", "/space/s1", "/space/s1?tab=library", "/space/s1?tab=diagram", "/space/new", "/item/r1", "/item/m1", "/checkout?item=r4&rights=licence",
