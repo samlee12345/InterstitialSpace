@@ -1591,7 +1591,7 @@ def run():
             expect(pg.locator(".map-search")).to_contain_text("No space called “Jawahar” yet.")
             pg.locator(".map-search").get_by_role("button", name="Add this place").click()
             expect(pg).to_have_url(re.compile("#/space/new"))
-            pg.get_by_role("button", name=re.compile("Use the Jawahar Kala Kendra photo")).click()
+            (pg.locator(".demo-pill").click() if pg.locator(".demo-drawer").count() == 0 else None); pg.locator(".demo-page-actions").get_by_role("button", name=re.compile("Use the Jawahar Kala Kendra photo")).click()   # round 51: in Demo controls
             expect(pg.locator(".photo-tile img")).to_have_attribute("src", re.compile("jkk-kund-steps"))
             expect(pg.get_by_text("at Jawahar Kala Kendra, JLN Marg")).to_be_visible()
             pg.get_by_role("button", name="Continue").click()
@@ -1857,7 +1857,7 @@ def run():
         expect(pg.locator("#hosted .badge-accent", has_text="Ready to judge").first).to_be_visible()
         role("Community member")
         pg.goto(BASE + "/space/new")
-        pg.get_by_role("button", name=re.compile("Use the Jawahar Kala Kendra photo")).click()
+        pg.locator(".demo-pill").click() if pg.locator(".demo-drawer").count() == 0 else None; pg.locator(".demo-page-actions").get_by_role("button", name=re.compile("Use the Jawahar Kala Kendra photo")).click(); pg.locator(".demo-drawer").get_by_role("button", name="Close", exact=True).click()   # round 51: in Demo controls
         pg.get_by_role("button", name="Continue").click()
         pg.get_by_role("button", name=re.compile(r"^1\. ")).click()
         pg.get_by_label("How does it relate to your space?").select_option("child")
@@ -1907,7 +1907,7 @@ def run():
         pg.locator(".space-head").get_by_role("link", name="Upload redesign").click()
         expect(pg).to_have_url(re.compile("#/architects"))   # only architects upload: verify first
         pg.goto(BASE + "/space/new")
-        pg.get_by_role("button", name=re.compile("Use the Jawahar Kala Kendra photo")).click()
+        pg.locator(".demo-pill").click() if pg.locator(".demo-drawer").count() == 0 else None; pg.locator(".demo-page-actions").get_by_role("button", name=re.compile("Use the Jawahar Kala Kendra photo")).click(); pg.locator(".demo-drawer").get_by_role("button", name="Close", exact=True).click()   # round 51: in Demo controls
         pg.get_by_role("button", name="Continue").click()
         pg.get_by_role("button", name=re.compile(r"^\d+\. Shaded gallery")).click()
         expect(pg.locator(".map-popover img")).to_have_attribute("src", re.compile("passage-into-court"))
@@ -2378,6 +2378,20 @@ def run():
         expect(sub).to_contain_text("One concept sheet")
         expect(pg.locator(".rounds")).to_contain_text("with a bill of quantities")
         step("round 50: competition brief requires a bill of quantities with full proposals; judges see it")
+
+        # round 51: "Use the Jawahar Kala Kendra photo" lives in Demo controls, not on the page
+        role("Community member")
+        pg.goto(BASE + "/space/new")
+        expect(pg.locator("main").get_by_role("button", name=re.compile("Jawahar Kala Kendra photo"))).to_have_count(0)
+        if pg.locator(".demo-drawer").count() == 0: pg.locator(".demo-pill").click()
+        onpage = pg.locator(".demo-page-actions")
+        expect(onpage.get_by_role("heading", name="On this page")).to_be_visible()
+        onpage.get_by_role("button", name=re.compile("Use the Jawahar Kala Kendra photo")).click()
+        expect(pg.locator(".photo-tile img")).to_have_attribute("src", re.compile("jkk-kund-steps"))
+        expect(pg.locator(".demo-page-actions")).to_have_count(0)                              # gone once the photo is in
+        pg.goto(BASE + "/browse")
+        expect(pg.locator(".demo-page-actions")).to_have_count(0)
+        step("round 51: the Jawahar Kala Kendra photo shortcut moved from the page to Demo controls › On this page")
 
         # every route loads for every role without errors
         routes = ["/", "/browse", "/space/s1", "/space/s1?tab=library", "/space/s1?tab=diagram", "/space/new", "/item/r1", "/item/m1", "/checkout?item=r4&rights=licence",

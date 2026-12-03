@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { celebrate } from '../components/Confetti.jsx';
 import { useDemo } from '../state/DemoContext.jsx';
 import { JKK_FIELDS, JKK_PHOTO, JKK_POINT, JKK_SHAPE } from '../demo/jkk.js';
+import { usePageDemoAction } from '../demo/pageActions.js';
 import { Badge, Button, FormActions, Icon, ImageBox, Input, Modal, Page, RoleGate, Select, Steps } from '../components/ui.jsx';
 import { coverPhoto, typeLabel } from '../components/domain.jsx';
 import { useChoices } from '../design/choices.js';
@@ -170,6 +171,8 @@ const Req = () => (<><span className="req" aria-hidden="true"> *</span><span cla
 function PhotoPicker({ photos, setPhotos, geotag, point, error, compact, onJkk }) {
   const add = () => setPhotos([...photos, `ph-${Date.now()}-${photos.length}`]);
   const addJkk = () => { if (!photos.includes(JKK_PHOTO.id)) setPhotos([JKK_PHOTO.id, ...photos]); onJkk?.(); };
+  // Round 51: offered in Demo controls › On this page, not on the page.
+  usePageDemoAction('jkk-photo', !compact && !photos.includes(JKK_PHOTO.id) ? { label: 'Use the Jawahar Kala Kendra photo', run: addJkk } : null);
   return (
     <div className="stack">
       {!compact && <p className="note small">Tip: include a person in the frame. It gives the AI a sense of scale for the spatial diagram. 3D scans: in the mobile app you’ll be able to scan the space with your phone and add it here.</p>}
@@ -189,13 +192,6 @@ function PhotoPicker({ photos, setPhotos, geotag, point, error, compact, onJkk }
           {!compact && <span className="xs muted">From your library</span>}
         </button>
       </div>
-      {!compact && !photos.includes(JKK_PHOTO.id) && (
-        <div>
-          <button type="button" className="demo-btn demo-btn-inline" onClick={addJkk}>
-            <span className="demo-btn-tag" aria-hidden="true">Demo</span> Use the Jawahar Kala Kendra photo
-          </button>
-        </div>
-      )}
       {!compact && photos.length > 0 && (geotag ? (
         <p className="small" role="status">Location found in your photos: taken {point.label} ({point.lat.toFixed(4)}, {point.lng.toFixed(4)}).</p>
       ) : (

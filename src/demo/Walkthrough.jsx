@@ -100,7 +100,7 @@ export function Walkthrough({ close }) {
   // Round 26: "Switch to … user" changes role and goes to the landing page; the tip says
   // where to go from there, so the demo is clicked through like a real visit.
   const TIPS = {
-    document: 'From the map: search “Jawahar” (nothing there yet), then “Add this place”. Photos: “Demo · Use the Jawahar Kala Kendra photo”. Questionnaire: “Demo · Fill with Jawahar Kala Kendra details”.',
+    document: 'From the map: search “Jawahar” (nothing there yet), then “Add this place”. Photos: Demo controls › On this page › “Use the Jawahar Kala Kendra photo”. Questionnaire: “Demo · Fill with Jawahar Kala Kendra details”.',
     approve: 'Header › Approvals, then Review on the amphitheatre’s row.',
     grow: 'Open the amphitheatre (search “Jawahar” on the map), then Add your experience; you can attach a spatial diagram or 3D model to it for extra points. With the other members’ photos the AI draws the spatial diagram and 3D model in the Base Library tab.',
     request: 'Account menu › Host a contest. Pick the amphitheatre, then fill the form or use Fill fields.',

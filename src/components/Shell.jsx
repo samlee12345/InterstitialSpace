@@ -6,6 +6,7 @@ import { activateNotes, addReply, allDiscussions, notesActive, notesCounts, reve
 import { ALL_PAGES, PAGE_GROUPS, pageFor } from '../demo/pages.js';
 import { THEMES, setChoice, useChoices } from '../design/choices.js';
 import { Walkthrough } from '../demo/Walkthrough.jsx';
+import { usePageDemoActions } from '../demo/pageActions.js';
 import { ConfettiLayer } from './Confetti.jsx';
 import { MODERATOR_POINTS, REVIEW_QUOTA, lifetimePoints, fmtPoints } from '../lib/points.js';
 
@@ -524,6 +525,7 @@ function DemoPanel() {
   const setOpen = (v) => { setOpenRaw(v); try { localStorage.setItem(DRAWER_KEY, v ? '1' : '0'); } catch { /* ignore */ } };
   const nav = useNavigate();
   const counts = useNotesCounts();
+  const pageActions = usePageDemoActions();
   const totals = Object.values(counts).reduce(add, ZERO);
   const [tab, setTabRaw] = useState(() => { try { return localStorage.getItem(TAB_KEY) || 'pages'; } catch { return 'pages'; } });
   const setTab = (t) => { setTabRaw(t); try { localStorage.setItem(TAB_KEY, t); } catch { /* ignore */ } };
@@ -557,6 +559,18 @@ function DemoPanel() {
         <h2 className="demo-title">Demo controls</h2>
         <button type="button" className="btn btn-quiet" onClick={() => setOpen(false)} aria-expanded="true">Close</button>
       </div>
+      {pageActions.length > 0 && (
+        <section className="demo-page-actions stack-sm" aria-labelledby="demo-onpage-h">
+          <h3 id="demo-onpage-h" className="demo-h">On this page</h3>
+          <div className="row">
+            {pageActions.map((a) => (
+              <button key={a.id} type="button" className="demo-btn demo-btn-inline" onClick={a.run}>
+                <span className="demo-btn-tag" aria-hidden="true">Demo</span> {a.label}
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
       <div className="demo-tabs" role="tablist" aria-label="Demo controls">
         <button type="button" role="tab" id="demo-tab-pages" aria-selected={tab === 'pages'} aria-controls="demo-panel-pages" tabIndex={tab === 'pages' ? 0 : -1} onClick={() => setTab('pages')} onKeyDown={onTabKey}>Pages</button>
         <button type="button" role="tab" id="demo-tab-walkthrough" aria-selected={tab === 'walkthrough'} aria-controls="demo-panel-walkthrough" tabIndex={tab === 'walkthrough' ? 0 : -1} onClick={() => setTab('walkthrough')} onKeyDown={onTabKey}>Walkthrough</button>

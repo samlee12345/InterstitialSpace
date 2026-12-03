@@ -200,6 +200,12 @@ been added. Use it to click through long forms quickly in the demo.
   timeline), on the contest page and on the space page.
 - **Map pins** are plain: solid for approved spaces, dashed and hollow for
   pending ones. Space cards show votes, redesigns and photos.
+- **Round 51.** Sam's note (Dec 3): the purple "Use the Jawahar Kala Kendra
+  photo" button is no longer on Create a space. It sits in Demo controls
+  under a new "On this page" strip above the tabs, which shows shortcuts only
+  for the page you're on (here, the Photos step until the photo is added).
+  Pages register these with usePageDemoAction (src/demo/pageActions.js). The
+  walkthrough tip points there.
 - **Round 50.** Sam's note (Dec 3): competition briefs require a bill of
   quantities. Every contest page now has a "What to submit" section under the
   brief: round 1 is one concept sheet and a statement of up to 300 words;
