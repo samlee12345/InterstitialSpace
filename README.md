@@ -200,6 +200,17 @@ been added. Use it to click through long forms quickly in the demo.
   timeline), on the contest page and on the space page.
 - **Map pins** are plain: solid for approved spaces, dashed and hollow for
   pending ones. Space cards show votes, redesigns and photos.
+- **Round 53.** Sam's notes (Dec 3). On contest entries (round 1 concept
+  and round 2 proposal), the "Add sample file" buttons moved off the page into
+  Demo controls › Walkthrough › On this page, one per empty file field
+  ("Add sample file: concept sheet", "…: drawings", "…: bill of quantities");
+  FileDrop takes `demoInDrawer` for this. Host a contest gets "Fill the contest
+  request" there too: it picks the Jawahar Kala Kendra amphitheatre if it's
+  approved (with the walkthrough's brief and criteria), otherwise a space
+  without a running contest, and fills the brief, a budget, the shortlist and
+  criteria. Fast forward on the walkthrough's approval step now also adds a
+  published redesign by Architect C ("Fabric shade and stepped seating for
+  the kund"), so the amphitheatre's Redesigns tab isn't empty.
 - **Round 52.** Sam's note (Dec 3): the quick-fill buttons live in the
   Walkthrough tab of Demo controls. "On this page" moved from above the tabs
   into the top of the Walkthrough tab, and "Fill with Jawahar Kala Kendra

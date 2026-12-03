@@ -150,7 +150,17 @@ function reducer(s, a) {
         n = jkkResidents(n, sp.id);
       }
       n = reducer(n, { type: 'DEMO_COMMUNITY', spaceId: sp.id });
-      return toast({ ...n, toasts: s.toasts }, 'Fast forward: approved, experiences and votes in, and the Base Library is built');
+      // Round 53: an architect has already published a redesign, so the Redesigns tab isn't empty.
+      if (!n.redesigns.some((r) => r.spaceId === sp.id)) {
+        n = { ...n, redesigns: [{
+          id: `r-jkk-${n.seq}`, spaceId: sp.id, architectId: 'u-a3',
+          title: 'Fabric shade and stepped seating for the kund',
+          description: 'A tensile canopy strung from the coping on hot afternoons, and timber seat pads on the lower sandstone steps, so the kund works for everyday sitting as well as performances. Both come down for festivals.',
+          files: ['kund-plan.dwg', 'kund-section.dwg', 'canopy-model.3dm'], version: 1, published: true, takenDown: false, sales: 0, createdAt: Date.now(),
+          details: { units: 'Metric (m / mm)', scope: ['Canopy and shade', 'Surface and seating'], cost: '$5,000 to $20,000', agency: true },
+        }, ...n.redesigns], seq: n.seq + 1 };
+      }
+      return toast({ ...n, toasts: s.toasts }, 'Fast forward: approved, experiences, votes and a redesign in, and the Base Library is built');
     }
     // Round 24: skip past the platform team. Approves the kund's request, or, if the local
     // authority hasn't sent one, opens the contest with the demo brief.

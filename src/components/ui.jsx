@@ -3,6 +3,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useDemo } from '../state/DemoContext.jsx';
 import { fmtPoints } from '../lib/points.js';
+import { usePageDemoAction } from '../demo/pageActions.js';
 
 // Authored line icons: one stroke weight, drawn on a 20px grid.
 const ICONS = {
@@ -178,7 +179,7 @@ export function Choice({ name, value, checked, onChange, disabled, title, childr
 }
 
 // File picker. Real files can be chosen (only their names are kept), or sample names added in one click.
-export function FileDrop({ label, files, onChange, samples = ['drawings.pdf', 'model.3dm'], error, accept, hint }) {
+export function FileDrop({ label, files, onChange, samples = ['drawings.pdf', 'model.3dm'], error, accept, hint, demoInDrawer = false }) {
   const ref = useRef(null);
   const [refused, setRefused] = useState([]);
   // With `accept` (e.g. ['.dwg', '.dxf']) other file types are refused with a message.
@@ -187,6 +188,8 @@ export function FileDrop({ label, files, onChange, samples = ['drawings.pdf', 'm
     setRefused(names.filter((n) => !ok(n)));
     onChange([...new Set([...files, ...names.filter(ok)])]);
   };
+  // Round 53: on some pages the sample-file shortcut lives in Demo controls › Walkthrough instead.
+  usePageDemoAction(`sample-${label}`, demoInDrawer && files.length === 0 ? { label: `Add sample file${samples.length > 1 ? 's' : ''}: ${label.toLowerCase()}`, run: () => addNames(samples) } : null);
   return (
     <div className="field">
       <span className="label">{label}</span>
@@ -195,9 +198,11 @@ export function FileDrop({ label, files, onChange, samples = ['drawings.pdf', 'm
         <div className="row">
           <Button onClick={() => ref.current.click()}>Choose files</Button>
           {/* Demo shortcut: styled apart from the product so it doesn't read as part of the UI. */}
-          <button type="button" className="demo-btn demo-btn-inline" onClick={() => addNames(samples)} title="Demo only">
-            <span className="demo-btn-tag" aria-hidden="true">Demo</span> Add sample file{samples.length > 1 ? 's' : ''}
-          </button>
+          {!demoInDrawer && (
+            <button type="button" className="demo-btn demo-btn-inline" onClick={() => addNames(samples)} title="Demo only">
+              <span className="demo-btn-tag" aria-hidden="true">Demo</span> Add sample file{samples.length > 1 ? 's' : ''}
+            </button>
+          )}
           <input ref={ref} type="file" multiple hidden aria-label={label} accept={accept?.join(',')} onChange={(e) => addNames([...e.target.files].map((f) => f.name))} />
         </div>
         {files.length === 0 ? (

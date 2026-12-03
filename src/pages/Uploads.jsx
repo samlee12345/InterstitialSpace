@@ -423,7 +423,7 @@ function ConceptEntry({ contest, space }) {
       <div className="stack">
         <Input label="Title" value={f.title} onChange={(e) => setF({ ...f, title: e.target.value })} />
         <Input label="Statement" textarea rows={5} value={f.statement} onChange={(e) => setF({ ...f, statement: e.target.value })} hint={`The idea in your own words. ${words} of ${MAX_WORDS} words.`} />
-        <FileDrop label="Concept sheet (one page)" files={f.files} onChange={(files) => setF({ ...f, files: files.slice(-1) })} accept={CONCEPT_FILES} samples={['concept-sheet.pdf']} />
+        <FileDrop label="Concept sheet (one page)" files={f.files} onChange={(files) => setF({ ...f, files: files.slice(-1) })} accept={CONCEPT_FILES} samples={['concept-sheet.pdf']} demoInDrawer />
         <Collaborators value={f.collaborators} onChange={(collaborators) => setF({ ...f, collaborators })} />
         <section className="card stack-sm" aria-labelledby="fee-h">
           <h2 id="fee-h" className="h-sm">Entry fee</h2>
@@ -474,8 +474,8 @@ function ProposalEntry({ contest, space, entry }) {
         <p className="muted">“{entry.title}” is shortlisted for {space.name}. You’re paid {contest.shortlistPay} for this round. Proposals are due {contest.deadline2}.</p>
       </div>
       <div className="stack">
-        <FileDrop label="Drawings" files={files} onChange={(v) => { setFiles(v); setErr(''); }} accept={[...REDESIGN_FILES, '.pdf']} samples={['plan.dwg', 'section.dwg', 'proposal-boards.pdf']} error={err} />
-        <FileDrop label="Bill of quantities" files={boq} onChange={(v) => { setBoq(v); setBoqErr(''); }} accept={['.xlsx', '.xls', '.csv', '.pdf']} samples={['bill-of-quantities.xlsx']} error={boqErr} hint="Required. Every material and item of work, with its unit, quantity and rate, so the co-host can price and tender the build." />
+        <FileDrop label="Drawings" files={files} onChange={(v) => { setFiles(v); setErr(''); }} accept={[...REDESIGN_FILES, '.pdf']} samples={['plan.dwg', 'section.dwg', 'proposal-boards.pdf']} error={err} demoInDrawer />
+        <FileDrop label="Bill of quantities" files={boq} onChange={(v) => { setBoq(v); setBoqErr(''); }} accept={['.xlsx', '.xls', '.csv', '.pdf']} samples={['bill-of-quantities.xlsx']} error={boqErr} demoInDrawer hint="Required. Every material and item of work, with its unit, quantity and rate, so the co-host can price and tender the build." />
         <Input label="Description" textarea rows={5} value={text} onChange={(e) => setText(e.target.value)} hint="How the proposal develops your concept." />
         <FormActions><Button to={`/contest/${contest.id}`}>Cancel</Button><Button variant="primary" onClick={submit}>Submit proposal</Button></FormActions>
       </div>

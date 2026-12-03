@@ -5,6 +5,8 @@ import { useDemo } from '../state/DemoContext.jsx';
 import { Badge, Button, Choice, Empty, FileDrop, FormActions, ImageBox, Input, Modal, Page, RoleGate, Select } from '../components/ui.jsx';
 import { ContestCard, ContestMoney, ContestPlans, ContestRounds, Crumbs, ELIGIBILITY, SpacePicker, UserLink, contestStatus, contestWinner, coverPhoto } from '../components/domain.jsx';
 import { useChoices } from '../design/choices.js';
+import { usePageDemoAction } from '../demo/pageActions.js';
+import { JKK_CONTEST, isJkk } from '../demo/jkk.js';
 
 // "2026-11-12" → "Nov 12, 2026"
 const fmtDate = (d) => (d ? new Date(`${d}T12:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : 'date not recorded');
@@ -208,6 +210,22 @@ export function ContestRequest() {
   const [f, setF] = useState({ spaceId: pre, isPrivate: 'no', deed: [], brief: '', budget: '', shortlistSize: '5', shortlistPay: '', deadline: plusDays(42), deadline2: plusDays(98), criteria: '' });
   const [payEdited, setPayEdited] = useState(false);
   const [err, setErr] = useState('');
+  // Round 53: Demo controls › Walkthrough › On this page fills the whole request.
+  const fillRequest = () => {
+    const busy = new Set(state.contests.filter((c) => c.status !== 'closed').map((c) => c.spaceId));
+    const space = approved.find((x) => x.id === f.spaceId) || approved.find((x) => isJkk(x)) || approved.find((x) => !busy.has(x.id)) || approved[0];
+    if (!space) return;
+    const jkk = isJkk(space);
+    setPayEdited(false);
+    setErr('');
+    setF({
+      ...f, spaceId: space.id, isPrivate: 'no',
+      brief: jkk ? JKK_CONTEST.brief : `Make ${space.name} work better for the people who pass through and stop here every day: shade, seating and safe edges, without closing it off or changing what makes it an in-between place.`,
+      budget: jkk ? '6,000' : '4,000', shortlistSize: '5',
+      criteria: jkk ? JKK_CONTEST.criteria : 'Keeps the space open and easy to pass through\nShade and comfort that work in May and June\nBuildable within the budget',
+    });
+  };
+  usePageDemoAction('contest-fill', isPaid && !sent ? { label: 'Fill the contest request', run: fillRequest } : null);
   if (!isPaid) {
     return (
       <Page narrow>

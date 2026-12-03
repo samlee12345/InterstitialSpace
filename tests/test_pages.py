@@ -35,6 +35,11 @@ def run():
             panel(True)
             pg.locator(".demo-drawer li", has=pg.locator(".demo-page", has_text=page)).locator(".demo-view", has_text=label).click()
             panel(False)
+        def walk_action(pattern, close=False):   # round 53: quick-fill buttons in Demo controls › Walkthrough › On this page
+            if pg.locator(".demo-drawer").count() == 0: pg.locator(".demo-pill").click()
+            pg.locator("#demo-tab-walkthrough").click()
+            pg.locator(".demo-page-actions").get_by_role("button", name=re.compile(pattern)).click()
+            if close: pg.locator(".demo-drawer").get_by_role("button", name="Close", exact=True).click()
         def role(name):
             panel(True)
             pg.locator(".demo-role", has_text=name).click()
@@ -205,7 +210,7 @@ def run():
         expect(pg.get_by_role("heading", name="Submit a concept")).to_be_visible()      # round 1: light submission
         pg.get_by_label("Title").fill("Courtyard commons")
         pg.get_by_label("Statement").fill("Shade, seating and a tap, buildable in three phases.")
-        pg.get_by_role("button", name=re.compile("Add sample file")).last.click()
+        walk_action("concept sheet", close=True)
         expect(pg.get_by_text("If you don’t win")).to_be_visible()
         expect(pg.get_by_text("can publish it in the Redesign Library")).to_be_visible()
         pg.get_by_role("button", name="Pay $25 and submit").click()                  # free architect pays the entry fee
@@ -1037,7 +1042,7 @@ def run():
         pg.get_by_label("Statement").fill("word " * 301)
         expect(pg.get_by_text("301 of 300 words")).to_be_visible()
         pg.get_by_label("Title").fill("Too long")
-        pg.get_by_role("button", name=re.compile("Add sample file")).last.click()
+        walk_action("concept sheet", close=True)
         pg.get_by_role("checkbox", name="I have read and agree to these terms").check()
         pg.get_by_role("button", name="Pay $25 and submit").click()
         expect(pg.get_by_text("Keep the statement to 300 words")).to_be_visible()
@@ -1729,10 +1734,10 @@ def run():
         switch("architect")
         pg.goto(BASE + f"/contest/{cid}/enter")
         expect(pg.get_by_text("Bill of quantities", exact=True)).to_be_visible()
-        pg.get_by_role("button", name=re.compile("Add sample file")).first.click()
+        walk_action("drawings")
         pg.locator("main").get_by_role("button", name="Submit proposal").click()
         expect(pg.get_by_text("Add your bill of quantities.")).to_be_visible()                 # round 50: required
-        pg.get_by_role("button", name=re.compile("Add sample file")).last.click()
+        walk_action("bill of quantities")
         cb = pg.get_by_role("checkbox")
         if cb.count(): cb.last.check()
         pg.locator("main").get_by_role("button", name=re.compile("submit", re.I)).last.click()
@@ -1825,6 +1830,8 @@ def run():
         expect(pg.locator(".exp-photo img[src*='demo/jkk/']").first).to_be_visible()
         expect(nxt).to_contain_text(re.compile("Asks to host a contest", re.I))
         expect(drawer.locator(".wt-done")).to_have_count(3)
+        pg.get_by_role("tab", name=re.compile(r"^Redesigns \(1\)")).click()                     # round 53: a redesign after fast forward
+        expect(pg.locator(".tabpanel")).to_contain_text("Fabric shade and stepped seating for the kund")
         # round 28: a space documented under another name still counts as the kund
         drawer.get_by_role("button", name="Start again").click()
         document("Stepped theatre at the arts centre")
@@ -2398,6 +2405,21 @@ def run():
         pg.goto(BASE + "/browse")
         expect(pg.locator(".demo-page-actions")).to_have_count(0)
         step("round 51: the Jawahar Kala Kendra photo shortcut moved from the page to Demo controls › On this page")
+
+        # round 53: sample files on contest entries, a fill for the contest request, a redesign after fast forward
+        role("Architect")
+        pg.goto(BASE + "/contest/c3/enter")
+        expect(pg.locator("main").get_by_role("button", name=re.compile("Add sample file"))).to_have_count(0)
+        walk_action("concept sheet", close=True)
+        expect(pg.locator("main .files")).to_contain_text("concept-sheet.pdf")
+        role("Paid account")
+        pg.goto(BASE + "/contest/request")
+        walk_action("Fill the contest request", close=True)
+        expect(pg.get_by_label("Brief")).not_to_have_value("")
+        expect(pg.get_by_label("Total you will fund")).not_to_have_value("")
+        pg.get_by_role("button", name="Send request").click()
+        expect(pg.get_by_role("heading", name="Request sent")).to_be_visible()
+        step("round 53: concept and proposal sample files in Demo controls › Walkthrough; Fill the contest request")
 
         # every route loads for every role without errors
         routes = ["/", "/browse", "/space/s1", "/space/s1?tab=library", "/space/s1?tab=diagram", "/space/new", "/item/r1", "/item/m1", "/checkout?item=r4&rights=licence",
