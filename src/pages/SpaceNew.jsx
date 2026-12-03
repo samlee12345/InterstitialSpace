@@ -433,6 +433,8 @@ export default function SpaceNew() {
   const [f, setF] = useState({ name: searchName, type: 'gateway threshold', feelings: '', transition: '', materiality: [], sensory: '', activity: '', materials: '', scans: 0, context: 0, mergeText: '', customType: '' });
   const [err, setErr] = useState('');
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
+  // Round 52: in Demo controls › Walkthrough › On this page, not on the page.
+  usePageDemoAction('jkk-fill', user && jkk && f.feelings !== JKK_FIELDS.feelings ? { label: 'Fill with Jawahar Kala Kendra details', run: () => setF((cur) => ({ ...cur, ...JKK_FIELDS })) } : null);
 
   // Switching version in the Demo bar starts over.
   useEffect(() => { setOverlayOpen(flow === 'overlay'); setPhotos([]); setPhotosDone(false); setConfirmOpen(false); setStep(0); setErr(''); }, [flow]);
@@ -508,13 +510,6 @@ export default function SpaceNew() {
     </div>
   ) : (
     <div className="stack">
-      {jkk && (
-        <div>
-          <button type="button" className="demo-btn demo-btn-inline" onClick={() => setF({ ...f, ...JKK_FIELDS })}>
-            <span className="demo-btn-tag" aria-hidden="true">Demo</span> Fill with Jawahar Kala Kendra details
-          </button>
-        </div>
-      )}
       <Questionnaire f={f} set={set} />
     </div>
   );

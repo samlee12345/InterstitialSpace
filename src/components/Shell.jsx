@@ -559,18 +559,6 @@ function DemoPanel() {
         <h2 className="demo-title">Demo controls</h2>
         <button type="button" className="btn btn-quiet" onClick={() => setOpen(false)} aria-expanded="true">Close</button>
       </div>
-      {pageActions.length > 0 && (
-        <section className="demo-page-actions stack-sm" aria-labelledby="demo-onpage-h">
-          <h3 id="demo-onpage-h" className="demo-h">On this page</h3>
-          <div className="row">
-            {pageActions.map((a) => (
-              <button key={a.id} type="button" className="demo-btn demo-btn-inline" onClick={a.run}>
-                <span className="demo-btn-tag" aria-hidden="true">Demo</span> {a.label}
-              </button>
-            ))}
-          </div>
-        </section>
-      )}
       <div className="demo-tabs" role="tablist" aria-label="Demo controls">
         <button type="button" role="tab" id="demo-tab-pages" aria-selected={tab === 'pages'} aria-controls="demo-panel-pages" tabIndex={tab === 'pages' ? 0 : -1} onClick={() => setTab('pages')} onKeyDown={onTabKey}>Pages</button>
         <button type="button" role="tab" id="demo-tab-walkthrough" aria-selected={tab === 'walkthrough'} aria-controls="demo-panel-walkthrough" tabIndex={tab === 'walkthrough' ? 0 : -1} onClick={() => setTab('walkthrough')} onKeyDown={onTabKey}>Walkthrough</button>
@@ -580,6 +568,18 @@ function DemoPanel() {
       </div>
       {tab === 'walkthrough' && (
         <div className="demo-drawer-body" role="tabpanel" id="demo-panel-walkthrough" aria-labelledby="demo-tab-walkthrough">
+          {pageActions.length > 0 && (
+            <section className="demo-page-actions stack-sm" aria-labelledby="demo-onpage-h">
+              <h3 id="demo-onpage-h" className="demo-h">On this page</h3>
+              <div className="row">
+                {pageActions.map((a) => (
+                  <button key={a.id} type="button" className="demo-btn demo-btn-inline" onClick={a.run}>
+                    <span className="demo-btn-tag" aria-hidden="true">Demo</span> {a.label}
+                  </button>
+                ))}
+              </div>
+            </section>
+          )}
           <Walkthrough close={() => setOpen(false)} />
         </div>
       )}

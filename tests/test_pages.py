@@ -29,6 +29,7 @@ def run():
         def panel(open_):
             is_open = pg.locator(".demo-drawer").count() > 0
             if open_ and not is_open: pg.locator(".demo-pill").click()
+            if open_ and pg.locator("#demo-tab-pages[aria-selected='true']").count() == 0: pg.locator("#demo-tab-pages").click()   # role and page buttons live in Pages
             if not open_ and is_open: pg.locator(".demo-drawer").get_by_role("button", name="Close", exact=True).click()
         def view(page, label):
             panel(True)
@@ -1591,7 +1592,7 @@ def run():
             expect(pg.locator(".map-search")).to_contain_text("No space called “Jawahar” yet.")
             pg.locator(".map-search").get_by_role("button", name="Add this place").click()
             expect(pg).to_have_url(re.compile("#/space/new"))
-            (pg.locator(".demo-pill").click() if pg.locator(".demo-drawer").count() == 0 else None); pg.locator(".demo-page-actions").get_by_role("button", name=re.compile("Use the Jawahar Kala Kendra photo")).click()   # round 51: in Demo controls
+            (pg.locator(".demo-pill").click() if pg.locator(".demo-drawer").count() == 0 else None); pg.locator("#demo-tab-walkthrough").click(); pg.locator(".demo-page-actions").get_by_role("button", name=re.compile("Use the Jawahar Kala Kendra photo")).click()   # round 51: in Demo controls
             expect(pg.locator(".photo-tile img")).to_have_attribute("src", re.compile("jkk-kund-steps"))
             expect(pg.get_by_text("at Jawahar Kala Kendra, JLN Marg")).to_be_visible()
             pg.get_by_role("button", name="Continue").click()
@@ -1604,7 +1605,7 @@ def run():
             expect(pin).to_have_attribute("aria-label", re.compile("marked: They share part of the area"))
             shot("area_real_map")
             pg.get_by_role("button", name="Continue").click()
-            pg.get_by_role("button", name=re.compile("Fill with Jawahar Kala Kendra details")).click()
+            pg.locator(".demo-pill").click() if pg.locator(".demo-drawer").count() == 0 else None; pg.locator("#demo-tab-walkthrough").click(); pg.locator(".demo-page-actions").get_by_role("button", name=re.compile("Fill with Jawahar Kala Kendra details")).click()   # round 52: Walkthrough tab
             expect(pg.get_by_label("Name of the space")).to_have_value("Amphitheatre, Jawahar Kala Kendra")
             if name: pg.get_by_label("Name of the space").fill(name)
             pg.get_by_role("button", name="Review").click()
@@ -1857,14 +1858,14 @@ def run():
         expect(pg.locator("#hosted .badge-accent", has_text="Ready to judge").first).to_be_visible()
         role("Community member")
         pg.goto(BASE + "/space/new")
-        pg.locator(".demo-pill").click() if pg.locator(".demo-drawer").count() == 0 else None; pg.locator(".demo-page-actions").get_by_role("button", name=re.compile("Use the Jawahar Kala Kendra photo")).click(); pg.locator(".demo-drawer").get_by_role("button", name="Close", exact=True).click()   # round 51: in Demo controls
+        pg.locator(".demo-pill").click() if pg.locator(".demo-drawer").count() == 0 else None; pg.locator("#demo-tab-walkthrough").click(); pg.locator(".demo-page-actions").get_by_role("button", name=re.compile("Use the Jawahar Kala Kendra photo")).click(); pg.locator(".demo-drawer").get_by_role("button", name="Close", exact=True).click()   # round 51: in Demo controls
         pg.get_by_role("button", name="Continue").click()
         pg.get_by_role("button", name=re.compile(r"^1\. ")).click()
         pg.get_by_label("How does it relate to your space?").select_option("child")
         pg.get_by_role("button", name=re.compile(r"^2\. ")).click()
         pg.get_by_label("How does it relate to your space?").select_option("overlap")
         pg.get_by_role("button", name="Continue").click()
-        pg.get_by_role("button", name=re.compile("Fill with Jawahar Kala Kendra details")).click()
+        pg.locator(".demo-pill").click() if pg.locator(".demo-drawer").count() == 0 else None; pg.locator("#demo-tab-walkthrough").click(); pg.locator(".demo-page-actions").get_by_role("button", name=re.compile("Fill with Jawahar Kala Kendra details")).click()   # round 52: Walkthrough tab
         pg.get_by_label("Name of the space").fill("Kund steps, east side, Jawahar Kala Kendra")
         pg.get_by_role("button", name="Review").click()
         pg.get_by_role("button", name="Submit space").click()
@@ -1907,7 +1908,7 @@ def run():
         pg.locator(".space-head").get_by_role("link", name="Upload redesign").click()
         expect(pg).to_have_url(re.compile("#/architects"))   # only architects upload: verify first
         pg.goto(BASE + "/space/new")
-        pg.locator(".demo-pill").click() if pg.locator(".demo-drawer").count() == 0 else None; pg.locator(".demo-page-actions").get_by_role("button", name=re.compile("Use the Jawahar Kala Kendra photo")).click(); pg.locator(".demo-drawer").get_by_role("button", name="Close", exact=True).click()   # round 51: in Demo controls
+        pg.locator(".demo-pill").click() if pg.locator(".demo-drawer").count() == 0 else None; pg.locator("#demo-tab-walkthrough").click(); pg.locator(".demo-page-actions").get_by_role("button", name=re.compile("Use the Jawahar Kala Kendra photo")).click(); pg.locator(".demo-drawer").get_by_role("button", name="Close", exact=True).click()   # round 51: in Demo controls
         pg.get_by_role("button", name="Continue").click()
         pg.get_by_role("button", name=re.compile(r"^\d+\. Shaded gallery")).click()
         expect(pg.locator(".map-popover img")).to_have_attribute("src", re.compile("passage-into-court"))
@@ -2384,11 +2385,16 @@ def run():
         pg.goto(BASE + "/space/new")
         expect(pg.locator("main").get_by_role("button", name=re.compile("Jawahar Kala Kendra photo"))).to_have_count(0)
         if pg.locator(".demo-drawer").count() == 0: pg.locator(".demo-pill").click()
+        pg.locator("#demo-tab-pages").click()
+        expect(pg.locator(".demo-page-actions")).to_have_count(0)                              # round 52: only in the Walkthrough tab
+        pg.locator("#demo-tab-walkthrough").click()
         onpage = pg.locator(".demo-page-actions")
         expect(onpage.get_by_role("heading", name="On this page")).to_be_visible()
         onpage.get_by_role("button", name=re.compile("Use the Jawahar Kala Kendra photo")).click()
         expect(pg.locator(".photo-tile img")).to_have_attribute("src", re.compile("jkk-kund-steps"))
-        expect(pg.locator(".demo-page-actions")).to_have_count(0)                              # gone once the photo is in
+        expect(onpage.get_by_role("button", name=re.compile("Use the Jawahar Kala Kendra photo"))).to_have_count(0)   # gone once the photo is in
+        expect(onpage.get_by_role("button", name=re.compile("Fill with Jawahar Kala Kendra details"))).to_be_visible()
+        expect(pg.locator("main").get_by_role("button", name=re.compile("Fill with Jawahar"))).to_have_count(0)
         pg.goto(BASE + "/browse")
         expect(pg.locator(".demo-page-actions")).to_have_count(0)
         step("round 51: the Jawahar Kala Kendra photo shortcut moved from the page to Demo controls › On this page")

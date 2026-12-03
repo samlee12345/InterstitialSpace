@@ -200,6 +200,11 @@ been added. Use it to click through long forms quickly in the demo.
   timeline), on the contest page and on the space page.
 - **Map pins** are plain: solid for approved spaces, dashed and hollow for
   pending ones. Space cards show votes, redesigns and photos.
+- **Round 52.** Sam's note (Dec 3): the quick-fill buttons live in the
+  Walkthrough tab of Demo controls. "On this page" moved from above the tabs
+  into the top of the Walkthrough tab, and "Fill with Jawahar Kala Kendra
+  details" left the questionnaire and joined it (shown once the Jawahar Kala
+  Kendra photo is in, until the details are filled).
 - **Round 51.** Sam's note (Dec 3): the purple "Use the Jawahar Kala Kendra
   photo" button is no longer on Create a space. It sits in Demo controls
   under a new "On this page" strip above the tabs, which shows shortcuts only

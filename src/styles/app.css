@@ -311,7 +311,7 @@ main:focus { outline: none; }
 .demo-drawer-head .btn-quiet:hover { background: var(--gray-800); }
 .demo-title { font-size: var(--text-md); }
 /* Round 51: demo shortcuts for the page you're on, above the tabs */
-.demo-page-actions { padding: var(--space-3) var(--space-4); border-bottom: var(--border-thin) solid var(--color-border); background: var(--color-sunken); }
+.demo-page-actions { padding: var(--space-3); border: var(--border-thin) solid var(--color-border); background: var(--color-sunken); }
 .demo-drawer-body { flex: 1; overflow-y: auto; padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-5); }
 .demo-h { font-size: var(--text-sm); }
 .demo-roles { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-1); }
