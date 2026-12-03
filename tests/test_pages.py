@@ -2435,6 +2435,27 @@ def run():
         expect(pg).to_have_url(re.compile(r"#/contest/c3$"))
         step("round 54: Fill the concept in Demo controls › Walkthrough; On this page stays in view")
 
+        # round 56: phone layout. No sideways scroll; the nav folds behind a menu button; the drawer fills the screen
+        pg.set_viewport_size({"width": 390, "height": 844})
+        role("Moderator")
+        for rt in ["/", "/browse", "/space/s2", "/contests", "/contest/c1", "/space/new", "/moderation", "/points", "/contest/request", "/architects"]:
+            pg.goto(BASE + rt); pg.wait_for_timeout(300)
+            sw = pg.evaluate("document.documentElement.scrollWidth")
+            assert sw <= 390, f"{rt} scrolls sideways on a phone ({sw}px)"
+        expect(pg.locator("#main-nav")).to_be_hidden()
+        pg.get_by_role("button", name="Menu").click()
+        expect(pg.locator("#main-nav").get_by_role("link", name="Contests", exact=True)).to_be_visible()
+        expect(pg.locator("#main-nav").get_by_role("link", name=re.compile(r"^Approvals"))).to_be_visible()
+        pg.locator("#main-nav").get_by_role("link", name="Contests", exact=True).click()
+        expect(pg).to_have_url(re.compile(r"#/contests$"))
+        expect(pg.locator("#main-nav")).to_be_hidden()
+        pg.locator(".demo-pill").click()
+        assert pg.locator(".demo-drawer").evaluate("d => Math.round(d.getBoundingClientRect().width)") == 390
+        pg.locator(".demo-drawer").get_by_role("button", name="Close", exact=True).click()
+        pg.set_viewport_size({"width": 1280, "height": 900})
+        expect(pg.get_by_role("button", name="Menu")).to_be_hidden()
+        step("round 56: phone layout, menu button, full-width demo drawer")
+
         # every route loads for every role without errors
         routes = ["/", "/browse", "/space/s1", "/space/s1?tab=library", "/space/s1?tab=diagram", "/space/new", "/item/r1", "/item/m1", "/checkout?item=r4&rights=licence",
                   "/purchase/p-seed1", "/purchases", "/portfolio", "/architect/u-a2", "/ranking", "/contests", "/contest/c1", "/contest/c2", "/contest/request",

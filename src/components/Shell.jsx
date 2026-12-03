@@ -106,7 +106,7 @@ function AccountMenu() {
     <Dropdown
       label={
         <>
-          {user.name}
+          <span className="account-name">{user.name}</span>
           <span className="points-wrap"><PointsFx /><Badge>{fmtPoints(user.points)} pts</Badge></span>
           <span className="caret" aria-hidden="true" />
         </>
@@ -163,22 +163,31 @@ export function WinnerBanner({ preview }) {
 
 function Header() {
   const { isMember, isArchitect, canApprove, user, role } = useDemo();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const { pathname } = useLocation();
+  // Phone: the nav folds behind a menu button and closes on every page change.
+  useEffect(() => { setMenuOpen(false); }, [pathname]);
   return (
-    <header className="header">
+    <header className={`header${menuOpen ? ' menu-open' : ''}`}>
       <div className="header-in">
         <Link to="/" className="brand">reSPACE</Link>
-        <nav className="nav" aria-label="Main">
+        <button type="button" className="header-link nav-toggle" aria-expanded={menuOpen} aria-controls="main-nav" onClick={() => setMenuOpen((o) => !o)}>
+          <Icon name={menuOpen ? 'close' : 'menu'} /><span className="visually-hidden">{menuOpen ? 'Close menu' : 'Menu'}</span>
+        </button>
+        <nav className="nav" id="main-nav" aria-label="Main">
           <NavLink to="/browse" className={link}>Browse spaces</NavLink>
           <NavLink to="/spaces/ranking" className={link}>Space ranking</NavLink>
           <NavLink to="/ranking" className={link}>Architect ranking</NavLink>
           <NavLink to="/contests" className={link}>Contests</NavLink>
           {isMember && <NavLink to="/co-op" className={link}>Co-op</NavLink>}
           {!isMember && <NavLink to="/about" className={link}>About us</NavLink>}
+          {isMember && canApprove && <NavLink to="/moderation" className={(a) => `${link(a)} nav-phone`}>Approvals {Math.min(user.reviewsThisYear || 0, REVIEW_QUOTA)}/{REVIEW_QUOTA}</NavLink>}
+          {!isMember && <NavLink to="/architects" className={(a) => `${link(a)} nav-phone`}>For architects</NavLink>}
         </nav>
         {isMember ? (
           <div className="row">
             {canApprove && (
-              <Link to="/moderation" className="header-link approvals-chip" title={`Review ${REVIEW_QUOTA} spaces a year to keep your moderator status`}>
+              <Link to="/moderation" className="header-link approvals-chip header-wide" title={`Review ${REVIEW_QUOTA} spaces a year to keep your moderator status`}>
                 Approvals <span className="approvals-count">{Math.min(user.reviewsThisYear || 0, REVIEW_QUOTA)}/{REVIEW_QUOTA}</span>
                 <span className="visually-hidden"> reviews this year</span>
               </Link>
@@ -188,7 +197,7 @@ function Header() {
           </div>
         ) : (
           <div className="row">
-            <NavLink to="/architects" className={({ isActive }) => `small ${isActive ? 'bold' : ''}`}>For architects</NavLink>
+            <NavLink to="/architects" className={({ isActive }) => `small header-wide ${isActive ? 'bold' : ''}`}>For architects</NavLink>
             <Button variant="primary" to="/login">Log in</Button>
           </div>
         )}

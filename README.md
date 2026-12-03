@@ -200,6 +200,7 @@ been added. Use it to click through long forms quickly in the demo.
   timeline), on the contest page and on the space page.
 - **Map pins** are plain: solid for approved spaces, dashed and hollow for
   pending ones. Space cards show votes, redesigns and photos.
+- **Round 56.** Phone layout. Below 48rem the header shows the brand, bell, points and a menu button; the nav opens as a full-width list under it and closes on every page change. Approvals and For architects move into that menu on phones. Header dropdowns span the screen. Label/value lists (contest brief, what to submit) stack. The demo drawer fills the screen and the Demo pill is smaller. Fixed two sideways-scroll leaks: map pins on Browse (the map is now the pins' positioning box) and a hidden table label on Approvals. New test checks ten pages at 390px for no sideways scroll, the menu button, and the full-width drawer.
 - **Round 55.** Sam's note (Dec 3): once a reported update is confirmed and
   everything is archived, the space's new round opens with a different photo,
   credited to the member who reported it. The amphitheatre shows Sam's photo
