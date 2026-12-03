@@ -53,14 +53,14 @@ def run():
         # 1. upload redesign, from the one-page space
         pg.goto(BASE + "/")
         nav("Browse spaces")
-        expect(pg.locator("a.card").first).to_contain_text("Chowk steps, Badi Chaupar")   # most votes first
+        expect(pg.locator("a.card").first).to_contain_text("Badi Chaupar")   # most votes first
         expect(pg.locator("a.card", has_text="No. 1 by votes")).to_have_count(0)
         pg.locator(".segment", has_text="Approved").click()
-        expect(pg.locator("main a.card")).to_have_count(10)   # 8 + the Jawahar Kala Kendra kund (round 22) + its gallery (round 25)
-        expect(pg.get_by_text("10 spaces")).to_be_visible()
+        expect(pg.locator("main a.card")).to_have_count(11)   # 9 + the Jawahar Kala Kendra kund (round 22) + its gallery (round 25)
+        expect(pg.get_by_text("11 spaces")).to_be_visible()
         pg.locator(".segment", has_text="All").click()
-        expect(pg.locator("main a.card")).to_have_count(17)
-        expect(pg.locator("a.pin")).to_have_count(17)
+        expect(pg.locator("main a.card")).to_have_count(18)
+        expect(pg.locator("a.pin")).to_have_count(18)
         expect(pg.locator("a.pin", has_text="57")).to_have_count(0)      # plain pins, no numbers
         pg.screenshot(path="/home/claude/shot_browse.png")
         pg.locator("a.card", has_text="Gateway niche").click()
@@ -175,11 +175,11 @@ def run():
 
         # 4. edit / unpublish
         nav("Portfolio")
-        row = pg.locator("li", has_text="Chowk steps as evening seating")
+        row = pg.locator("li", has_text="Badi Chaupar steps as evening seating")
         row.get_by_role("button", name="Edit").click()
-        pg.get_by_label("Title").fill("Chowk steps as evening seating (revised)")
+        pg.get_by_label("Title").fill("Badi Chaupar steps as evening seating (revised)")
         pg.get_by_role("button", name="Save changes").click()
-        expect(pg.get_by_text("Chowk steps as evening seating (revised)")).to_be_visible()
+        expect(pg.get_by_text("Badi Chaupar steps as evening seating (revised)")).to_be_visible()
         row = pg.locator("li", has_text="Shaded rest ledges")
         row.get_by_role("button", name="Unpublish").click()
         pg.get_by_role("dialog").get_by_role("button", name="Unpublish").click()
@@ -189,11 +189,11 @@ def run():
         step("edit and unpublish")
 
         # 5. contest: banner on the space page -> entry -> back on the space page
-        open_space("Haveli courtyard, Chandpole lane")
+        open_space("Chand Pol Bazaar")
         tab("Contests (1)")
-        expect(pg.get_by_role("heading", name="A shared courtyard for Chandpole lane")).to_be_visible()
+        expect(pg.get_by_role("heading", name="A shared space at Chand Pol Bazaar")).to_be_visible()
         expect(pg.locator(".competition-card").get_by_text("$2,500")).to_be_visible()   # round 40: competition card
-        expect(pg.locator(".space-head .contest-box")).to_contain_text("A shared courtyard for Chandpole lane")
+        expect(pg.locator(".space-head .contest-box")).to_contain_text("A shared space at Chand Pol Bazaar")
         expect(pg.get_by_text("Redesigns submitted to this contest")).to_have_count(0)
         expect(pg.get_by_role("link", name="Contest details")).to_have_count(0)
         pg.locator(".competition-card h2 a").click()
@@ -254,15 +254,15 @@ def run():
 
         # ── simulated flows ──
         role("Visitor")
-        open_space("Stepwell landing, Amer Road side")
+        open_space("Jantar Mantar")
         expect(pg.get_by_text("pts")).to_have_count(0)
         tab("Redesigns (1)")   # one of the two was unpublished above
         pg.get_by_role("button", name="See redesigns").click()
         pg.get_by_role("button", name="Not now").click()
         nav("Browse spaces")
-        expect(pg.locator("a.card.faded")).to_have_count(7)   # 17 spaces, 10 shown to visitors
+        expect(pg.locator("a.card.faded")).to_have_count(8)   # 18 spaces, 10 shown to visitors
         pg.screenshot(path="/home/claude/shot_browse_limited.png")
-        pg.locator("a.card", has_text="Stepwell landing, Amer Road side").click()
+        pg.locator("a.card", has_text="Jantar Mantar").click()
         pg.get_by_role("button", name="Add your experience").click()
         pg.get_by_role("dialog").get_by_role("button", name="Sign up").click()
         expect(pg.get_by_role("heading", name="Create a free account")).to_be_visible()
@@ -270,7 +270,7 @@ def run():
         pg.get_by_label("Email").fill("t@example.com")
         pg.get_by_label("Password").fill("password123")
         pg.get_by_role("button", name="Create account").click()
-        expect(pg.get_by_role("heading", name="Stepwell landing, Amer Road side")).to_be_visible(timeout=8000)
+        expect(pg.get_by_role("heading", name="Jantar Mantar")).to_be_visible(timeout=8000)
         step("visitor -> teaser -> limited browse -> signup returns to the space")
 
         # For architects: professional and student verification
@@ -463,14 +463,14 @@ def run():
 
         role("Moderator")
         nav("Waiting for review")
-        expect(pg.locator("table").get_by_text("Shopfront otla")).to_have_count(1)      # listed without a diagram
+        expect(pg.locator("table").get_by_text("Tripolia Gate")).to_have_count(1)      # listed without a diagram
         expect(pg.locator("table").get_by_text("Steps beside the tea stall")).to_have_count(1)   # new spaces go straight onto the list
         pg.get_by_label("City").select_option("Jaipur")
         expect(pg.locator("table tbody tr").first).to_be_visible()
         pg.screenshot(path="/home/claude/r10_approvals.png", full_page=True)
         expect(pg.locator("thead")).not_to_contain_text("Photos")
         expect(pg.locator("thead")).to_contain_text("Contributor")
-        pg.locator("tr", has_text="Courtyard passage").get_by_role("link", name="Review").click()
+        pg.locator("tr", has_text="Jaleb Chowk").get_by_role("link", name="Review").click()
         expect(pg.get_by_role("link", name="Back to the list")).to_have_count(0)
         expect(pg.locator(".review-photos .imgbox")).to_have_count(4)              # four photos, not all
         expect(pg.locator(".area-map-static")).to_be_visible()                      # location and drawn area
@@ -541,7 +541,7 @@ def run():
         expect(pg.get_by_text("10 of 10 free model downloads")).to_be_visible()
         nav("Host a contest")
         expect(pg.locator(".steps")).to_have_count(0)                         # no judging step in the request
-        pg.get_by_label("Which space?").fill("Amer Road")
+        pg.get_by_label("Which space?").fill("Jantar Mantar")
         expect(pg.locator(".space-pick")).to_have_count(1)
         expect(pg.locator(".map-small .pin")).to_have_count(1)
         pg.get_by_label("Which space?").fill("")
@@ -610,7 +610,7 @@ def run():
         step("paid: counter, host request, judging, escrow")
 
         role("Private owner")
-        open_space("Temple plinth steps")
+        open_space("Govind Devji Temple")
         pg.get_by_role("button", name="Options").click()
         expect(pg.get_by_role("button", name="Report an update")).to_be_visible()
         pg.get_by_role("link", name="Request removal of space on platform").click()
@@ -627,7 +627,7 @@ def run():
         step("owner: Options -> removal -> review -> removed; no Removed section in Contributions")
 
         role("Architect")
-        open_space("Chowk well platform")
+        open_space("Isarlat")
         tab(re.compile("^Base Library"))
         expect(pg.get_by_role("heading", name="Processing…")).to_be_visible()
         expect(pg.locator(".captioned figcaption", has_text=re.compile("generated by AI from", re.I))).to_be_visible(timeout=8000)
@@ -699,7 +699,7 @@ def run():
 
         # space page details from Sam's notes
         pg.goto(BASE + "/space/s1")
-        expect(pg.locator(".space-head h1")).to_have_text("Stepwell landing, Amer Road side")
+        expect(pg.locator(".space-head h1")).to_have_text("Jantar Mantar")
         expect(pg.get_by_text("Placeholder entry")).to_have_count(0)
         tab(re.compile("^Base Library"))
         expect(pg.locator(".captioned figcaption").first).to_contain_text(re.compile("generated by AI from", re.I))
@@ -733,7 +733,7 @@ def run():
         expect(pg.locator(".browse-empty").get_by_role("link", name="Create new interstitial space")).to_have_attribute("href", re.compile("name=qqqzz"))
         expect(pg.get_by_role("link", name="Create new interstitial space")).to_have_count(1)   # no header button
         pg.get_by_label("Search").fill("")
-        expect(pg.locator("main a.card")).to_have_count(17)
+        expect(pg.locator("main a.card")).to_have_count(18)
         step("browse search; map kept on empty results")
 
         # map-first landing: search, add a place that isn't there
@@ -841,10 +841,10 @@ def run():
         expect(pg.get_by_placeholder("Enter address or lat, lon")).to_be_visible()
         pg.get_by_label("Search").fill("26.9239, 75.8267")
         expect(pg.get_by_text("within 500 m of 26.9239, 75.8267, nearest first")).to_be_visible()
-        expect(pg.locator("main a.card").first).to_contain_text("Chowk steps, Badi Chaupar corner")
+        expect(pg.locator("main a.card").first).to_contain_text("Badi Chaupar")
         expect(pg.locator(".pin-me")).to_be_visible()
-        pg.get_by_label("Search").fill("Johari Bazaar")
-        expect(pg.locator("main a.card", has_text="Temple plinth steps")).to_be_visible()
+        pg.get_by_label("Search").fill("Govind Dev")
+        expect(pg.locator("main a.card", has_text="Govind Devji Temple")).to_be_visible()
         step("browse: address or lat, lon search")
 
         # contest page: entries with dates, no dividers, full prize copy
@@ -1054,10 +1054,10 @@ def run():
         expect(hdr.get_by_role("link", name="Terms")).to_have_count(0)
         hdr.get_by_role("link", name="Space ranking").click()
         rows = pg.locator("table tbody tr")
-        expect(rows.first).to_contain_text("Chowk steps, Badi Chaupar corner")   # 57 votes
+        expect(rows.first).to_contain_text("Badi Chaupar")   # 57 votes
         pg.locator(".segment", has_text="Latest added").click()
         first_latest = rows.first.inner_text()
-        assert "Chowk steps, Badi Chaupar corner" not in first_latest, first_latest
+        assert "Badi Chaupar" not in first_latest, first_latest
         pg.get_by_label("Country").select_option("India")
         pg.get_by_label("City").select_option("Jaipur")
         expect(pg.get_by_text("in Jaipur.")).to_be_visible()
@@ -1193,7 +1193,7 @@ def run():
         role("Moderator")
         nav("Waiting for review")
         expect(pg.get_by_role("heading", name=re.compile("^Designer credits"))).to_have_count(0)   # round 32: in the main list
-        claim = pg.locator("tr", has_text="Designer credit").filter(has_text="Chowk steps, Badi Chaupar corner")
+        claim = pg.locator("tr", has_text="Designer credit").filter(has_text="Badi Chaupar")
         claim.get_by_role("button", name="Confirm").click()
         pg.goto(BASE + "/space/s3")
         expect(pg.locator(".space-head")).to_contain_text("Designed by Architect A")
@@ -2024,10 +2024,10 @@ def run():
         role("Architect")
         pg.goto(BASE + "/")
         # landing: map card beside the pin, How a space gets better, record cards, no sort control
-        pg.get_by_label("Search for a space").fill("Haveli courtyard")
+        pg.get_by_label("Search for a space").fill("Chand Pol")
         pg.locator(".map-search .result-btn").first.click()
         card = pg.locator(".map-card")
-        expect(card).to_contain_text("Haveli courtyard, Chandpole lane")
+        expect(card).to_contain_text("Chand Pol Bazaar")
         expect(card).to_contain_text("Status: Contest open")
         expect(card).not_to_contain_text("View record")
         expect(pg.locator(".map-search a.card")).to_have_count(0)            # the card moved onto the map
@@ -2347,15 +2347,25 @@ def run():
         assert "tile.openstreetmap.org" in (tiles.first.get_attribute("src") or "")
         pg.goto(BASE + "/browse")
         expect(pg.get_by_text("Protected, slightly hidden")).to_have_count(0)                      # feelings no longer stand in for descriptions
-        pg.goto(BASE + "/space/s2")
+        pg.goto(BASE + "/space/s5")
         img = pg.locator(".space-head-photo img")
         expect(img).to_have_attribute("src", re.compile(r"upload\.wikimedia\.org"))
         cap = pg.locator(".space-head-photo .photo-credit")
         expect(cap).to_contain_text("Provided by:")
-        expect(cap.locator(".photo-source")).to_contain_text("Gannu03")
+        expect(cap.locator(".photo-source")).to_contain_text("Jakub Hałun")
         expect(cap.get_by_role("link", name="CC BY-SA 4.0")).to_have_attribute("href", re.compile("creativecommons.org"))
-        expect(cap.get_by_role("link", name="Wikimedia Commons")).to_have_attribute("href", re.compile("commons.wikimedia.org/wiki/File:Chandpole"))
+        expect(cap.get_by_role("link", name="Wikimedia Commons")).to_have_attribute("href", re.compile("commons.wikimedia.org/wiki/File:20191218_Stepwell"))
         step("round 48: OpenStreetMap tiles (Esri fallback, no CARTO), Commons photos credited with author and licence, Wikipedia-style descriptions")
+
+        # round 49: the team's own photos and real places in the walled city
+        pg.goto(BASE + "/space/s2")
+        expect(pg.locator(".space-head h1")).to_have_text("Chand Pol Bazaar")
+        expect(pg.locator(".space-head-photo img")).to_have_attribute("src", re.compile(r"demo/places/chandpol\.jpg$"))
+        expect(pg.locator(".space-head-photo .photo-source")).to_have_count(0)                  # the team's photo, not a Commons one
+        pg.goto(BASE + "/browse")
+        for name in ["Jantar Mantar", "Badi Chaupar", "Govind Devji Temple", "Chandni Chowk"]:
+            expect(pg.locator("main a.card", has_text=name).first.locator("img")).to_have_attribute("src", re.compile(r"demo/places/"))
+        step("round 49: team photos as covers for Chand Pol Bazaar, Badi Chaupar, Jantar Mantar, Govind Devji, Jaleb Chowk, Tripolia Gate, Isarlat, Atish Market, Chandni Chowk")
 
         # every route loads for every role without errors
         routes = ["/", "/browse", "/space/s1", "/space/s1?tab=library", "/space/s1?tab=diagram", "/space/new", "/item/r1", "/item/m1", "/checkout?item=r4&rights=licence",

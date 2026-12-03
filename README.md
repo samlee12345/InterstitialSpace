@@ -200,6 +200,18 @@ been added. Use it to click through long forms quickly in the demo.
   timeline), on the contest page and on the space page.
 - **Map pins** are plain: solid for approved spaces, dashed and hollow for
   pending ones. Space cards show votes, redesigns and photos.
+- **Round 49.** Sam's own photos (Dec 3). Nine seed spaces are now real
+  places in the walled city, each with the team's photo as its cover (cropped
+  from the report figures) and a Wikipedia-style description: Jantar Mantar
+  (s1), Chand Pol Bazaar (s2), Badi Chaupar (s3), Govind Devji Temple (s6),
+  Jaleb Chowk (s7), Tripolia Gate (s9), Isarlat (s10), Atish Market (s11) and
+  a new space, Chandni Chowk (s18); 18 seed spaces in all. Their pins moved to
+  the real places (Jaleb Chowk, Chandni Chowk and Atish Market approximate).
+  Redesigns and contests on these spaces were renamed to fit (for example
+  "A shared space at Chand Pol Bazaar", "Shade for the Jantar Mantar yard").
+  The water tap niche stays inside Chand Pol Bazaar. Wikimedia photos stay on
+  the other spaces until the team's photos replace them, and after the team's
+  photo where they still show the same place.
 - **Round 48.** Sam's map notes (Dec 3). The "API key required" stamp on
   the map came from CARTO, which now needs an API key and watermarks keyless
   tiles instead of refusing them, so the round 47 fallback never fired. Maps

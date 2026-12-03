@@ -103,10 +103,10 @@
   "spaces": [
     {
       "id": "s1",
-      "name": "Stepwell landing, Amer Road side",
-      "type": "stepwell",
-      "lat": 26.9512,
-      "lng": 75.8478,
+      "name": "Jantar Mantar",
+      "type": "courtyard",
+      "lat": 26.92477,
+      "lng": 75.82444,
       "status": "approved",
       "uploadedBy": "u-c2",
       "votes": 41,
@@ -115,53 +115,27 @@
           "id": "s1-ph1",
           "credit": "u-a2",
           "onSite": true,
-          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Man_Sagar_Lake_with_Jal_Mahal_Palace%2C_Jaipur%2C_20191218_1427_9225.jpg/1280px-Man_Sagar_Lake_with_Jal_Mahal_Palace%2C_Jaipur%2C_20191218_1427_9225.jpg",
-          "alt": "Man Sagar Lake with the Jal Mahal palace in the middle of the water",
-          "source": {
-            "author": "Jakub Hałun",
-            "license": "CC BY-SA 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-            "url": "https://commons.wikimedia.org/wiki/File:Man_Sagar_Lake_with_Jal_Mahal_Palace%2C_Jaipur%2C_20191218_1427_9225.jpg"
-          }
+          "src": "demo/places/jantar-mantar-1.jpg",
+          "alt": "Stepped masonry instruments of the Jantar Mantar, the Nahargarh hills behind",
+          "team": true
         },
         {
           "id": "s1-ph2",
           "credit": "u-a4",
           "onSite": true,
-          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Jal_Mahal_Palace_in_Jaipur%2C_20191218_1427_9226.jpg/1280px-Jal_Mahal_Palace_in_Jaipur%2C_20191218_1427_9226.jpg",
-          "alt": "The Jal Mahal palace standing in Man Sagar Lake",
-          "source": {
-            "author": "Jakub Hałun",
-            "license": "CC BY-SA 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-            "url": "https://commons.wikimedia.org/wiki/File:Jal_Mahal_Palace_in_Jaipur%2C_20191218_1427_9226.jpg"
-          }
+          "src": "demo/places/jantar-mantar-2.jpg",
+          "alt": "The Jantar Mantar's instruments and yard seen from above, visitors gathered by a sundial",
+          "team": true
         },
         {
           "id": "s1-ph3",
           "credit": "u-c1",
-          "onSite": true,
-          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Man_Sagar_Lake%2C_Jaipur%2C_20191218_1429_9232.jpg/1280px-Man_Sagar_Lake%2C_Jaipur%2C_20191218_1429_9232.jpg",
-          "alt": "A building on the edge of Man Sagar Lake",
-          "source": {
-            "author": "Jakub Hałun",
-            "license": "CC BY-SA 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-            "url": "https://commons.wikimedia.org/wiki/File:Man_Sagar_Lake%2C_Jaipur%2C_20191218_1429_9232.jpg"
-          }
+          "onSite": true
         },
         {
           "id": "s1-ph4",
           "credit": "u-c2",
-          "onSite": false,
-          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Jaipur_03-2016_39_Jal_Mahal_-_Water_Palace.jpg/1280px-Jaipur_03-2016_39_Jal_Mahal_-_Water_Palace.jpg",
-          "alt": "Jal Mahal seen across the lake from the Amer Road side",
-          "source": {
-            "author": "A.Savin",
-            "license": "FAL",
-            "licenseUrl": "https://artlibre.org/licence/lal/en",
-            "url": "https://commons.wikimedia.org/wiki/File:Jaipur_03-2016_39_Jal_Mahal_-_Water_Palace.jpg"
-          }
+          "onSite": false
         },
         {
           "id": "s1-ph5",
@@ -240,12 +214,12 @@
       "private": false,
       "parentId": null,
       "ratings": 50,
-      "description": "A stepped landing on the Amer Road side of Man Sagar Lake, an artificial lake in Jaipur made in about 1610, when Raja Man Singh of Amer dammed the Dravyavati river. The Jal Mahal palace stands in the middle of the lake, and the road between Jaipur and Amer runs along its edge."
+      "description": "The Jantar Mantar is a collection of 19 astronomical instruments built by Maharaja Sawai Jai Singh II, the founder of Jaipur, and completed in 1734. It stands beside the City Palace and features the world's largest stone sundial; the instruments let the positions of the sun, moon and stars be observed with the naked eye. It is a UNESCO World Heritage Site."
     },
     {
       "id": "s2",
-      "name": "Haveli courtyard, Chandpole lane",
-      "type": "courtyard",
+      "name": "Chand Pol Bazaar",
+      "type": "gateway threshold",
       "lat": 26.9268,
       "lng": 75.8094,
       "status": "approved",
@@ -255,6 +229,14 @@
         {
           "id": "s2-ph1",
           "credit": "u-a4",
+          "onSite": true,
+          "src": "demo/places/chandpol.jpg",
+          "alt": "Chand Pol, the gate at the end of Chand Pol Bazaar, with traffic passing through the arch",
+          "team": true
+        },
+        {
+          "id": "s2-ph2",
+          "credit": "u-c1",
           "onSite": true,
           "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Chandpole.jpg/1280px-Chandpole.jpg",
           "alt": "Chandpole, the western gate of the walled city",
@@ -266,8 +248,8 @@
           }
         },
         {
-          "id": "s2-ph2",
-          "credit": "u-c1",
+          "id": "s2-ph3",
+          "credit": "u-c2",
           "onSite": true,
           "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Chandpole_gate.jpg/1280px-Chandpole_gate.jpg",
           "alt": "Chandpole gate in the city wall",
@@ -279,9 +261,9 @@
           }
         },
         {
-          "id": "s2-ph3",
-          "credit": "u-c2",
-          "onSite": true,
+          "id": "s2-ph4",
+          "credit": "u-c3",
+          "onSite": false,
           "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Chandpole%2C_Purani_Basti%2C_Jaipur%2C_Rajasthan_302007%2C_India_-_panoramio.jpg/1280px-Chandpole%2C_Purani_Basti%2C_Jaipur%2C_Rajasthan_302007%2C_India_-_panoramio.jpg",
           "alt": "Buildings near Chandpole in Purani Basti",
           "source": {
@@ -290,11 +272,6 @@
             "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
             "url": "https://commons.wikimedia.org/wiki/File:Chandpole%2C_Purani_Basti%2C_Jaipur%2C_Rajasthan_302007%2C_India_-_panoramio.jpg"
           }
-        },
-        {
-          "id": "s2-ph4",
-          "credit": "u-c3",
-          "onSite": false
         },
         {
           "id": "s2-ph5",
@@ -427,14 +404,14 @@
         "link": ""
       },
       "ratings": 48,
-      "description": "The inner courtyard of a haveli on a lane off Chandpole Bazaar, in the west of Jaipur's walled city. A haveli is a traditional townhouse of the Indian subcontinent, built around one or more open courtyards that bring light and air to the rooms around them. Chandpole is the western gate of the city wall."
+      "description": "Chand Pol Bazaar is the market street that runs east from Chand Pol, the western gate of Jaipur's walled city, towards Chhoti Chaupar. Chand Pol (the Moon Gate) is one of the gates in the city wall built when Maharaja Sawai Jai Singh II founded Jaipur in 1727; its arch carries the road and the bazaar's traffic into the old city."
     },
     {
       "id": "s3",
-      "name": "Chowk steps, Badi Chaupar corner",
+      "name": "Badi Chaupar",
       "type": "chowk steps",
-      "lat": 26.9239,
-      "lng": 75.8267,
+      "lat": 26.92398,
+      "lng": 75.82714,
       "status": "approved",
       "uploadedBy": "u-c3",
       "votes": 57,
@@ -442,6 +419,14 @@
         {
           "id": "s3-ph1",
           "credit": "u-c1",
+          "onSite": true,
+          "src": "demo/places/badi-chaupar.jpg",
+          "alt": "Badi Chaupar from the air: the square and the bazaars meeting at it",
+          "team": true
+        },
+        {
+          "id": "s3-ph2",
+          "credit": "u-c2",
           "onSite": true,
           "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Badi_Chaupar%2C_Jaipur%2C_Rajasthan%2C_India_-_panoramio.jpg/1280px-Badi_Chaupar%2C_Jaipur%2C_Rajasthan%2C_India_-_panoramio.jpg",
           "alt": "Badi Chaupar, the large square of the walled city",
@@ -453,8 +438,8 @@
           }
         },
         {
-          "id": "s3-ph2",
-          "credit": "u-c2",
+          "id": "s3-ph3",
+          "credit": "u-c3",
           "onSite": true,
           "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Jaipur_street.jpg/1280px-Jaipur_street.jpg",
           "alt": "The street from Hawa Mahal to Badi Chaupar at night",
@@ -466,9 +451,9 @@
           }
         },
         {
-          "id": "s3-ph3",
-          "credit": "u-c3",
-          "onSite": true,
+          "id": "s3-ph4",
+          "credit": "u-a2",
+          "onSite": false,
           "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Main_Road_in_front_of_Hawa_mahal_Jaipur_India.jpg/1280px-Main_Road_in_front_of_Hawa_mahal_Jaipur_India.jpg",
           "alt": "The main road in front of Hawa Mahal, near Badi Chaupar",
           "source": {
@@ -479,9 +464,9 @@
           }
         },
         {
-          "id": "s3-ph4",
-          "credit": "u-a2",
-          "onSite": false,
+          "id": "s3-ph5",
+          "credit": "u-a4",
+          "onSite": true,
           "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Badi_Chaupar_metro_station.jpg/1280px-Badi_Chaupar_metro_station.jpg",
           "alt": "The entrance to Badi Chaupar metro station",
           "source": {
@@ -490,11 +475,6 @@
             "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
             "url": "https://commons.wikimedia.org/wiki/File:Badi_Chaupar_metro_station.jpg"
           }
-        },
-        {
-          "id": "s3-ph5",
-          "credit": "u-a4",
-          "onSite": true
         },
         {
           "id": "s3-ph6",
@@ -564,7 +544,7 @@
       "parentId": null,
       "designer": "u-a3",
       "ratings": 65,
-      "description": "Steps at a corner of Badi Chaupar, also known as Manak Chowk, one of the two main public squares of Jaipur's walled city. Tripolia Bazaar, the city's central market, runs west from it to Chhoti Chaupar, and the streets around the square are a centre for artisans, jewellers and craftsmen. Badi Chaupar metro station lies beneath it."
+      "description": "Badi Chaupar, also known as Manak Chowk, is one of the two main public squares of Jaipur's walled city, laid out when the city was founded in 1727. Tripolia Bazaar, the central market, runs west from it to Chhoti Chaupar, and the streets around the square are a centre for artisans, jewellers and craftsmen. Badi Chaupar metro station lies beneath it."
     },
     {
       "id": "s4",
@@ -812,10 +792,10 @@
     },
     {
       "id": "s6",
-      "name": "Temple plinth steps, Johari Bazaar lane",
-      "type": "chowk steps",
-      "lat": 26.9214,
-      "lng": 75.8243,
+      "name": "Govind Devji Temple",
+      "type": "courtyard",
+      "lat": 26.92877,
+      "lng": 75.82395,
       "status": "approved",
       "uploadedBy": "u-c3",
       "votes": 19,
@@ -824,53 +804,27 @@
           "id": "s6-ph1",
           "credit": "u-a2",
           "onSite": true,
-          "src": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Johari_Bazar.jpg",
-          "alt": "Johari Bazaar, the jewellers' market",
-          "source": {
-            "author": "Ramesh Lalwani",
-            "license": "CC BY 2.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-            "url": "https://commons.wikimedia.org/wiki/File:Johari_Bazar.jpg"
-          }
+          "src": "demo/places/govind-devji-1.jpg",
+          "alt": "The pillared hall of the Govind Dev Ji Temple, with worshippers behind barriers",
+          "team": true
         },
         {
           "id": "s6-ph2",
           "credit": "u-a4",
           "onSite": true,
-          "src": "https://upload.wikimedia.org/wikipedia/commons/4/45/Derek_Blackadder_India_2005_%2828120001%29.jpg",
-          "alt": "A street temple on Johari Bazaar road",
-          "source": {
-            "author": "Derek Blackadder",
-            "license": "CC BY-SA 2.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-            "url": "https://commons.wikimedia.org/wiki/File:Derek_Blackadder_India_2005_%2828120001%29.jpg"
-          }
+          "src": "demo/places/govind-devji-2.jpg",
+          "alt": "The temple's forecourt beside its carved hall, a handcart crossing",
+          "team": true
         },
         {
           "id": "s6-ph3",
           "credit": "u-c1",
-          "onSite": true,
-          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Jaipur_Feb_2020_089.jpg/1280px-Jaipur_Feb_2020_089.jpg",
-          "alt": "Pink arcaded shopfronts in the walled city",
-          "source": {
-            "author": "Yamen",
-            "license": "CC BY-SA 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-            "url": "https://commons.wikimedia.org/wiki/File:Jaipur_Feb_2020_089.jpg"
-          }
+          "onSite": true
         },
         {
           "id": "s6-ph4",
           "credit": "u-c2",
-          "onSite": false,
-          "src": "https://upload.wikimedia.org/wikipedia/commons/9/94/Johari-bazaar_0.jpg",
-          "alt": "Johari Bazaar on a postcard from about 1905",
-          "source": {
-            "author": "Paper Jewels (Raphael Tuck & Sons postcard)",
-            "license": "CC BY 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-            "url": "https://commons.wikimedia.org/wiki/File:Johari-bazaar_0.jpg"
-          }
+          "onSite": false
         },
         {
           "id": "s6-ph5",
@@ -924,14 +878,14 @@
       "private": false,
       "parentId": null,
       "ratings": 33,
-      "description": "Steps along the raised plinth of a small temple on a lane off Johari Bazaar, the jewellers' market that runs south from Badi Chaupar to Sanganeri Gate. Street temples set on plinths are common along the bazaars of Jaipur's walled city, and their steps are often used as seating."
+      "description": "The Govind Dev Ji Temple is a Hindu temple dedicated to Radha and Krishna, within the City Palace complex in Jaipur. It was established in the 18th century by Maharaja Sawai Jai Singh II, who brought its deities from Vrindavan, and is one of the most visited temples in the city; its pillared hall and forecourt fill with worshippers at each darshan."
     },
     {
       "id": "s7",
-      "name": "Courtyard passage, Kishanpole lane",
+      "name": "Jaleb Chowk",
       "type": "courtyard",
-      "lat": 26.9207,
-      "lng": 75.8139,
+      "lat": 26.9268,
+      "lng": 75.8243,
       "status": "pending",
       "uploadedBy": "u-c2",
       "votes": 9,
@@ -940,27 +894,14 @@
           "id": "s7-ph1",
           "credit": "u-a4",
           "onSite": true,
-          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Jaipur_03-2016_14_Kale_Hanuman_Ji_Temple.jpg/1280px-Jaipur_03-2016_14_Kale_Hanuman_Ji_Temple.jpg",
-          "alt": "Kale Hanuman Ji Temple in the walled city",
-          "source": {
-            "author": "A.Savin",
-            "license": "FAL",
-            "licenseUrl": "https://artlibre.org/licence/lal/en",
-            "url": "https://commons.wikimedia.org/wiki/File:Jaipur_03-2016_14_Kale_Hanuman_Ji_Temple.jpg"
-          }
+          "src": "demo/places/jaleb-chowk.jpg",
+          "alt": "The arcaded range of Jaleb Chowk with cars parked in the courtyard",
+          "team": true
         },
         {
           "id": "s7-ph2",
           "credit": "u-c1",
-          "onSite": true,
-          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Lascar_Jaipur%2C_the_Pink_City_%284499845296%29.jpg/1280px-Lascar_Jaipur%2C_the_Pink_City_%284499845296%29.jpg",
-          "alt": "Pink façades in the walled city",
-          "source": {
-            "author": "Jorge Láscar",
-            "license": "CC BY 2.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-            "url": "https://commons.wikimedia.org/wiki/File:Lascar_Jaipur%2C_the_Pink_City_%284499845296%29.jpg"
-          }
+          "onSite": true
         },
         {
           "id": "s7-ph3",
@@ -1019,7 +960,7 @@
       "private": false,
       "parentId": null,
       "ratings": 14,
-      "description": "A passage into a courtyard on a lane off Kishanpole Bazaar, which runs between Chhoti Chaupar and Kishanpole, a gate on the south side of Jaipur's walled city. The walled city was laid out on a grid in 1727, with straight bazaars along the main streets and narrower lanes behind them leading to houses and courtyards."
+      "description": "Jaleb Chowk is the large courtyard at the entrance to the City Palace in Jaipur, built in the 18th century around the time the city was founded. Its arcaded ranges once housed the palace guard; today the courtyard is mostly used for parking, between the palace gates and the surrounding streets."
     },
     {
       "id": "s8",
@@ -1113,10 +1054,10 @@
     },
     {
       "id": "s9",
-      "name": "Shopfront otla, Tripolia Bazaar",
-      "type": "threshold",
-      "lat": 26.9247,
-      "lng": 75.8221,
+      "name": "Tripolia Gate",
+      "type": "gateway threshold",
+      "lat": 26.924,
+      "lng": 75.8232,
       "status": "pending",
       "uploadedBy": "u-c3",
       "votes": 4,
@@ -1124,6 +1065,14 @@
         {
           "id": "s9-ph1",
           "credit": "u-c2",
+          "onSite": true,
+          "src": "demo/places/tripolia-gate.jpg",
+          "alt": "Tripolia Gate on Tripolia Bazaar, in an early photograph",
+          "team": true
+        },
+        {
+          "id": "s9-ph2",
+          "credit": "u-c3",
           "onSite": true,
           "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Tripoliya_Bazaar_across_from_Tripolia_Pol_Gate.jpg/1280px-Tripoliya_Bazaar_across_from_Tripolia_Pol_Gate.jpg",
           "alt": "Shopfronts on Tripolia Bazaar across from Tripolia Gate",
@@ -1135,8 +1084,8 @@
           }
         },
         {
-          "id": "s9-ph2",
-          "credit": "u-c3",
+          "id": "s9-ph3",
+          "credit": "u-a2",
           "onSite": true,
           "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Tripolia_gate_near_Hawa_mahal_enterence_Gate_%2CJaipur.jpg/1280px-Tripolia_gate_near_Hawa_mahal_enterence_Gate_%2CJaipur.jpg",
           "alt": "Tripolia Gate",
@@ -1145,19 +1094,6 @@
             "license": "CC BY-SA 4.0",
             "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
             "url": "https://commons.wikimedia.org/wiki/File:Tripolia_gate_near_Hawa_mahal_enterence_Gate_%2CJaipur.jpg"
-          }
-        },
-        {
-          "id": "s9-ph3",
-          "credit": "u-a2",
-          "onSite": true,
-          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Tripolia_Gate%2C_Jaipur.jpg/1280px-Tripolia_Gate%2C_Jaipur.jpg",
-          "alt": "Tripolia Gate from the bazaar",
-          "source": {
-            "author": "AnkitGuru1",
-            "license": "CC BY-SA 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-            "url": "https://commons.wikimedia.org/wiki/File:Tripolia_Gate%2C_Jaipur.jpg"
           }
         }
       ],
@@ -1184,14 +1120,14 @@
       "private": false,
       "parentId": null,
       "ratings": 8,
-      "description": "An otla, the raised platform in front of a shop, on Tripolia Bazaar, the central market of Jaipur's walled city between Badi Chaupar and Chhoti Chaupar. The bazaar is named after Tripolia Gate, the main entrance to the City Palace on its north side. Otlas line the bazaar's arcaded shopfronts and serve as display space, seating and shelter."
+      "description": "Tripolia Gate is the triple-arched gateway on Tripolia Bazaar that leads to the City Palace in Jaipur. Traditionally reserved for the royal family, it stands on the walled city's central market street, between Badi Chaupar and Chhoti Chaupar."
     },
     {
       "id": "s10",
-      "name": "Chowk well platform, Chhoti Chaupar",
-      "type": "chowk steps",
-      "lat": 26.9243,
-      "lng": 75.8176,
+      "name": "Isarlat (Swargasuli)",
+      "type": "threshold",
+      "lat": 26.92444,
+      "lng": 75.82082,
       "status": "pending",
       "uploadedBy": "u-c2",
       "votes": 15,
@@ -1200,27 +1136,14 @@
           "id": "s10-ph1",
           "credit": "u-a2",
           "onSite": true,
-          "src": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Chhoti_Chaupar_metro_station_%28Jaipur%29.jpg",
-          "alt": "The entrance to Chhoti Chaupar metro station",
-          "source": {
-            "author": "Sam2905",
-            "license": "CC BY-SA 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-            "url": "https://commons.wikimedia.org/wiki/File:Chhoti_Chaupar_metro_station_%28Jaipur%29.jpg"
-          }
+          "src": "demo/places/isarlat.jpg",
+          "alt": "The Isarlat minaret rising above its walled courtyard terrace",
+          "team": true
         },
         {
           "id": "s10-ph2",
           "credit": "u-a4",
-          "onSite": true,
-          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Jaipur_03-2016_38_Garh_Ganesh_Temple.jpg/1280px-Jaipur_03-2016_38_Garh_Ganesh_Temple.jpg",
-          "alt": "Garh Ganesh Temple on the hills above the walled city",
-          "source": {
-            "author": "A.Savin",
-            "license": "FAL",
-            "licenseUrl": "https://artlibre.org/licence/lal/en",
-            "url": "https://commons.wikimedia.org/wiki/File:Jaipur_03-2016_38_Garh_Ganesh_Temple.jpg"
-          }
+          "onSite": true
         },
         {
           "id": "s10-ph3",
@@ -1291,14 +1214,14 @@
       "private": false,
       "parentId": null,
       "ratings": 20,
-      "description": "A raised platform around a well at Chhoti Chaupar, also known as Amber Chowk, one of the two main squares of Jaipur's walled city, at the west end of Tripolia Bazaar. Chhoti Chaupar metro station, an underground station on the Pink Line of the Jaipur Metro, opened beneath the square in 2020."
+      "description": "Isarlat, also called Swargasuli ('the heaven-piercer'), is a minaret near Tripolia Bazaar in Jaipur's walled city. It was built in 1749 by Maharaja Sawai Ishwari Singh to mark a victory, and its terraces and walled courtyard look out over the bazaar and the old city."
     },
     {
       "id": "s11",
-      "name": "Haveli entrance steps, Gangori Bazaar",
+      "name": "Atish Market",
       "type": "gateway threshold",
-      "lat": 26.9291,
-      "lng": 75.8201,
+      "lat": 26.9255,
+      "lng": 75.8258,
       "status": "pending",
       "uploadedBy": "u-a2",
       "votes": 2,
@@ -1307,19 +1230,17 @@
           "id": "s11-ph1",
           "credit": "u-a4",
           "onSite": true,
-          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Jaipur-Samode_Haveli-20131017.jpg/1280px-Jaipur-Samode_Haveli-20131017.jpg",
-          "alt": "The doorway of Samode Haveli",
-          "source": {
-            "author": "Daniel Villafruela",
-            "license": "CC BY-SA 3.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-            "url": "https://commons.wikimedia.org/wiki/File:Jaipur-Samode_Haveli-20131017.jpg"
-          }
+          "src": "demo/places/atish-market-1.jpg",
+          "alt": "The arched entrance to Atish Market, a motorbike riding through",
+          "team": true
         },
         {
           "id": "s11-ph2",
           "credit": "u-c1",
-          "onSite": true
+          "onSite": true,
+          "src": "demo/places/atish-market-2.jpg",
+          "alt": "Shops beside the arched gateway to Atish Market, motorbikes parked in front",
+          "team": true
         },
         {
           "id": "s11-ph3",
@@ -1355,7 +1276,7 @@
       "private": true,
       "parentId": null,
       "ratings": 5,
-      "description": "The entrance steps of a haveli on Gangori Bazaar, in the north of Jaipur's walled city. A haveli is a traditional townhouse of the Indian subcontinent; its raised entrance and gateway separate the private courtyard house from the street."
+      "description": "Atish Market is a market in Jaipur's walled city near the City Palace, entered through an old arched gateway with shops built into the walls on either side. The gateway is a narrow threshold between the market and the busy street outside."
     },
     {
       "id": "s12",
@@ -1654,7 +1575,7 @@
     },
     {
       "id": "s15",
-      "name": "Water tap niche, Chandpole haveli courtyard",
+      "name": "Water tap niche near Chand Pol",
       "type": "threshold",
       "lat": 26.92684,
       "lng": 75.80944,
@@ -1665,15 +1586,7 @@
         {
           "id": "s15-ph1",
           "credit": "u-a2",
-          "onSite": true,
-          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Courtyard_of_Samode_Haveli%2C_Jaipur.jpg/1280px-Courtyard_of_Samode_Haveli%2C_Jaipur.jpg",
-          "alt": "The courtyard of Samode Haveli",
-          "source": {
-            "author": "Richard Moross",
-            "license": "CC BY 2.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-            "url": "https://commons.wikimedia.org/wiki/File:Courtyard_of_Samode_Haveli%2C_Jaipur.jpg"
-          }
+          "onSite": true
         },
         {
           "id": "s15-ph2",
@@ -1719,7 +1632,73 @@
       "private": false,
       "parentId": "s2",
       "ratings": 7,
-      "description": "A wall niche with a water tap in the courtyard of a haveli near Chandpole, the western gate of Jaipur's walled city. A haveli is a traditional townhouse of the Indian subcontinent, built around open courtyards; the word comes from the Arabic hawali, meaning a partition or private space."
+      "description": "A wall niche with a public water tap on the market street that runs east from Chand Pol, the western gate of Jaipur's walled city. Taps and niches like this one are set into the masonry of the street's buildings, where passers-by and shopkeepers stop to drink."
+    },
+    {
+      "id": "s18",
+      "name": "Chandni Chowk",
+      "type": "courtyard",
+      "lat": 26.9277,
+      "lng": 75.825,
+      "status": "approved",
+      "uploadedBy": "u-c3",
+      "votes": 4,
+      "photos": [
+        {
+          "id": "s18-ph1",
+          "credit": "u-a2",
+          "onSite": true,
+          "src": "demo/places/chandni-chowk-1.jpg",
+          "alt": "Chandni Chowk: an open square in front of a palace wing, people walking across",
+          "team": true
+        },
+        {
+          "id": "s18-ph2",
+          "credit": "u-a4",
+          "onSite": true,
+          "src": "demo/places/chandni-chowk-2.jpg",
+          "alt": "The domed palace building on Chandni Chowk, cars parked beneath trees",
+          "team": true
+        },
+        {
+          "id": "s18-ph3",
+          "credit": "u-c1",
+          "onSite": true
+        },
+        {
+          "id": "s18-ph4",
+          "credit": "u-c2",
+          "onSite": false
+        },
+        {
+          "id": "s18-ph5",
+          "credit": "u-c3",
+          "onSite": true
+        }
+      ],
+      "questionnaire": {
+        "feelings": "Open and quiet away from the bazaar",
+        "transition": "You cross it between the palace gates and the temple",
+        "materiality": "Ochre plaster, stone paving, open ground",
+        "sensory": "Wind, birds in the trees, engines starting"
+      },
+      "properties": {
+        "activity": "Walking through, parking, waiting",
+        "materials": "Stone paving, plaster",
+        "climate": "Shade under the trees, hot in the open",
+        "authorship": "Royal court, 18th century"
+      },
+      "diagrams": [],
+      "archive": [],
+      "areaM": 6,
+      "city": "Jaipur",
+      "country": "India",
+      "addedAt": "2026-08-14",
+      "removed": false,
+      "removal": null,
+      "private": false,
+      "ratings": 9,
+      "description": "Chandni Chowk is an open square beside the City Palace in Jaipur's walled city. The palace's walls and domed pavilions frame a wide, open space that is today largely used for parking and as a route between the palace, the Govind Dev Ji Temple and the surrounding streets."
     },
     {
       "id": "s16",
@@ -1973,7 +1952,7 @@
       "id": "r1",
       "spaceId": "s1",
       "architectId": "u-a1",
-      "title": "Shaded rest ledges for the stepwell landing",
+      "title": "Shaded rest ledges for the Jantar Mantar yard",
       "description": "Stone ledges and a light canopy so people can sit out of the sun without blocking the steps.",
       "files": [
         "plans.dwg",
@@ -1999,7 +1978,7 @@
       "id": "r2",
       "spaceId": "s3",
       "architectId": "u-a1",
-      "title": "Chowk steps as evening seating",
+      "title": "Badi Chaupar steps as evening seating",
       "description": "Widened treads, a handrail and low lighting for the hours when the chowk is busiest.",
       "files": [
         "drawings.dwg",
@@ -2024,7 +2003,7 @@
       "id": "r3",
       "spaceId": "s2",
       "architectId": "u-a2",
-      "title": "Courtyard water channel and jaali screen",
+      "title": "Water channel and jaali screen at Chand Pol",
       "description": "Brings back a shallow water channel and adds a screen for shade and privacy.",
       "files": [
         "set-v2.dxf",
@@ -2073,7 +2052,7 @@
       "id": "r5",
       "spaceId": "s1",
       "architectId": "u-a4",
-      "title": "Stepwell handrail and night lighting",
+      "title": "Instrument stair handrails and night lighting",
       "description": "A continuous handrail and shielded lights along the main descent.",
       "files": [
         "student-set.dwg"
@@ -2096,7 +2075,7 @@
       "id": "r6",
       "spaceId": "s2",
       "architectId": "u-a1",
-      "title": "Shade sails over the haveli courtyard",
+      "title": "Shade sails over Chand Pol Bazaar",
       "description": "Two tensioned sails anchored to the existing parapets, with a ground-level bench along the north wall.",
       "files": [
         "sails-plan.dwg",
@@ -2121,7 +2100,7 @@
     {
       "id": "m1",
       "spaceId": "s1",
-      "title": "Measured model — Stepwell landing, Amer Road side",
+      "title": "Measured model — Jantar Mantar",
       "files": [
         "plan.dwg",
         "section.dwg",
@@ -2132,7 +2111,7 @@
     {
       "id": "m2",
       "spaceId": "s2",
-      "title": "Measured model — Haveli courtyard, Chandpole lane",
+      "title": "Measured model — Chand Pol Bazaar",
       "files": [
         "plan.dwg",
         "section.dwg",
@@ -2156,8 +2135,8 @@
       "id": "c1",
       "spaceId": "s2",
       "status": "live",
-      "title": "A shared courtyard for Chandpole lane",
-      "brief": "Residents voted this courtyard their top priority. Propose a low-cost redesign that keeps it open to the lane, adds shade and seating, and can be built in phases.",
+      "title": "A shared space at Chand Pol Bazaar",
+      "brief": "Residents voted this bazaar entrance their top priority. Propose a low-cost redesign that keeps it open to the street, adds shade and seating, and can be built in phases.",
       "prize": "$2,500",
       "deadline": "2026-12-20",
       "coHost": "Heritage Trust",
@@ -2300,10 +2279,10 @@
       "spaceId": "s6",
       "status": "judging",
       "title": "Plinth steps that drain in the monsoon",
-      "brief": "Water pools on the temple plinth steps for weeks every monsoon. Propose a fix for drainage that keeps the steps usable for sitting and selling.",
+      "brief": "Water pools on the temple forecourt steps for weeks every monsoon. Propose a fix for drainage that keeps the steps usable for sitting and selling.",
       "prize": "$1,500",
       "deadline": "2026-09-15",
-      "coHost": "Johari Bazaar traders' association (placeholder)",
+      "coHost": "Govind Devji temple trust (placeholder)",
       "coHostId": null,
       "eligibility": "Licensed architects and accredited architecture students",
       "criteria": [
@@ -2422,11 +2401,11 @@
       "id": "c6",
       "spaceId": "s1",
       "status": "closed",
-      "title": "Shade for the Amer Road stepwell landing",
-      "brief": "The landing is unusable in May and June. Propose shade that can go up in a season and does not hide the stepwell.",
+      "title": "Shade for the Jantar Mantar yard",
+      "brief": "The yard is unusable in May and June. Propose shade that can go up in a season and does not hide the instruments.",
       "prize": "$2,200",
       "deadline": "2026-05-15",
-      "coHost": "Amer Road residents' welfare association (placeholder)",
+      "coHost": "Walled City residents' welfare association (placeholder)",
       "coHostId": null,
       "eligibility": "Licensed architects and accredited architecture students",
       "criteria": [
@@ -3595,7 +3574,7 @@
       "id": "n1",
       "to": "u-a1",
       "type": "sale",
-      "text": "Your redesign “Shaded rest ledges for the stepwell landing” was bought. You earn 80% of $XX.",
+      "text": "Your redesign “Shaded rest ledges for the Jantar Mantar yard” was bought. You earn 80% of $XX.",
       "read": false,
       "link": "/earnings"
     },
@@ -3611,7 +3590,7 @@
       "id": "n3",
       "to": "u-a1",
       "type": "points",
-      "text": "+5 points for publishing “Chowk steps as evening seating”.",
+      "text": "+5 points for publishing “Badi Chaupar steps as evening seating”.",
       "read": true,
       "link": "/points"
     },
@@ -3643,7 +3622,7 @@
       "id": "n7",
       "to": "u-a1",
       "type": "sale",
-      "text": "“Courtyard water channel and jaali screen” has an edited version. Update it from My purchases.",
+      "text": "“Water channel and jaali screen at Chand Pol” has an edited version. Update it from My purchases.",
       "read": false,
       "link": "/purchases"
     },
@@ -3651,7 +3630,7 @@
       "id": "n8",
       "to": "u-c1",
       "type": "points",
-      "text": "Your photos of “Haveli courtyard, Chandpole lane” qualified. +4.5 points.",
+      "text": "Your photos of “Chand Pol Bazaar” qualified. +4.5 points.",
       "read": false,
       "link": "/space/s2"
     },
@@ -3675,7 +3654,7 @@
       "id": "n11",
       "to": "u-a2",
       "type": "sale",
-      "text": "Your redesign “Courtyard water channel and jaali screen” was bought.",
+      "text": "Your redesign “Water channel and jaali screen at Chand Pol” was bought.",
       "read": true,
       "link": "/earnings"
     },
@@ -3683,7 +3662,7 @@
       "id": "n12",
       "to": "u-p1",
       "type": "contest",
-      "text": "Your contest “A shared courtyard for Chandpole lane” has 2 entries.",
+      "text": "Your contest “A shared space at Chand Pol Bazaar” has 2 entries.",
       "read": false,
       "link": "/contest/c1"
     },
@@ -3803,7 +3782,7 @@
       "userId": "u-a1",
       "itemId": "r3",
       "kind": "redesign",
-      "title": "Courtyard water channel and jaali screen",
+      "title": "Water channel and jaali screen at Chand Pol",
       "rights": "licence",
       "method": "card",
       "amount": "$XX",

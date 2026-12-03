@@ -180,9 +180,9 @@ function SandboxStitch() {
       </Item>
       <Item name="Alerts (New)" note="Four kinds beside the confirmation banner: information, success, a deadline, and an error. Errors interrupt screen readers; the others don’t.">
         <div className="stack-sm">
-          {alerts.includes('info') && <Alert kind="info" title="Space submitted." link={['/space/s7', 'View space']} onClose={() => setAlerts(alerts.filter((a) => a !== 'info'))}>Courtyard passage is waiting for review by moderators.</Alert>}
+          {alerts.includes('info') && <Alert kind="info" title="Space submitted." link={['/space/s7', 'View space']} onClose={() => setAlerts(alerts.filter((a) => a !== 'info'))}>Jaleb Chowk is waiting for review by moderators.</Alert>}
           {alerts.includes('success') && <Alert kind="success" title="Experience posted." onClose={() => setAlerts(alerts.filter((a) => a !== 'success'))}>You were on site, so you earned full points (+0.25).</Alert>}
-          {alerts.includes('warning') && <Alert kind="warning" title="Closing soon." action={['Submit an entry', () => {}]} onClose={() => setAlerts(alerts.filter((a) => a !== 'warning'))}>Concepts for the Chandpole lane contest are due in 2 days.</Alert>}
+          {alerts.includes('warning') && <Alert kind="warning" title="Closing soon." action={['Submit an entry', () => {}]} onClose={() => setAlerts(alerts.filter((a) => a !== 'warning'))}>Concepts for the Chand Pol Bazaar contest are due in 2 days.</Alert>}
           {alerts.includes('error') && <Alert kind="error" title="Areas overlap." action={['Fix the area', () => {}]} onClose={() => setAlerts(alerts.filter((a) => a !== 'error'))}>Your area covers part of Stepwell terrace. Say how the two relate before you submit.</Alert>}
           {alerts.length < 4 && <div><Button size="sm" onClick={() => setAlerts(['info', 'success', 'warning', 'error'])}>Show all again</Button></div>}
         </div>
@@ -191,7 +191,7 @@ function SandboxStitch() {
         <div className="row"><Button onClick={() => setDialog('confirm')}>Open confirmation</Button><Button onClick={() => setDialog('form')}>Open form dialog</Button></div>
         {dialog === 'confirm' && (
           <Modal title="Announce the winner?" onClose={() => setDialog(null)}>
-            <p className="small">This tells every entrant and puts the winner’s banner across reSPACE for <span className="bold">A shared courtyard for Chandpole lane</span>.</p>
+            <p className="small">This tells every entrant and puts the winner’s banner across reSPACE for <span className="bold">A shared space at Chand Pol Bazaar</span>.</p>
             <dl className="summary-box"><dt>Winner</dt><dd>Architect B</dd><dt>Prize</dt><dd>$2,500</dd><dt>Judged by</dt><dd>Heritage Trust</dd></dl>
             <p className="caution-line"><Icon name="alert" />You can’t change the winner after announcing.</p>
             <FormActions><Button onClick={() => setDialog(null)}>Cancel</Button><Button variant="primary" onClick={() => setDialog(null)}>Announce winner</Button></FormActions>
@@ -251,7 +251,7 @@ function SandboxStitchConflicts() {
         current={<Banner banner={{ title: 'Redesign published', text: 'It shows on this space and in your portfolio.', links: [['/portfolio', 'View portfolio']] }} onClose={() => {}} />}
         stitch={<div className="alert banner-old" role="presentation"><div className="banner-head"><h2>Redesign published</h2><span className="banner-link">View portfolio →</span></div><p>It shows on this space and in your portfolio.</p></div>} />
       <Compare name="5. Wording: in between, sentence case" note="Plain sentences, precise architecture words where they’re exact (survey, plan, section, threshold), and short references on records (SP-0102). No codes, underscores or capitals in running text."
-        current={<div className="stack-sm small"><p><span className="bold">Survey submitted.</span> Courtyard passage (SP-0218) is waiting for review by moderators.</p><p>SP-0109 · approve this space for the register?</p><p>Approved: 3 of 3 reviewers said yes.</p></div>}
+        current={<div className="stack-sm small"><p><span className="bold">Survey submitted.</span> Jaleb Chowk (SP-0218) is waiting for review by moderators.</p><p>SP-0109 · approve this space for the register?</p><p>Approved: 3 of 3 reviewers said yes.</p></div>}
         stitch={<div className="stack-sm small"><p className="muted">Before (plain): Space submitted. It shows as Pending until moderators confirm it qualifies.</p><p className="muted">Stitch (rejected): CADASTRAL_NOTIFICATION: Survey docket #SVR-0184 registered for municipal review.</p></div>} />
     </section>
   );
@@ -374,7 +374,7 @@ function SandboxCatalogue() {
         <Tally yes={2} no={1} />
       </Item>
       <Item name="Table">
-        <div className="table-wrap"><table><thead><tr><th>Space</th><th>Type</th><th>Votes so far</th></tr></thead><tbody><tr><td>Courtyard passage, Kishanpole lane</td><td>New space</td><td>2 yes, 1 no</td></tr><tr><td>Gateway niche, Jaipur Darwaza</td><td>New space</td><td>0 yes, 0 no</td></tr></tbody></table></div>
+        <div className="table-wrap"><table><thead><tr><th>Space</th><th>Type</th><th>Votes so far</th></tr></thead><tbody><tr><td>Jaleb Chowk</td><td>New space</td><td>2 yes, 1 no</td></tr><tr><td>Gateway niche, Jaipur Darwaza</td><td>New space</td><td>0 yes, 0 no</td></tr></tbody></table></div>
       </Item>
       <Item name="Map card (New)" note="Beside the selected pin on the landing map. The whole card opens the record.">
         <div className="sb-map-card-frame">{jkk && <MapCard space={jkk} />}</div>
