@@ -810,6 +810,9 @@ body.demo-open .demo-tray { right: calc(var(--width-demo-drawer) + var(--space-3
 .meter > span { display: block; height: 100%; background: var(--color-action); }
 .photo-card { margin: 0; display: flex; flex-direction: column; gap: var(--space-2); }
 .photo-credit { font-size: var(--text-xs); color: var(--color-text-muted); }
+/* Round 48: author and licence for Wikimedia Commons photos */
+.photo-source { text-transform: none; letter-spacing: normal; }
+.photo-source a { color: inherit; text-decoration: underline; }
 .tab-num { color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
 
 /* Contests tab: competition card; Base Library: material log */

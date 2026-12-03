@@ -114,22 +114,54 @@
         {
           "id": "s1-ph1",
           "credit": "u-a2",
-          "onSite": true
+          "onSite": true,
+          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Man_Sagar_Lake_with_Jal_Mahal_Palace%2C_Jaipur%2C_20191218_1427_9225.jpg/1280px-Man_Sagar_Lake_with_Jal_Mahal_Palace%2C_Jaipur%2C_20191218_1427_9225.jpg",
+          "alt": "Man Sagar Lake with the Jal Mahal palace in the middle of the water",
+          "source": {
+            "author": "Jakub Hałun",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Man_Sagar_Lake_with_Jal_Mahal_Palace%2C_Jaipur%2C_20191218_1427_9225.jpg"
+          }
         },
         {
           "id": "s1-ph2",
           "credit": "u-a4",
-          "onSite": true
+          "onSite": true,
+          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Jal_Mahal_Palace_in_Jaipur%2C_20191218_1427_9226.jpg/1280px-Jal_Mahal_Palace_in_Jaipur%2C_20191218_1427_9226.jpg",
+          "alt": "The Jal Mahal palace standing in Man Sagar Lake",
+          "source": {
+            "author": "Jakub Hałun",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Jal_Mahal_Palace_in_Jaipur%2C_20191218_1427_9226.jpg"
+          }
         },
         {
           "id": "s1-ph3",
           "credit": "u-c1",
-          "onSite": true
+          "onSite": true,
+          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Man_Sagar_Lake%2C_Jaipur%2C_20191218_1429_9232.jpg/1280px-Man_Sagar_Lake%2C_Jaipur%2C_20191218_1429_9232.jpg",
+          "alt": "A building on the edge of Man Sagar Lake",
+          "source": {
+            "author": "Jakub Hałun",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Man_Sagar_Lake%2C_Jaipur%2C_20191218_1429_9232.jpg"
+          }
         },
         {
           "id": "s1-ph4",
           "credit": "u-c2",
-          "onSite": false
+          "onSite": false,
+          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Jaipur_03-2016_39_Jal_Mahal_-_Water_Palace.jpg/1280px-Jaipur_03-2016_39_Jal_Mahal_-_Water_Palace.jpg",
+          "alt": "Jal Mahal seen across the lake from the Amer Road side",
+          "source": {
+            "author": "A.Savin",
+            "license": "FAL",
+            "licenseUrl": "https://artlibre.org/licence/lal/en",
+            "url": "https://commons.wikimedia.org/wiki/File:Jaipur_03-2016_39_Jal_Mahal_-_Water_Palace.jpg"
+          }
         },
         {
           "id": "s1-ph5",
@@ -207,7 +239,8 @@
       "removal": null,
       "private": false,
       "parentId": null,
-      "ratings": 50
+      "ratings": 50,
+      "description": "A stepped landing on the Amer Road side of Man Sagar Lake, an artificial lake in Jaipur made in about 1610, when Raja Man Singh of Amer dammed the Dravyavati river. The Jal Mahal palace stands in the middle of the lake, and the road between Jaipur and Amer runs along its edge."
     },
     {
       "id": "s2",
@@ -222,17 +255,41 @@
         {
           "id": "s2-ph1",
           "credit": "u-a4",
-          "onSite": true
+          "onSite": true,
+          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Chandpole.jpg/1280px-Chandpole.jpg",
+          "alt": "Chandpole, the western gate of the walled city",
+          "source": {
+            "author": "Gannu03",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Chandpole.jpg"
+          }
         },
         {
           "id": "s2-ph2",
           "credit": "u-c1",
-          "onSite": true
+          "onSite": true,
+          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Chandpole_gate.jpg/1280px-Chandpole_gate.jpg",
+          "alt": "Chandpole gate in the city wall",
+          "source": {
+            "author": "Ameer P F",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Chandpole_gate.jpg"
+          }
         },
         {
           "id": "s2-ph3",
           "credit": "u-c2",
-          "onSite": true
+          "onSite": true,
+          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Chandpole%2C_Purani_Basti%2C_Jaipur%2C_Rajasthan_302007%2C_India_-_panoramio.jpg/1280px-Chandpole%2C_Purani_Basti%2C_Jaipur%2C_Rajasthan_302007%2C_India_-_panoramio.jpg",
+          "alt": "Buildings near Chandpole in Purani Basti",
+          "source": {
+            "author": "Rainer Strehl",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Chandpole%2C_Purani_Basti%2C_Jaipur%2C_Rajasthan_302007%2C_India_-_panoramio.jpg"
+          }
         },
         {
           "id": "s2-ph4",
@@ -369,7 +426,8 @@
         "name": "Original builders, haveli family (placeholder)",
         "link": ""
       },
-      "ratings": 48
+      "ratings": 48,
+      "description": "The inner courtyard of a haveli on a lane off Chandpole Bazaar, in the west of Jaipur's walled city. A haveli is a traditional townhouse of the Indian subcontinent, built around one or more open courtyards that bring light and air to the rooms around them. Chandpole is the western gate of the city wall."
     },
     {
       "id": "s3",
@@ -384,22 +442,54 @@
         {
           "id": "s3-ph1",
           "credit": "u-c1",
-          "onSite": true
+          "onSite": true,
+          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Badi_Chaupar%2C_Jaipur%2C_Rajasthan%2C_India_-_panoramio.jpg/1280px-Badi_Chaupar%2C_Jaipur%2C_Rajasthan%2C_India_-_panoramio.jpg",
+          "alt": "Badi Chaupar, the large square of the walled city",
+          "source": {
+            "author": "Raki_Man",
+            "license": "CC BY 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Badi_Chaupar%2C_Jaipur%2C_Rajasthan%2C_India_-_panoramio.jpg"
+          }
         },
         {
           "id": "s3-ph2",
           "credit": "u-c2",
-          "onSite": true
+          "onSite": true,
+          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Jaipur_street.jpg/1280px-Jaipur_street.jpg",
+          "alt": "The street from Hawa Mahal to Badi Chaupar at night",
+          "source": {
+            "author": "The open draft",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Jaipur_street.jpg"
+          }
         },
         {
           "id": "s3-ph3",
           "credit": "u-c3",
-          "onSite": true
+          "onSite": true,
+          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Main_Road_in_front_of_Hawa_mahal_Jaipur_India.jpg/1280px-Main_Road_in_front_of_Hawa_mahal_Jaipur_India.jpg",
+          "alt": "The main road in front of Hawa Mahal, near Badi Chaupar",
+          "source": {
+            "author": "Swapnil.Karambelkar",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Main_Road_in_front_of_Hawa_mahal_Jaipur_India.jpg"
+          }
         },
         {
           "id": "s3-ph4",
           "credit": "u-a2",
-          "onSite": false
+          "onSite": false,
+          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Badi_Chaupar_metro_station.jpg/1280px-Badi_Chaupar_metro_station.jpg",
+          "alt": "The entrance to Badi Chaupar metro station",
+          "source": {
+            "author": "Ravi Dwivedi",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Badi_Chaupar_metro_station.jpg"
+          }
         },
         {
           "id": "s3-ph5",
@@ -473,7 +563,8 @@
       "private": false,
       "parentId": null,
       "designer": "u-a3",
-      "ratings": 65
+      "ratings": 65,
+      "description": "Steps at a corner of Badi Chaupar, also known as Manak Chowk, one of the two main public squares of Jaipur's walled city. Tripolia Bazaar, the city's central market, runs west from it to Chhoti Chaupar, and the streets around the square are a centre for artisans, jewellers and craftsmen. Badi Chaupar metro station lies beneath it."
     },
     {
       "id": "s4",
@@ -488,17 +579,41 @@
         {
           "id": "s4-ph1",
           "credit": "u-c2",
-          "onSite": true
+          "onSite": true,
+          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Sanganeri_Gate_2024.jpg/1280px-Sanganeri_Gate_2024.jpg",
+          "alt": "A pink gateway in the walled city's wall",
+          "source": {
+            "author": "Immanuelle",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Sanganeri_Gate_2024.jpg"
+          }
         },
         {
           "id": "s4-ph2",
           "credit": "u-c3",
-          "onSite": true
+          "onSite": true,
+          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Jaipur_Sanganeri_Gate_%282022%29.jpg/1280px-Jaipur_Sanganeri_Gate_%282022%29.jpg",
+          "alt": "A gateway in the city wall, seen from the road",
+          "source": {
+            "author": "Chainwit.",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Jaipur_Sanganeri_Gate_%282022%29.jpg"
+          }
         },
         {
           "id": "s4-ph3",
           "credit": "u-a2",
-          "onSite": true
+          "onSite": true,
+          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Jaipur_wall1.jpg/1280px-Jaipur_wall1.jpg",
+          "alt": "The rampart of the old city wall",
+          "source": {
+            "author": "Ritujodhani",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Jaipur_wall1.jpg"
+          }
         },
         {
           "id": "s4-ph4",
@@ -561,7 +676,8 @@
       "removal": null,
       "private": false,
       "parentId": null,
-      "ratings": 44
+      "ratings": 44,
+      "description": "The threshold on the east side of Jaipur Darwaza, a gate in the Parkota, the city wall of Jaipur. The wall was built of lime and brick around the planned city that Maharaja Sawai Jai Singh II founded in 1727, and originally had seven main gates. Its gateways mark the line between the walled city's bazaars and the newer city outside."
     },
     {
       "id": "s5",
@@ -576,22 +692,54 @@
         {
           "id": "s5-ph1",
           "credit": "u-c3",
-          "onSite": true
+          "onSite": true,
+          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/20191218_Stepwell_of_Nahargarh_Fort%2C_Jaipur%2C_1525_9308.jpg/1280px-20191218_Stepwell_of_Nahargarh_Fort%2C_Jaipur%2C_1525_9308.jpg",
+          "alt": "Stone steps descending into a stepwell at Nahargarh",
+          "source": {
+            "author": "Jakub Hałun",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:20191218_Stepwell_of_Nahargarh_Fort%2C_Jaipur%2C_1525_9308.jpg"
+          }
         },
         {
           "id": "s5-ph2",
           "credit": "u-a2",
-          "onSite": true
+          "onSite": true,
+          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/20191218_Stepwell_of_Nahargarh_Fort%2C_Jaipur%2C_1505_9271.jpg/1280px-20191218_Stepwell_of_Nahargarh_Fort%2C_Jaipur%2C_1505_9271.jpg",
+          "alt": "The stepwell's terraces and flights of steps",
+          "source": {
+            "author": "Jakub Hałun",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:20191218_Stepwell_of_Nahargarh_Fort%2C_Jaipur%2C_1505_9271.jpg"
+          }
         },
         {
           "id": "s5-ph3",
           "credit": "u-a4",
-          "onSite": true
+          "onSite": true,
+          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Stepwell_of_Nahargarh_Fort%2C_Jaipur%2C_20191218_1526_9311.jpg/1280px-Stepwell_of_Nahargarh_Fort%2C_Jaipur%2C_20191218_1526_9311.jpg",
+          "alt": "Looking across the stepwell from its upper terrace",
+          "source": {
+            "author": "Jakub Hałun",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Stepwell_of_Nahargarh_Fort%2C_Jaipur%2C_20191218_1526_9311.jpg"
+          }
         },
         {
           "id": "s5-ph4",
           "credit": "u-c1",
-          "onSite": false
+          "onSite": false,
+          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Stepwell_at_Nahargarh_Fort%2C_Jaipur%3B_January_2024.jpg/1280px-Stepwell_at_Nahargarh_Fort%2C_Jaipur%3B_January_2024.jpg",
+          "alt": "The stepwell at Nahargarh in winter",
+          "source": {
+            "author": "Noon Plastic",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Stepwell_at_Nahargarh_Fort%2C_Jaipur%3B_January_2024.jpg"
+          }
         },
         {
           "id": "s5-ph5",
@@ -659,7 +807,8 @@
       "removal": null,
       "private": false,
       "parentId": null,
-      "ratings": 29
+      "ratings": 29,
+      "description": "A terrace beside a stepwell at the foot of the Nahargarh hill, on the edge of the Aravalli Hills north of Jaipur's walled city. Nahargarh Fort, on the ridge above, once formed a defensive ring around the city with Amber Fort and Jaigarh Fort. Stepwells, or baori, are wells with long flights of steps down to the water, built across western India to store water through the dry season."
     },
     {
       "id": "s6",
@@ -674,22 +823,54 @@
         {
           "id": "s6-ph1",
           "credit": "u-a2",
-          "onSite": true
+          "onSite": true,
+          "src": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Johari_Bazar.jpg",
+          "alt": "Johari Bazaar, the jewellers' market",
+          "source": {
+            "author": "Ramesh Lalwani",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Johari_Bazar.jpg"
+          }
         },
         {
           "id": "s6-ph2",
           "credit": "u-a4",
-          "onSite": true
+          "onSite": true,
+          "src": "https://upload.wikimedia.org/wikipedia/commons/4/45/Derek_Blackadder_India_2005_%2828120001%29.jpg",
+          "alt": "A street temple on Johari Bazaar road",
+          "source": {
+            "author": "Derek Blackadder",
+            "license": "CC BY-SA 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Derek_Blackadder_India_2005_%2828120001%29.jpg"
+          }
         },
         {
           "id": "s6-ph3",
           "credit": "u-c1",
-          "onSite": true
+          "onSite": true,
+          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Jaipur_Feb_2020_089.jpg/1280px-Jaipur_Feb_2020_089.jpg",
+          "alt": "Pink arcaded shopfronts in the walled city",
+          "source": {
+            "author": "Yamen",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Jaipur_Feb_2020_089.jpg"
+          }
         },
         {
           "id": "s6-ph4",
           "credit": "u-c2",
-          "onSite": false
+          "onSite": false,
+          "src": "https://upload.wikimedia.org/wikipedia/commons/9/94/Johari-bazaar_0.jpg",
+          "alt": "Johari Bazaar on a postcard from about 1905",
+          "source": {
+            "author": "Paper Jewels (Raphael Tuck & Sons postcard)",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Johari-bazaar_0.jpg"
+          }
         },
         {
           "id": "s6-ph5",
@@ -742,7 +923,8 @@
       "removal": null,
       "private": false,
       "parentId": null,
-      "ratings": 33
+      "ratings": 33,
+      "description": "Steps along the raised plinth of a small temple on a lane off Johari Bazaar, the jewellers' market that runs south from Badi Chaupar to Sanganeri Gate. Street temples set on plinths are common along the bazaars of Jaipur's walled city, and their steps are often used as seating."
     },
     {
       "id": "s7",
@@ -757,12 +939,28 @@
         {
           "id": "s7-ph1",
           "credit": "u-a4",
-          "onSite": true
+          "onSite": true,
+          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Jaipur_03-2016_14_Kale_Hanuman_Ji_Temple.jpg/1280px-Jaipur_03-2016_14_Kale_Hanuman_Ji_Temple.jpg",
+          "alt": "Kale Hanuman Ji Temple in the walled city",
+          "source": {
+            "author": "A.Savin",
+            "license": "FAL",
+            "licenseUrl": "https://artlibre.org/licence/lal/en",
+            "url": "https://commons.wikimedia.org/wiki/File:Jaipur_03-2016_14_Kale_Hanuman_Ji_Temple.jpg"
+          }
         },
         {
           "id": "s7-ph2",
           "credit": "u-c1",
-          "onSite": true
+          "onSite": true,
+          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Lascar_Jaipur%2C_the_Pink_City_%284499845296%29.jpg/1280px-Lascar_Jaipur%2C_the_Pink_City_%284499845296%29.jpg",
+          "alt": "Pink façades in the walled city",
+          "source": {
+            "author": "Jorge Láscar",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Lascar_Jaipur%2C_the_Pink_City_%284499845296%29.jpg"
+          }
         },
         {
           "id": "s7-ph3",
@@ -820,7 +1018,8 @@
       "removal": null,
       "private": false,
       "parentId": null,
-      "ratings": 14
+      "ratings": 14,
+      "description": "A passage into a courtyard on a lane off Kishanpole Bazaar, which runs between Chhoti Chaupar and Kishanpole, a gate on the south side of Jaipur's walled city. The walled city was laid out on a grid in 1727, with straight bazaars along the main streets and narrower lanes behind them leading to houses and courtyards."
     },
     {
       "id": "s8",
@@ -835,17 +1034,41 @@
         {
           "id": "s8-ph1",
           "credit": "u-c1",
-          "onSite": true
+          "onSite": true,
+          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Sanganeri_Gate_Jaipur_2016.jpg/1280px-Sanganeri_Gate_Jaipur_2016.jpg",
+          "alt": "A gateway of the walled city, side view",
+          "source": {
+            "author": "Logawi",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Sanganeri_Gate_Jaipur_2016.jpg"
+          }
         },
         {
           "id": "s8-ph2",
           "credit": "u-c2",
-          "onSite": true
+          "onSite": true,
+          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Sanganeri_Gate.jpg/1280px-Sanganeri_Gate.jpg",
+          "alt": "The arch of a city gate",
+          "source": {
+            "author": "Lreis",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Sanganeri_Gate.jpg"
+          }
         },
         {
           "id": "s8-ph3",
           "credit": "u-c3",
-          "onSite": true
+          "onSite": true,
+          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Jaipur_wall2.jpg/1280px-Jaipur_wall2.jpg",
+          "alt": "A stretch of the city wall",
+          "source": {
+            "author": "Ritujodhani",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Jaipur_wall2.jpg"
+          }
         },
         {
           "id": "s8-ph4",
@@ -885,7 +1108,8 @@
       "removal": null,
       "private": false,
       "parentId": null,
-      "ratings": 15
+      "ratings": 15,
+      "description": "A niche on the west side of Jaipur Darwaza, a gate in the Parkota, the lime-and-brick wall that has enclosed Jaipur's walled city since its founding in 1727. The city's main bazaars run straight from the gates towards the chaupars, the squares at its centre."
     },
     {
       "id": "s9",
@@ -900,17 +1124,41 @@
         {
           "id": "s9-ph1",
           "credit": "u-c2",
-          "onSite": true
+          "onSite": true,
+          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Tripoliya_Bazaar_across_from_Tripolia_Pol_Gate.jpg/1280px-Tripoliya_Bazaar_across_from_Tripolia_Pol_Gate.jpg",
+          "alt": "Shopfronts on Tripolia Bazaar across from Tripolia Gate",
+          "source": {
+            "author": "Chainwit.",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Tripoliya_Bazaar_across_from_Tripolia_Pol_Gate.jpg"
+          }
         },
         {
           "id": "s9-ph2",
           "credit": "u-c3",
-          "onSite": true
+          "onSite": true,
+          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Tripolia_gate_near_Hawa_mahal_enterence_Gate_%2CJaipur.jpg/1280px-Tripolia_gate_near_Hawa_mahal_enterence_Gate_%2CJaipur.jpg",
+          "alt": "Tripolia Gate",
+          "source": {
+            "author": "Swapnil.Karambelkar",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Tripolia_gate_near_Hawa_mahal_enterence_Gate_%2CJaipur.jpg"
+          }
         },
         {
           "id": "s9-ph3",
           "credit": "u-a2",
-          "onSite": true
+          "onSite": true,
+          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Tripolia_Gate%2C_Jaipur.jpg/1280px-Tripolia_Gate%2C_Jaipur.jpg",
+          "alt": "Tripolia Gate from the bazaar",
+          "source": {
+            "author": "AnkitGuru1",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Tripolia_Gate%2C_Jaipur.jpg"
+          }
         }
       ],
       "questionnaire": {
@@ -935,7 +1183,8 @@
       "removal": null,
       "private": false,
       "parentId": null,
-      "ratings": 8
+      "ratings": 8,
+      "description": "An otla, the raised platform in front of a shop, on Tripolia Bazaar, the central market of Jaipur's walled city between Badi Chaupar and Chhoti Chaupar. The bazaar is named after Tripolia Gate, the main entrance to the City Palace on its north side. Otlas line the bazaar's arcaded shopfronts and serve as display space, seating and shelter."
     },
     {
       "id": "s10",
@@ -950,12 +1199,28 @@
         {
           "id": "s10-ph1",
           "credit": "u-a2",
-          "onSite": true
+          "onSite": true,
+          "src": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Chhoti_Chaupar_metro_station_%28Jaipur%29.jpg",
+          "alt": "The entrance to Chhoti Chaupar metro station",
+          "source": {
+            "author": "Sam2905",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Chhoti_Chaupar_metro_station_%28Jaipur%29.jpg"
+          }
         },
         {
           "id": "s10-ph2",
           "credit": "u-a4",
-          "onSite": true
+          "onSite": true,
+          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Jaipur_03-2016_38_Garh_Ganesh_Temple.jpg/1280px-Jaipur_03-2016_38_Garh_Ganesh_Temple.jpg",
+          "alt": "Garh Ganesh Temple on the hills above the walled city",
+          "source": {
+            "author": "A.Savin",
+            "license": "FAL",
+            "licenseUrl": "https://artlibre.org/licence/lal/en",
+            "url": "https://commons.wikimedia.org/wiki/File:Jaipur_03-2016_38_Garh_Ganesh_Temple.jpg"
+          }
         },
         {
           "id": "s10-ph3",
@@ -1025,7 +1290,8 @@
       "removal": null,
       "private": false,
       "parentId": null,
-      "ratings": 20
+      "ratings": 20,
+      "description": "A raised platform around a well at Chhoti Chaupar, also known as Amber Chowk, one of the two main squares of Jaipur's walled city, at the west end of Tripolia Bazaar. Chhoti Chaupar metro station, an underground station on the Pink Line of the Jaipur Metro, opened beneath the square in 2020."
     },
     {
       "id": "s11",
@@ -1040,7 +1306,15 @@
         {
           "id": "s11-ph1",
           "credit": "u-a4",
-          "onSite": true
+          "onSite": true,
+          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Jaipur-Samode_Haveli-20131017.jpg/1280px-Jaipur-Samode_Haveli-20131017.jpg",
+          "alt": "The doorway of Samode Haveli",
+          "source": {
+            "author": "Daniel Villafruela",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Jaipur-Samode_Haveli-20131017.jpg"
+          }
         },
         {
           "id": "s11-ph2",
@@ -1080,7 +1354,8 @@
       "removal": null,
       "private": true,
       "parentId": null,
-      "ratings": 5
+      "ratings": 5,
+      "description": "The entrance steps of a haveli on Gangori Bazaar, in the north of Jaipur's walled city. A haveli is a traditional townhouse of the Indian subcontinent; its raised entrance and gateway separate the private courtyard house from the street."
     },
     {
       "id": "s12",
@@ -1095,17 +1370,41 @@
         {
           "id": "s12-ph1",
           "credit": "u-c1",
-          "onSite": true
+          "onSite": true,
+          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Stepwell_of_Nahargarh_Fort%2C_Jaipur%2C_20191218_1505_9269.jpg/1280px-Stepwell_of_Nahargarh_Fort%2C_Jaipur%2C_20191218_1505_9269.jpg",
+          "alt": "Steps along the side of the stepwell",
+          "source": {
+            "author": "Jakub Hałun",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Stepwell_of_Nahargarh_Fort%2C_Jaipur%2C_20191218_1505_9269.jpg"
+          }
         },
         {
           "id": "s12-ph2",
           "credit": "u-c2",
-          "onSite": true
+          "onSite": true,
+          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Stepwell_of_Nahargarh_Fort%2C_Jaipur%2C_20191218_1525_9309.jpg/1280px-Stepwell_of_Nahargarh_Fort%2C_Jaipur%2C_20191218_1525_9309.jpg",
+          "alt": "The stepwell's lower steps",
+          "source": {
+            "author": "Jakub Hałun",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Stepwell_of_Nahargarh_Fort%2C_Jaipur%2C_20191218_1525_9309.jpg"
+          }
         },
         {
           "id": "s12-ph3",
           "credit": "u-c3",
-          "onSite": true
+          "onSite": true,
+          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Stepwell_at_Nahargarh_Fort.jpg/1280px-Stepwell_at_Nahargarh_Fort.jpg",
+          "alt": "The stepwell with the hills beyond",
+          "source": {
+            "author": "Manishgarg57",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Stepwell_at_Nahargarh_Fort.jpg"
+          }
         },
         {
           "id": "s12-ph4",
@@ -1178,7 +1477,8 @@
       "removal": null,
       "private": false,
       "parentId": null,
-      "ratings": 10
+      "ratings": 10,
+      "description": "Steps along the side of a stepwell at the foot of the Nahargarh hill, north of Jaipur's walled city. Stepwells were built mainly to cope with seasonal changes in the water supply, with steps that reach the water at whatever level it stands."
     },
     {
       "id": "s13",
@@ -1193,12 +1493,28 @@
         {
           "id": "s13-ph1",
           "credit": "u-c2",
-          "onSite": true
+          "onSite": true,
+          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Jaipur_03-2016_13_Jorawar_Singh_Gate.jpg/1280px-Jaipur_03-2016_13_Jorawar_Singh_Gate.jpg",
+          "alt": "The arch of a city gate",
+          "source": {
+            "author": "A.Savin",
+            "license": "FAL",
+            "licenseUrl": "https://artlibre.org/licence/lal/en",
+            "url": "https://commons.wikimedia.org/wiki/File:Jaipur_03-2016_13_Jorawar_Singh_Gate.jpg"
+          }
         },
         {
           "id": "s13-ph2",
           "credit": "u-c3",
-          "onSite": true
+          "onSite": true,
+          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Inde_Rajasthan_Jaipur_Porte_Ville_Rose_Sanganeri_Gate_-_panoramio.jpg/1280px-Inde_Rajasthan_Jaipur_Porte_Ville_Rose_Sanganeri_Gate_-_panoramio.jpg",
+          "alt": "A city gate in pink plaster",
+          "source": {
+            "author": "René Boulay",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Inde_Rajasthan_Jaipur_Porte_Ville_Rose_Sanganeri_Gate_-_panoramio.jpg"
+          }
         },
         {
           "id": "s13-ph3",
@@ -1261,7 +1577,8 @@
       "removal": null,
       "private": false,
       "parentId": "s4",
-      "ratings": 20
+      "ratings": 20,
+      "description": "A stone ledge inside the arch of Jaipur Darwaza, a gate in the city wall of Jaipur. The wall and its gates were built around the planned city founded by Maharaja Sawai Jai Singh II in 1727; the depth of the gateway makes its passage a shaded place on the route between the walled city and the city outside."
     },
     {
       "id": "s14",
@@ -1276,12 +1593,28 @@
         {
           "id": "s14-ph1",
           "credit": "u-c3",
-          "onSite": true
+          "onSite": true,
+          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Jaipur_wall_3.jpg/1280px-Jaipur_wall_3.jpg",
+          "alt": "The city wall beside the road",
+          "source": {
+            "author": "Ritujodhani",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Jaipur_wall_3.jpg"
+          }
         },
         {
           "id": "s14-ph2",
           "credit": "u-a2",
-          "onSite": true
+          "onSite": true,
+          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Jaipur_wall_4.jpg/1280px-Jaipur_wall_4.jpg",
+          "alt": "The city wall and its battlements",
+          "source": {
+            "author": "Ritujodhani",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Jaipur_wall_4.jpg"
+          }
         },
         {
           "id": "s14-ph3",
@@ -1316,7 +1649,8 @@
       "removal": null,
       "private": false,
       "parentId": null,
-      "ratings": 9
+      "ratings": 9,
+      "description": "Steps beside a tea stall just outside Jaipur Darwaza, a gate in the city wall of Jaipur. Shops and stalls have been built against much of the wall, which has more than 3,100 encroachments along its length."
     },
     {
       "id": "s15",
@@ -1331,7 +1665,15 @@
         {
           "id": "s15-ph1",
           "credit": "u-a2",
-          "onSite": true
+          "onSite": true,
+          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Courtyard_of_Samode_Haveli%2C_Jaipur.jpg/1280px-Courtyard_of_Samode_Haveli%2C_Jaipur.jpg",
+          "alt": "The courtyard of Samode Haveli",
+          "source": {
+            "author": "Richard Moross",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Courtyard_of_Samode_Haveli%2C_Jaipur.jpg"
+          }
         },
         {
           "id": "s15-ph2",
@@ -1376,7 +1718,8 @@
       "removal": null,
       "private": false,
       "parentId": "s2",
-      "ratings": 7
+      "ratings": 7,
+      "description": "A wall niche with a water tap in the courtyard of a haveli near Chandpole, the western gate of Jaipur's walled city. A haveli is a traditional townhouse of the Indian subcontinent, built around open courtyards; the word comes from the Arabic hawali, meaning a partition or private space."
     },
     {
       "id": "s16",
@@ -1575,12 +1918,28 @@
         {
           "id": "s17-ph2",
           "credit": "u-c2",
-          "onSite": true
+          "onSite": true,
+          "src": "https://upload.wikimedia.org/wikipedia/commons/6/66/JKK_08.jpg",
+          "alt": "Jawahar Kala Kendra",
+          "source": {
+            "author": "Sanyam Bahga",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+            "url": "https://commons.wikimedia.org/wiki/File:JKK_08.jpg"
+          }
         },
         {
           "id": "s17-ph3",
           "credit": "u-c3",
-          "onSite": true
+          "onSite": true,
+          "src": "https://upload.wikimedia.org/wikipedia/commons/4/48/Central_courtyard%2C_Jawahar_Kala_Kendra%2C_Jaipur%2C_Rajasthan.jpg",
+          "alt": "The central courtyard of Jawahar Kala Kendra",
+          "source": {
+            "author": "Meena Kadri",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Central_courtyard%2C_Jawahar_Kala_Kendra%2C_Jaipur%2C_Rajasthan.jpg"
+          }
         }
       ],
       "questionnaire": {
@@ -1605,7 +1964,8 @@
       "removal": null,
       "private": false,
       "parentId": null,
-      "ratings": 11
+      "ratings": 11,
+      "description": "A shaded gallery along the north side of the amphitheatre at Jawahar Kala Kendra, the multi-arts centre in Jaipur designed by Charles Correa. Its plan of nine squares draws on the Vastu Vidya and on the original plan of the walled city of Jaipur."
     }
   ],
   "redesigns": [

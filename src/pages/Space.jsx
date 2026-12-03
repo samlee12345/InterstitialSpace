@@ -5,7 +5,7 @@ import { EditModal } from './Architect.jsx';
 import { celebrate } from '../components/Confetti.jsx';
 import { useDemo } from '../state/DemoContext.jsx';
 import { Badge, Banner, Button, Choice, Empty, FileDrop, FormActions, Icon, ImageBox, Input, Mine, Modal, Opt, Page, Select, StatusBadges, Steps, TabPanel, Tabs } from '../components/ui.jsx';
-import { ContestBadge, ContestPlans, GatheringBadge, activeContest, coverPhoto, photoCredit, RedesignCard, SpaceCard, UserLink, contestStatus, contestWinner, typeLabel, upgradePct, spaceRef } from '../components/domain.jsx';
+import { ContestBadge, ContestPlans, GatheringBadge, activeContest, coverPhoto, photoCredit, PhotoSource, RedesignCard, SpaceCard, UserLink, contestStatus, contestWinner, typeLabel, upgradePct, spaceRef } from '../components/domain.jsx';
 import { Dropdown } from '../components/Shell.jsx';
 import { ReviewForm } from './Moderation.jsx';
 import { timeAgo } from '../lib/time.js';
@@ -580,7 +580,7 @@ function ExpPhotos({ photos, by }) {
       {ph && (
         <Modal title={`Photo ${open + 1} of ${photos.length}`} onClose={() => setOpen(null)} wide>
           <div className="photo-view"><ImageBox label={`Photo ${open + 1}`} src={ph.src} alt={ph.alt} fit="contain" /></div>
-          <p className="small muted">{ph.alt ? `${ph.alt}. ` : ''}By {get.user(by)?.name || 'a member'}.</p>
+          <p className="small muted">{ph.alt ? `${ph.alt}. ` : ''}{ph.source ? <><PhotoSource photo={ph} /> Shared by {get.user(by)?.name || 'a member'}.</> : <>By {get.user(by)?.name || 'a member'}.</>}</p>
           {photos.length > 1 && (
             <FormActions>
               <Button onClick={() => step(-1)}>Previous</Button>
@@ -822,7 +822,7 @@ function Header({ space, onReport, onDesignate, onModerate, onAddExperience, has
       {layout === 'portrait' && (
         <figure className="space-head-photo photo-card">
           <ImageBox label="Photo of the space (portrait)" shape="portrait" src={coverPhoto(space)?.src} alt={coverPhoto(space)?.alt} />
-          {creditId && get.user(creditId) && <figcaption className="photo-credit">Provided by: <UserLink id={creditId} you={false} /></figcaption>}
+          {creditId && get.user(creditId) && <figcaption className="photo-credit">Provided by: <UserLink id={creditId} you={false} />{coverPhoto(space)?.source && <> <PhotoSource photo={coverPhoto(space)} /></>}</figcaption>}
         </figure>
       )}
       {layout === 'strip' && (

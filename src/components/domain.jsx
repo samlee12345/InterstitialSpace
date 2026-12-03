@@ -58,10 +58,24 @@ function Stat({ icon, n, label }) {
 export const coverPhoto = (space) => space?.photos?.find((p) => p.src) || null;
 
 // Round 40: a short description for cards and the map card. A real place with a
-// Wikipedia article uses its lead (credited); everything else uses how people say it feels.
+// Wikipedia article uses its lead (credited). Round 48: the seed spaces carry an
+// encyclopedia-style description of the place; spaces added in the demo fall back to how
+// people say it feels.
 export function spaceDescription(space) {
   if (isJkk(space)) return { text: JKK_WIKI.text, source: JKK_WIKI };
-  return { text: space?.questionnaire?.feelings || '', source: null };
+  return { text: space?.description || space?.questionnaire?.feelings || '', source: null };
+}
+
+// Round 48: seed photos from Wikimedia Commons carry their author and licence, which must be
+// shown wherever the photo is credited.
+export function PhotoSource({ photo }) {
+  const src = photo?.source;
+  if (!src) return null;
+  return (
+    <span className="photo-source">
+      Photo: {src.author}, <a href={src.licenseUrl} target="_blank" rel="noopener noreferrer">{src.license}</a>, via <a href={src.url} target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>.
+    </span>
+  );
 }
 
 // Who to credit for the cover photo ("Provided by").

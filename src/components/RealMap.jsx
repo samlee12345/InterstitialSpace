@@ -1,4 +1,4 @@
-// A real map (round 21): Leaflet with OpenStreetMap data (CARTO tiles since round 47), shown in greyscale (CSS) to fit the prototype.
+// A real map (round 21): Leaflet with OpenStreetMap data (OpenStreetMap tiles, Esri fallback; round 48), shown in greyscale (CSS) to fit the prototype.
 // It keeps the old placeholder map's props, so the landing page, Browse and the
 // contest space picker work unchanged. Pins are still our own buttons and links,
 // drawn over the map at each space's real coordinates, so they keep their names,
@@ -7,13 +7,14 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import L from 'leaflet';
 
-// Round 47: OpenStreetMap's own tile server started refusing the live site, so the map was
-// blank. CARTO's light basemap (OpenStreetMap data, free with credit) is now first; if its
-// tiles fail, the map switches to OpenStreetMap's tiles.
+// Round 47 moved to CARTO's light basemap after OpenStreetMap refused the live site. Round 48:
+// CARTO now needs an API key and stamps "API key required" on keyless tiles (they still load,
+// so the fallback never fired). OpenStreetMap's tiles load for the site again, so they are
+// first; if they fail, the map switches to Esri's World Street Map (keyless, credited).
 const OSM_CREDIT = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors';
 const TILE_SOURCES = [
-  { url: 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', subdomains: 'abcd', attribution: `${OSM_CREDIT} &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener noreferrer">CARTO</a>` },
   { url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', subdomains: 'abc', attribution: OSM_CREDIT },
+  { url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', subdomains: 'abc', attribution: 'Tiles &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors' },
 ];
 // Adds the first tile source; after a few failed tiles with none loaded, swaps to the next.
 function addTiles(m, extra = {}, i = 0) {

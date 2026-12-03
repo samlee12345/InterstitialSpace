@@ -12,7 +12,8 @@ def run():
         # Map tiles come from OpenStreetMap; serve a blank tile so tests run offline and stay deterministic.
         blank_png = bytes.fromhex("89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000d4944415478da63f8ffff3f0005fe02fea7d6a4c50000000049454e44ae426082")
         pg.route("**/tile.openstreetmap.org/**", lambda route: route.fulfill(status=200, content_type="image/png", body=blank_png))
-        pg.route("**/*.basemaps.cartocdn.com/**", lambda route: route.fulfill(status=200, content_type="image/png", body=blank_png))   # round 47: CARTO tiles
+        pg.route("**/server.arcgisonline.com/**", lambda route: route.fulfill(status=200, content_type="image/png", body=blank_png))   # round 48: Esri fallback tiles
+        pg.route("**/upload.wikimedia.org/**", lambda route: route.fulfill(status=200, content_type="image/png", body=blank_png))   # round 48: Commons photos
         pg.on("pageerror", lambda e: errors.append(f"pageerror: {e} @ {pg.url} :: {(e.stack or '')[:300]}"))
         pg.on("console", lambda m: errors.append(f"console: {m.text}") if m.type == "error" else None)
         pg.set_default_timeout(6000)
@@ -2336,7 +2337,25 @@ def run():
         assert pg.locator(".coop-band").evaluate("e => getComputedStyle(e).alignItems") == "center"
         expect(pg.get_by_role("link", name="See all spaces")).to_contain_text("→")
         expect(pg.locator(".leaflet-tile-pane").first).to_be_attached()                          # map tiles layer present
-        step("round 47: moderator progress in the account menu, square unread count, locate beside search, one-line step titles, co-op centred, arrow links, CARTO map tiles")
+        step("round 47: moderator progress in the account menu, square unread count, locate beside search, one-line step titles, co-op centred, arrow links, map tiles")
+
+        # round 48: map tiles without the CARTO watermark, Commons photos, encyclopedia-style descriptions
+        pg.goto(BASE + "/")
+        tiles = pg.locator(".leaflet-tile-pane img")
+        expect(tiles.first).to_be_attached()
+        assert all("cartocdn" not in (t.get_attribute("src") or "") for t in tiles.all())
+        assert "tile.openstreetmap.org" in (tiles.first.get_attribute("src") or "")
+        pg.goto(BASE + "/browse")
+        expect(pg.get_by_text("Protected, slightly hidden")).to_have_count(0)                      # feelings no longer stand in for descriptions
+        pg.goto(BASE + "/space/s2")
+        img = pg.locator(".space-head-photo img")
+        expect(img).to_have_attribute("src", re.compile(r"upload\.wikimedia\.org"))
+        cap = pg.locator(".space-head-photo .photo-credit")
+        expect(cap).to_contain_text("Provided by:")
+        expect(cap.locator(".photo-source")).to_contain_text("Gannu03")
+        expect(cap.get_by_role("link", name="CC BY-SA 4.0")).to_have_attribute("href", re.compile("creativecommons.org"))
+        expect(cap.get_by_role("link", name="Wikimedia Commons")).to_have_attribute("href", re.compile("commons.wikimedia.org/wiki/File:Chandpole"))
+        step("round 48: OpenStreetMap tiles (Esri fallback, no CARTO), Commons photos credited with author and licence, Wikipedia-style descriptions")
 
         # every route loads for every role without errors
         routes = ["/", "/browse", "/space/s1", "/space/s1?tab=library", "/space/s1?tab=diagram", "/space/new", "/item/r1", "/item/m1", "/checkout?item=r4&rights=licence",

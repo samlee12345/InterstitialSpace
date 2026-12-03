@@ -200,6 +200,16 @@ been added. Use it to click through long forms quickly in the demo.
   timeline), on the contest page and on the space page.
 - **Map pins** are plain: solid for approved spaces, dashed and hollow for
   pending ones. Space cards show votes, redesigns and photos.
+- **Round 48.** Sam's map notes (Dec 3). The "API key required" stamp on
+  the map came from CARTO, which now needs an API key and watermarks keyless
+  tiles instead of refusing them, so the round 47 fallback never fired. Maps
+  are back on OpenStreetMap's tiles, which load for the live site again, and
+  switch to Esri's World Street Map if they fail. Every seed space now has
+  real photos of its area from Wikimedia Commons (43 in all, hotlinked), each
+  credited with its author and licence on the space page and in the photo
+  viewer. Cards and the map card show an encyclopedia-style description of
+  the place instead of how people said it felt; Jawahar Kala Kendra keeps its
+  Wikipedia lead, and spaces added in the demo still fall back to feelings.
 - **Round 47.** Sam's landing notes. The map was blank on the live site because
   OpenStreetMap's tile server refused it; maps now load CARTO's light
   basemap (OpenStreetMap data, credited) and fall back to OpenStreetMap's
