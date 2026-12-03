@@ -200,6 +200,13 @@ been added. Use it to click through long forms quickly in the demo.
   timeline), on the contest page and on the space page.
 - **Map pins** are plain: solid for approved spaces, dashed and hollow for
   pending ones. Space cards show votes, redesigns and photos.
+- **Round 54.** Sam's notes (Dec 3). "Fill the concept" in Demo controls ›
+  Walkthrough › On this page fills a round 1 entry in one go (title,
+  statement, concept sheet, terms; the amphitheatre contest gets the jaali
+  canopy concept). The On this page box is sticky, so its buttons stay in
+  view while the walkthrough scrolls. The other notes in this batch (sample
+  files on entries, Fill the contest request, a redesign after fast forward)
+  were already live from round 53.
 - **Round 53.** Sam's notes (Dec 3). On contest entries (round 1 concept
   and round 2 proposal), the "Add sample file" buttons moved off the page into
   Demo controls › Walkthrough › On this page, one per empty file field

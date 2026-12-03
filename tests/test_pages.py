@@ -2421,6 +2421,19 @@ def run():
         expect(pg.get_by_role("heading", name="Request sent")).to_be_visible()
         step("round 53: concept and proposal sample files in Demo controls › Walkthrough; Fill the contest request")
 
+        # round 54: fill the concept from Demo controls; the On this page box is sticky
+        role("Architect")
+        pg.goto(BASE + "/contest/c3/enter")
+        if pg.locator(".demo-drawer").count() == 0: pg.locator(".demo-pill").click()
+        pg.locator("#demo-tab-walkthrough").click()
+        assert pg.locator(".demo-page-actions").evaluate("b => getComputedStyle(b).position") == "sticky"
+        walk_action("Fill the concept", close=True)
+        expect(pg.get_by_label("Title")).not_to_have_value("")
+        expect(pg.locator("main .files")).to_contain_text("concept-sheet.pdf")
+        pg.locator("main").get_by_role("button", name=re.compile("submit", re.I)).last.click()
+        expect(pg).to_have_url(re.compile(r"#/contest/c3$"))
+        step("round 54: Fill the concept in Demo controls › Walkthrough; On this page stays in view")
+
         # every route loads for every role without errors
         routes = ["/", "/browse", "/space/s1", "/space/s1?tab=library", "/space/s1?tab=diagram", "/space/new", "/item/r1", "/item/m1", "/checkout?item=r4&rights=licence",
                   "/purchase/p-seed1", "/purchases", "/portfolio", "/architect/u-a2", "/ranking", "/contests", "/contest/c1", "/contest/c2", "/contest/request",

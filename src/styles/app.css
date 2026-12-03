@@ -312,6 +312,8 @@ main:focus { outline: none; }
 .demo-title { font-size: var(--text-md); }
 /* Round 51: demo shortcuts for the page you're on, above the tabs */
 .demo-page-actions { padding: var(--space-3); border: var(--border-thin) solid var(--color-border); background: var(--color-sunken); }
+/* Round 54: stays in view while the walkthrough scrolls under it */
+.demo-drawer-body > .demo-page-actions { position: sticky; top: calc(var(--space-4) * -1); z-index: 2; box-shadow: 0 var(--space-2) 0 var(--color-surface); }
 .demo-drawer-body { flex: 1; overflow-y: auto; padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-5); }
 .demo-h { font-size: var(--text-sm); }
 .demo-roles { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-1); }

@@ -8,6 +8,7 @@ import { Collaborators, Crumbs, ELIGIBILITY } from '../components/domain.jsx';
 import { useChoices } from '../design/choices.js';
 import { RIGHTS } from '../lib/rights.js';
 import { POINTS } from '../lib/points.js';
+import { usePageDemoAction } from '../demo/pageActions.js';
 
 function Guard({ children }) {
   const { id } = useParams();
@@ -401,6 +402,13 @@ function ConceptEntry({ contest, space }) {
   const [err, setErr] = useState('');
   const words = f.statement.trim() ? f.statement.trim().split(/\s+/).length : 0;
   const fee = !user.paid;
+  // Round 54: Demo controls › Walkthrough › On this page fills the whole concept.
+  usePageDemoAction('concept-fill', !(f.title && f.statement && f.files.length && f.agree) ? { label: 'Fill the concept', run: () => {
+    setErr('');
+    setF((cur) => (isJkk(space)
+      ? { ...cur, title: 'Jaali canopy over the upper landing', statement: 'A perforated stone canopy along the north edge of the kund that shades the top steps at midday and lets the breeze through. It hangs from the existing coping, so the open-to-sky centre and the sandstone steps stay as Correa built them, and it can be cut and fixed by local stone carvers within the budget.', files: ['concept-sheet.pdf'], agree: true }
+      : { ...cur, title: `Shade and seating for ${space.name}`, statement: `A light canopy and a run of built-in seats along one edge of ${space.name}, so people can stop out of the sun without blocking the way through. Local materials, simple joints, buildable in one season within the budget.`, files: ['concept-sheet.pdf'], agree: true }));
+  } } : null);
   const submit = () => {
     if (!f.title.trim()) return setErr('Give your concept a title.');
     if (!f.statement.trim()) return setErr('Add a short statement about the idea.');
