@@ -1799,6 +1799,7 @@ def run():
         expect(pg).to_have_url(re.compile(r"#/space/"))
         assert pg.evaluate("window.__confetti || 0") == c0 + 1   # round 38: confetti for the build
         expect(pg.locator(".space-head .badge", has_text="Redesigned")).to_be_visible()
+        expect(pg.locator(".space-head-photo img")).to_have_attribute("src", re.compile("open-square-lawn"))   # round 55: a different photo after the update
         expect(pg.locator(".space-head").get_by_text(re.compile("built from “Jaali canopy"))).to_be_visible()
         # round 40: the site-wide winner banner now says it was rebuilt, and links to the redesign
         wb = pg.locator(".winner-banner")

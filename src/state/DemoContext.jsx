@@ -625,9 +625,18 @@ function reducer(s, a) {
       if (a.ok) {
         // Everything contributed so far moves to Archived; the space starts a new round.
         const round = { date: today(), reason: r.text, votes: sp.votes, ratings: sp.ratings, photos: sp.photos, diagrams: sp.diagrams };
+        // Round 55: the new round opens with the reporter's photo of the space as it is now, so
+        // the header shows a different image from the archived one. The amphitheatre uses another
+        // of Sam's photos; other spaces use a different photo from the archived round, if any.
+        const oldCover = sp.photos.find((p) => p.src);
+        const pick = isJkk(sp)
+          ? JKK_EXPERIENCE_PHOTOS['u-c2'][0]
+          : [...sp.photos, ...(sp.archive || []).flatMap((x) => x.photos || [])].find((p) => p.src && p.src !== oldCover?.src);
+        const fresh = pick ? [{ id: `ph-up-${n.seq}`, src: pick.src, alt: pick.alt, source: pick.source, credit: r.by, onSite: true }] : [];
         n = {
           ...n,
-          spaces: mapById(n.spaces, sp.id, (x) => ({ ...x, votes: 0, ratings: 0, photos: [], diagrams: [], archive: [round, ...(x.archive || [])], updatedAt: today() })),
+          seq: n.seq + 1,
+          spaces: mapById(n.spaces, sp.id, (x) => ({ ...x, votes: 0, ratings: 0, photos: fresh, diagrams: [], archive: [round, ...(x.archive || [])], updatedAt: today() })),
           comments: n.comments.map((c) => (c.spaceId === sp.id && !c.archived ? { ...c, archived: round.date } : c)),
           redesigns: n.redesigns.map((x) => (x.spaceId === sp.id && !x.archived ? { ...x, archived: round.date } : x)),
           models: n.models.map((m) => (m.spaceId === sp.id && !m.archived ? { ...m, archived: round.date } : m)),

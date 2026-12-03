@@ -200,6 +200,12 @@ been added. Use it to click through long forms quickly in the demo.
   timeline), on the contest page and on the space page.
 - **Map pins** are plain: solid for approved spaces, dashed and hollow for
   pending ones. Space cards show votes, redesigns and photos.
+- **Round 55.** Sam's note (Dec 3): once a reported update is confirmed and
+  everything is archived, the space's new round opens with a different photo,
+  credited to the member who reported it. The amphitheatre shows Sam's photo
+  of the open square at dusk (open-square-lawn) instead of the reading-on-the-
+  steps photo; other spaces use another of their photos that isn't the old
+  cover, if they have one.
 - **Round 54.** Sam's notes (Dec 3). "Fill the concept" in Demo controls ›
   Walkthrough › On this page fills a round 1 entry in one go (title,
   statement, concept sheet, terms; the amphitheatre contest gets the jaali
