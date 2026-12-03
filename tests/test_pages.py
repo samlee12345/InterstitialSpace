@@ -1727,6 +1727,10 @@ def run():
         expect(nxt).to_contain_text(re.compile("Hand in full proposals", re.I))
         switch("architect")
         pg.goto(BASE + f"/contest/{cid}/enter")
+        expect(pg.get_by_text("Bill of quantities", exact=True)).to_be_visible()
+        pg.get_by_role("button", name=re.compile("Add sample file")).first.click()
+        pg.locator("main").get_by_role("button", name="Submit proposal").click()
+        expect(pg.get_by_text("Add your bill of quantities.")).to_be_visible()                 # round 50: required
         pg.get_by_role("button", name=re.compile("Add sample file")).last.click()
         cb = pg.get_by_role("checkbox")
         if cb.count(): cb.last.check()
@@ -2366,6 +2370,14 @@ def run():
         for name in ["Jantar Mantar", "Badi Chaupar", "Govind Devji Temple", "Chandni Chowk"]:
             expect(pg.locator("main a.card", has_text=name).first.locator("img")).to_have_attribute("src", re.compile(r"demo/places/"))
         step("round 49: team photos as covers for Chand Pol Bazaar, Badi Chaupar, Jantar Mantar, Govind Devji, Jaleb Chowk, Tripolia Gate, Isarlat, Atish Market, Chandni Chowk")
+
+        # round 50: the brief asks the shortlist for a bill of quantities, and round 2 requires one
+        pg.goto(BASE + "/contest/c1")
+        sub = pg.locator("section", has=pg.get_by_role("heading", name="What to submit"))
+        expect(sub).to_contain_text("bill of quantities")
+        expect(sub).to_contain_text("One concept sheet")
+        expect(pg.locator(".rounds")).to_contain_text("with a bill of quantities")
+        step("round 50: competition brief requires a bill of quantities with full proposals; judges see it")
 
         # every route loads for every role without errors
         routes = ["/", "/browse", "/space/s1", "/space/s1?tab=library", "/space/s1?tab=diagram", "/space/new", "/item/r1", "/item/m1", "/checkout?item=r4&rights=licence",

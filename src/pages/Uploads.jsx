@@ -455,11 +455,14 @@ function ProposalEntry({ contest, space, entry }) {
   const { dispatch } = useDemo();
   const nav = useNavigate();
   const [files, setFiles] = useState([]);
+  const [boq, setBoq] = useState([]);
   const [text, setText] = useState(entry.statement || '');
   const [err, setErr] = useState('');
+  const [boqErr, setBoqErr] = useState('');
   const submit = () => {
     if (!files.length) return setErr('Add your drawings.');
-    dispatch({ type: 'SUBMIT_PROPOSAL', contestId: contest.id, entryId: entry.id, proposal: { files, text: text.trim(), date: new Date().toISOString().slice(0, 10) } });
+    if (!boq.length) return setBoqErr('Add your bill of quantities.');
+    dispatch({ type: 'SUBMIT_PROPOSAL', contestId: contest.id, entryId: entry.id, proposal: { files, boq, text: text.trim(), date: new Date().toISOString().slice(0, 10) } });
     celebrate();
     return nav(`/contest/${contest.id}`, { replace: true });
   };
@@ -472,6 +475,7 @@ function ProposalEntry({ contest, space, entry }) {
       </div>
       <div className="stack">
         <FileDrop label="Drawings" files={files} onChange={(v) => { setFiles(v); setErr(''); }} accept={[...REDESIGN_FILES, '.pdf']} samples={['plan.dwg', 'section.dwg', 'proposal-boards.pdf']} error={err} />
+        <FileDrop label="Bill of quantities" files={boq} onChange={(v) => { setBoq(v); setBoqErr(''); }} accept={['.xlsx', '.xls', '.csv', '.pdf']} samples={['bill-of-quantities.xlsx']} error={boqErr} hint="Required. Every material and item of work, with its unit, quantity and rate, so the co-host can price and tender the build." />
         <Input label="Description" textarea rows={5} value={text} onChange={(e) => setText(e.target.value)} hint="How the proposal develops your concept." />
         <FormActions><Button to={`/contest/${contest.id}`}>Cancel</Button><Button variant="primary" onClick={submit}>Submit proposal</Button></FormActions>
       </div>

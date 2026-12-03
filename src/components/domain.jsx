@@ -287,7 +287,7 @@ export function ContestRounds({ contest: c }) {
   const items = [
     ['Round 1: concepts due', fmtD(c.deadline), `Open to every eligible architect. A light submission: one concept sheet and a short statement.`],
     ['Shortlist announced', '', `The co-host picks ${c.shortlistSize} ${c.shortlistSize === 1 ? 'entry' : 'entries'}. Each shortlisted architect is paid ${c.shortlistPay} to develop the idea.`],
-    ['Round 2: full proposals due', fmtD(c.deadline2), 'Shortlisted architects develop their concept into drawings the co-host can build from.'],
+    ['Round 2: full proposals due', fmtD(c.deadline2), 'Shortlisted architects develop their concept into drawings the co-host can build from, with a bill of quantities.'],
     ['Winner announced', '', `The winner receives the ${c.prize} prize and sells the design to the co-host. Everyone else keeps their rights and can publish in the Redesign Library.`],
   ];
   return (

@@ -200,6 +200,15 @@ been added. Use it to click through long forms quickly in the demo.
   timeline), on the contest page and on the space page.
 - **Map pins** are plain: solid for approved spaces, dashed and hollow for
   pending ones. Space cards show votes, redesigns and photos.
+- **Round 50.** Sam's note (Dec 3): competition briefs require a bill of
+  quantities. Every contest page now has a "What to submit" section under the
+  brief: round 1 is one concept sheet and a statement of up to 300 words;
+  round 2's full proposal is drawings the co-host can build from plus a bill
+  of quantities (every material and item of work with unit, quantity and
+  rate), and proposals without one can't be judged. The round 2 upload has a
+  required Bill of quantities field (.xlsx, .xls, .csv, .pdf), the judging
+  view lists it beside the drawings, and the timeline, contest list and How
+  it works copy mention it.
 - **Round 49.** Sam's own photos (Dec 3). Nine seed spaces are now real
   places in the walled city, each with the team's photo as its cover (cropped
   from the report figures) and a Wikipedia-style description: Jantar Mantar

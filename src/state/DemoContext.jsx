@@ -229,7 +229,7 @@ function reducer(s, a) {
     case 'DEMO_PROPOSALS':
       return toast({
         ...s,
-        contests: mapById(s.contests, a.contestId, (x) => ({ ...x, entries: x.entries.map((e) => (x.shortlist.includes(e.id) && !e.proposal ? { ...e, proposal: { files: ['plan.pdf', 'section.pdf', 'view.jpg'], date: today() } } : e)) })),
+        contests: mapById(s.contests, a.contestId, (x) => ({ ...x, entries: x.entries.map((e) => (x.shortlist.includes(e.id) && !e.proposal ? { ...e, proposal: { files: ['plan.pdf', 'section.pdf', 'view.jpg'], boq: ['bill-of-quantities.xlsx'], date: today() } } : e)) })),
       }, 'Full proposals received from the rest of the shortlist');
     case 'TOAST':
       return toast(s, a.text);

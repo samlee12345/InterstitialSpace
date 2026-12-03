@@ -2295,13 +2295,19 @@
           "id": "e7",
           "architectId": "u-a3",
           "title": "Channels under the treads",
-          "submittedAt": "2026-10-28"
+          "submittedAt": "2026-10-28",
+          "boq": [
+            "bill-of-quantities.xlsx"
+          ]
         },
         {
           "id": "e8",
           "architectId": "u-a4",
           "title": "Raised plinth edge",
-          "submittedAt": "2026-11-08"
+          "submittedAt": "2026-11-08",
+          "boq": [
+            "bill-of-quantities.xlsx"
+          ]
         }
       ],
       "entryFee": "$25",
@@ -2337,13 +2343,19 @@
           "id": "e9",
           "architectId": "u-a2",
           "title": "Benches in the arch",
-          "submittedAt": "2026-08-12"
+          "submittedAt": "2026-08-12",
+          "boq": [
+            "bill-of-quantities.xlsx"
+          ]
         },
         {
           "id": "e10",
           "architectId": "u-a3",
           "title": "Waiting wall",
-          "submittedAt": "2026-08-20"
+          "submittedAt": "2026-08-20",
+          "boq": [
+            "bill-of-quantities.xlsx"
+          ]
         },
         {
           "id": "e11",
@@ -2360,7 +2372,10 @@
             "Canopy and shade",
             "Water and drainage"
           ],
-          "cost": "$5,000 to $25,000"
+          "cost": "$5,000 to $25,000",
+          "boq": [
+            "bill-of-quantities.xlsx"
+          ]
         }
       ],
       "plans": [
@@ -2419,13 +2434,19 @@
           "id": "e12",
           "architectId": "u-a4",
           "title": "Canopy of stretched cotton",
-          "submittedAt": "2026-06-14"
+          "submittedAt": "2026-06-14",
+          "boq": [
+            "bill-of-quantities.xlsx"
+          ]
         },
         {
           "id": "e13",
           "architectId": "u-a2",
           "title": "Stone pergola",
-          "submittedAt": "2026-06-25"
+          "submittedAt": "2026-06-25",
+          "boq": [
+            "bill-of-quantities.xlsx"
+          ]
         }
       ],
       "plans": [

@@ -178,7 +178,7 @@ export function Choice({ name, value, checked, onChange, disabled, title, childr
 }
 
 // File picker. Real files can be chosen (only their names are kept), or sample names added in one click.
-export function FileDrop({ label, files, onChange, samples = ['drawings.pdf', 'model.3dm'], error, accept }) {
+export function FileDrop({ label, files, onChange, samples = ['drawings.pdf', 'model.3dm'], error, accept, hint }) {
   const ref = useRef(null);
   const [refused, setRefused] = useState([]);
   // With `accept` (e.g. ['.dwg', '.dxf']) other file types are refused with a message.
@@ -190,6 +190,7 @@ export function FileDrop({ label, files, onChange, samples = ['drawings.pdf', 'm
   return (
     <div className="field">
       <span className="label">{label}</span>
+      {hint && <span className="small muted">{hint}</span>}
       <div className="drop">
         <div className="row">
           <Button onClick={() => ref.current.click()}>Choose files</Button>

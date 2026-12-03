@@ -78,6 +78,13 @@ export function Contest() {
             </section>
           )}
           <section className="stack-sm"><h2>Brief</h2><p className="prose">{c.brief}</p></section>
+          <section className="stack-sm" aria-labelledby="submit-h">
+            <h2 id="submit-h">What to submit</h2>
+            <dl className="dl">
+              <dt>Round 1: concept</dt><dd>One concept sheet and a statement of up to 300 words.</dd>
+              <dt>Round 2: full proposal (shortlist)</dt><dd>Drawings the co-host can build from (plans, sections, views) and a bill of quantities: every material and item of work, with its unit, quantity and rate, so the co-host can price and tender the build. Proposals without a bill of quantities can’t be judged.</dd>
+            </dl>
+          </section>
           <section className="stack-sm">
             <h2>Site</h2>
             <Link to={`/space/${space.id}`} className="card card-link">
@@ -115,7 +122,7 @@ export function Contest() {
           <hr className="rule" />
           <dl className="dl">
             <dt>Round 1 deadline</dt><dd>{fmtDate(c.deadline)}<br /><span className="xs muted">Concepts from anyone eligible</span></dd>
-            <dt>Round 2 deadline</dt><dd>{fmtDate(c.deadline2)}<br /><span className="xs muted">Full proposals from the shortlist</span></dd>
+            <dt>Round 2 deadline</dt><dd>{fmtDate(c.deadline2)}<br /><span className="xs muted">Full proposals from the shortlist, with a bill of quantities</span></dd>
             <dt>Co-host</dt><dd>{c.coHost}</dd>
             <dt>Who can enter</dt><dd>{rule.text}</dd>
             <dt>Entry fee</dt><dd>Free for paid members, {c.entryFee} for others</dd>
@@ -380,7 +387,7 @@ export function ContestJudge() {
           <h1>{final ? `Pick the winner: ${c.title}` : `Pick the shortlist: ${c.title}`}</h1>
           <p className="small muted">
             {final
-              ? `Read each shortlisted proposal, score it against your criteria and leave a comment. The winner receives the ${c.prize} prize.`
+              ? `Read each shortlisted proposal and its bill of quantities, score it against your criteria and leave a comment. The winner receives the ${c.prize} prize.`
               : `Read each concept and leave a comment. Shortlist up to ${c.shortlistSize}; each is paid ${c.shortlistPay} to develop a full proposal by ${fmtDate(c.deadline2)}. The rest keep their rights and can publish in the Redesign Library.`}
           </p>
         </div>
@@ -413,6 +420,7 @@ export function ContestJudge() {
           </div>
           <p className="prose">{e.summary || e.statement || 'The architect’s statement about the idea appears here.'}</p>
           {(final ? e.proposal?.files || e.files : e.files)?.length > 0 && <p className="small">Files: {(final ? e.proposal?.files || e.files : e.files).join(', ')}</p>}
+          {final && (e.proposal?.boq || e.boq)?.length > 0 && <p className="small">Bill of quantities: {(e.proposal?.boq || e.boq).join(', ')}</p>}
           {final && (
             <section className="stack-sm judge-scores" aria-labelledby="scores-h">
               <h3 id="scores-h" className="h-xs">Your scores (1 to 5)</h3>
