@@ -112,6 +112,8 @@
   --height-chip: 1.75rem; /* filter chips and segmented options: shorter than controls, taller than badges */
   --size-pin: 1.75rem;
   --size-pin-dot: 1rem;
+  --size-pin-type-w: 1.875rem;
+  --size-pin-type-h: 2.375rem;
   --size-handle: 1.25rem;
   --size-tally: 0.75rem;
   --z-header: 10;

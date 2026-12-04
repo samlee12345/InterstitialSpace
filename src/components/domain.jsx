@@ -1,3 +1,4 @@
+import { PinGlyph } from './TypePin.jsx';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { areaM2, radiusOf, shapeOf, toXY } from '../lib/geo.js';
@@ -404,7 +405,8 @@ export function AreaMap({ space, others = [], label = 'Map placeholder' }) {
         {items.map(({ s, p, main }) => {
           const c = pct(p);
           return (
-            <span key={s.id} className={main ? 'pin-me' : `pin pin-static ${s.status === 'approved' ? 'pin-approved' : 'pin-pending'}`} style={{ left: `${c.left}%`, top: `${c.top}%` }} aria-hidden="true">
+            <span key={s.id} className={main ? 'pin-me' : `pin pin-shaped pin-static ${s.status === 'approved' ? 'pin-approved' : 'pin-pending'}`} style={{ left: `${c.left}%`, top: `${c.top}%` }} aria-hidden="true">
+              {!main && <PinGlyph type={s.type} />}
               {!main && <span className="area-pin-label">{s.name.split(',')[0]}</span>}
             </span>
           );

@@ -3,6 +3,7 @@
 // contest space picker work unchanged. Pins are still our own buttons and links,
 // drawn over the map at each space's real coordinates, so they keep their names,
 // focus styles and hover links to the list.
+import { PinGlyph } from './TypePin.jsx';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import L from 'leaflet';
@@ -105,14 +106,14 @@ export function MapBox({ spaces, area, hiddenIds = [], activeId, selectedId, onH
       <div ref={el} className="map-canvas" aria-label="Map of Jaipur" />
       <div className="map-pins">
         {spaces.map((s, i) => {
-          if (hiddenIds.includes(s.id)) return <span key={s.id} className="pin faded" style={pos[i]} aria-hidden="true" />;
-          const cls = `pin pin-${status(s)} ${activeId === s.id ? 'pin-active' : ''} ${selectedId === s.id ? 'pin-selected' : ''}`;
+          if (hiddenIds.includes(s.id)) return <span key={s.id} className="pin pin-shaped faded" style={pos[i]} aria-hidden="true"><PinGlyph type={s.type} /></span>;
+          const cls = `pin pin-shaped pin-${status(s)} ${activeId === s.id ? 'pin-active' : ''} ${selectedId === s.id ? 'pin-selected' : ''}`;
           const name = `${s.name}, ${status(s)}, ${s.votes} votes`;
           const hover = { onMouseEnter: () => onHover?.(s.id), onMouseLeave: () => onHover?.(null), onFocus: () => onHover?.(s.id), onBlur: () => onHover?.(null) };
           return onPinClick ? (
-            <button key={s.id} type="button" className={cls} style={pos[i]} title={s.name} aria-label={name} aria-pressed={selectedId === s.id} onClick={() => onPinClick(s)} {...hover} />
+            <button key={s.id} type="button" className={cls} style={pos[i]} title={s.name} aria-label={name} aria-pressed={selectedId === s.id} onClick={() => onPinClick(s)} {...hover}><PinGlyph type={s.type} /></button>
           ) : (
-            <Link key={s.id} to={`/space/${s.id}`} className={cls} style={pos[i]} title={s.name} aria-label={name} {...hover} />
+            <Link key={s.id} to={`/space/${s.id}`} className={cls} style={pos[i]} title={s.name} aria-label={name} {...hover}><PinGlyph type={s.type} /></Link>
           );
         })}
         {meXY && <span className="pin-me" style={{ left: `${meXY.x}px`, top: `${meXY.y}px` }} role="img" aria-label={meLabel} />}

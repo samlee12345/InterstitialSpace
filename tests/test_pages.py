@@ -2027,7 +2027,7 @@ def run():
         assert tally["x"] + tally["width"] <= card["x"] + card["width"] + 1   # the 10-box meter fits its card
         pg.goto(BASE + "/")
         pins = pg.locator(".pin")
-        if pins.count(): assert pins.first.evaluate("e => getComputedStyle(e).borderRadius") != "0px"   # pins stay round
+        if pins.count(): assert pins.first.locator(".pin-shape").count() == 1   # pins stay curved (teardrop drawn in SVG since round 57)
         panel(True)
         pg.locator("#demo-theme").select_option("grayscale")
         panel(False)
@@ -2455,6 +2455,16 @@ def run():
         pg.set_viewport_size({"width": 1280, "height": 900})
         expect(pg.get_by_role("button", name="Menu")).to_be_hidden()
         step("round 56: phone layout, menu button, full-width demo drawer")
+
+        # round 57: map pins are teardrops with a drawing of the space's type; the type chips carry the same drawings
+        pg.goto(BASE + "/browse"); pg.wait_for_timeout(600)
+        pins = pg.locator(".map-pins .pin.pin-shaped")
+        assert pins.count() >= 10 and pg.locator(".map-pins .pin.pin-shaped .pin-icon").count() == pins.count()
+        icons = set(pg.locator(".map-pins .pin-icon").evaluate_all("els => els.map(e => e.getAttribute('d'))"))
+        assert len(icons) >= 5, f"expected a different drawing per type, got {len(icons)}"
+        assert pg.locator(".type-chips .chip-icon").count() >= 5
+        pb = pins.first.bounding_box(); assert pb["height"] > pb["width"], "pin should be a teardrop"
+        step("round 57: type pins and chip icons")
 
         # every route loads for every role without errors
         routes = ["/", "/browse", "/space/s1", "/space/s1?tab=library", "/space/s1?tab=diagram", "/space/new", "/item/r1", "/item/m1", "/checkout?item=r4&rights=licence",

@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { useDemo } from '../state/DemoContext.jsx';
 import { Button, Choice, DemoOnly, Empty, FormActions, Icon, ImageBox, Input, Modal, Page, Select } from '../components/ui.jsx';
+import { TypeIcon } from '../components/TypePin.jsx';
 import { gatheringOf } from '../lib/gathering.js';
 import { Contributions, MapBox, SpaceCard, activeContest, coverPhoto, distanceM, matchesSearch, parseLatLng, spaceDescription, typeLabel, upgradeLabel } from '../components/domain.jsx';
 import { useChoices } from '../design/choices.js';
@@ -459,7 +460,7 @@ export function Browse() {
               {types.map((t) => (
                 <label key={t} className="chip">
                   <input type="radio" name="type" value={t} checked={typeNow === t} onChange={() => setType(t)} />
-                  <span>{t === 'all' ? 'All' : typeLabel(t)} ({t === 'all' ? inPlace.length : inPlace.filter((x) => x.type === t).length})</span>
+                  <span>{t !== 'all' && <TypeIcon type={t} className="type-icon chip-icon" />}{t === 'all' ? 'All' : typeLabel(t)} ({t === 'all' ? inPlace.length : inPlace.filter((x) => x.type === t).length})</span>
                 </label>
               ))}
             </div>

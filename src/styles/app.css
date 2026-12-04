@@ -959,3 +959,20 @@ body.demo-open .demo-tray { right: calc(var(--width-demo-drawer) + var(--space-3
   h1, .h1 { overflow-wrap: anywhere; }
   img, video, iframe { max-width: 100%; }
 }
+/* Round 57: map pins are teardrops with a drawing of the space's type. The tip sits on the location. */
+.pin.pin-shaped { width: var(--size-pin-type-w); height: var(--size-pin-type-h); background: none; border: 0; border-radius: 0; box-shadow: none; transform: translate(-50%, -100%); transform-origin: 50% 100%; filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.35)); }
+.pin.pin-shaped::before { inset: 0; border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%; }
+.pin.pin-shaped:hover, .pin.pin-shaped:focus-visible, .pin.pin-shaped.pin-active { transform: translate(-50%, -100%) scale(1.15); box-shadow: none; }
+.pin.pin-shaped.pin-selected { transform: translate(-50%, -100%) scale(1.3); box-shadow: none; z-index: 3; }
+.pin.pin-shaped:focus-visible { outline: none; }
+.pin.pin-shaped:focus-visible .pin-shape { stroke: var(--color-focus, #000); stroke-width: 3; }
+.pin-glyph { display: block; width: 100%; height: 100%; overflow: visible; }
+.pin-shape { fill: var(--color-action); stroke: var(--color-surface); stroke-width: 2; }
+.pin-icon { fill: none; stroke: var(--color-surface); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pin-shaped.pin-pending .pin-shape { fill: var(--color-surface); stroke: var(--color-border-strong); stroke-width: 1.5; stroke-dasharray: 3 2.5; }
+.pin-shaped.pin-pending .pin-icon { stroke: var(--color-text); }
+.pin-shaped.pin-selected .pin-shape { stroke: var(--color-text); stroke-width: 2.5; stroke-dasharray: none; }
+.pin-shaped .area-pin-label { top: 35%; }
+.type-icon { width: 1em; height: 1em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; vertical-align: -0.125em; }
+[data-theme="monograph"] .pin.pin-shaped { border-radius: 0; }
+.chip-icon { margin-right: var(--space-1); }
